@@ -81,6 +81,8 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <button class="nav subnav" data-page="entity">🐾 <span>Entity Maker</span></button>
 <button class="nav subnav" data-page="block">🧱 <span>Block Maker</span></button>
 <button class="nav subnav" data-page="addon">🧩 <span>Add-on Starter</span></button>
+<button class="nav subnav" data-page="feature">🌱 <span>Feature Maker</span></button>
+<button class="nav subnav" data-page="featurerule">🗺️ <span>Feature Rules Maker</span></button>
 </div>
 <button class="nav" data-page="json">{" "} <span>JSON editor</span></button>
 <button class="nav" data-page="about">ⓘ <span>About</span></button>
@@ -94,6 +96,8 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="tool-card"><div class="emoji">🐾</div><h3>Entity Maker</h3><p>Make a basic custom mob by choosing its name, type, health, speed, and attack.</p><button class="btn primary" data-go="entity">Make an entity →</button></div>
 <div class="tool-card"><div class="emoji">🧱</div><h3>Block Maker</h3><p>Create a basic custom Bedrock block with its behavior, texture, and paired pack files.</p><button class="btn primary" data-go="block">Make a block →</button></div>
 <div class="tool-card"><div class="emoji">🧩</div><h3>Add-on Starter</h3><p>Generate a behavior pack and resource pack starter with a sample custom entity.</p><button class="btn" data-go="addon">Create add-on →</button></div>
+<div class="tool-card"><div class="emoji">🌱</div><h3>Feature Maker</h3><p>Create ore-vein or single-block world-generation feature JSON.</p><button class="btn" data-go="feature">Make a feature →</button></div>
+<div class="tool-card"><div class="emoji">🗺️</div><h3>Feature Rules Maker</h3><p>Attach a feature to biomes and choose its world-generation placement pass.</p><button class="btn" data-go="featurerule">Make feature rules →</button></div>
 <div class="tool-card"><div class="emoji">⌨️</div><h3>JSON Editor</h3><p>Write or paste JSON and validate its syntax before using it in a pack.</p><button class="btn" data-go="json">Open JSON editor →</button></div>
 <div class="tool-card"><div class="emoji">📦</div><h3>Local exports</h3><p>Export files directly to your device. No account or cloud storage required.</p><span class="eyebrow">NO SIGN-UP REQUIRED</span></div>
 </div>
@@ -172,7 +176,45 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="notice">Compatibility note: Minecraft Bedrock's add-on schemas and supported components vary by game version. Treat this as a starter template and test it in your target Bedrock version.</div>
 </section>
 
-<section id="page-json" class="page hidden">
+
+<section id="page-feature" class="page hidden">
+<div class="page-head"><div><div class="eyebrow">WORLD GENERATION</div><h1>Feature Maker</h1><p class="sub">Create a Bedrock feature JSON file for an ore vein or a single block placement.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="grid">
+<div class="panel"><h2>Feature details</h2><p class="hint">The identifier should match the JSON filename (without .json).</p>
+<div class="field"><label for="fm-type">Feature type</label><select id="fm-type"><option value="ore">Ore vein feature</option><option value="single">Single block feature</option></select></div>
+<div class="field"><label for="fm-id">Feature identifier</label><input id="fm-id" value="creator:custom_ore_feature" maxlength="64"></div>
+<div class="field"><label for="fm-block">Block to place</label><input id="fm-block" value="creator:custom_ore" maxlength="100"></div>
+<div id="fm-ore-fields">
+<div class="field"><label for="fm-count">Vein size (count)</label><input id="fm-count" type="number" min="1" max="256" value="8"></div>
+<div class="field"><label for="fm-replace">Blocks it can replace (comma-separated)</label><input id="fm-replace" value="minecraft:stone" placeholder="minecraft:stone, minecraft:deepslate"></div>
+<div class="field"><label for="fm-discard">Discard chance on air exposure (0–1)</label><input id="fm-discard" type="number" min="0" max="1" step="0.05" value="0"></div>
+</div>
+<div id="fm-single-fields" class="hidden">
+<div class="field"><label><input id="fm-rotate" type="checkbox" checked> Randomize block rotation</label></div>
+<div class="field"><label><input id="fm-survival" type="checkbox" checked> Enforce survivability rules</label></div>
+<div class="field"><label><input id="fm-placement" type="checkbox" checked> Enforce placement rules</label></div>
+</div>
+<div class="notice">Feature files go in your behavior pack's <strong>features</strong> folder. A feature alone will not generate in the world; create a matching feature rule and attach it to a biome.</div>
+</div>
+<div class="panel"><div class="code-actions"><div><h2>JSON preview</h2><p class="hint">Preview updates when you press Generate preview.</p></div><button class="btn small" id="fm-preview-btn">Generate preview</button></div><pre id="fm-preview" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px;min-height:180px"></pre><div class="actions"><button class="btn primary" id="fm-download">⬇ Download feature JSON</button></div></div>
+</div></section>
+<section id="page-featurerule" class="page hidden">
+<div class="page-head"><div><div class="eyebrow">WORLD GENERATION</div><h1>Feature Rules Maker</h1><p class="sub">Connect a feature to a biome and choose when and where Minecraft places it.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="grid">
+<div class="panel"><h2>Rule details</h2><p class="hint">The rule identifier should match this JSON filename (without .json).</p>
+<div class="field"><label for="frm-id">Rule identifier</label><input id="frm-id" value="creator:custom_ore_rule" maxlength="64"></div>
+<div class="field"><label for="frm-feature">Feature to place</label><input id="frm-feature" value="creator:custom_ore_feature" maxlength="100"></div>
+<div class="field"><label for="frm-pass">Placement pass</label><select id="frm-pass"><option>underground_pass</option><option>first_pass</option><option>before_underground_pass</option><option>after_underground_pass</option><option>before_surface_pass</option><option>surface_pass</option><option>after_surface_pass</option><option>before_sky_pass</option><option>sky_pass</option><option>after_sky_pass</option><option>final_pass</option></select></div>
+<div class="field"><label for="frm-biome">Biome tag</label><input id="frm-biome" value="overworld" placeholder="e.g. forest, plains, overworld"></div>
+<div class="hint">The biome filter uses the <code>has_biome_tag</code> test. Use a valid Bedrock biome tag.</div></div>
+<div class="panel"><h2>Placement distribution</h2><p class="hint">These values set the number of placement attempts and fixed offsets from the initial position.</p>
+<div class="field"><label for="frm-iterations">Iterations per chunk</label><input id="frm-iterations" type="number" min="1" max="256" value="8"></div>
+<div class="row"><div class="field"><label for="frm-x">X offset</label><input id="frm-x" type="number" min="-16" max="16" value="0"></div><div class="field"><label for="frm-y">Y offset</label><input id="frm-y" type="number" min="-64" max="320" value="0"></div><div class="field"><label for="frm-z">Z offset</label><input id="frm-z" type="number" min="-16" max="16" value="0"></div></div>
+<div class="notice">Feature rules belong in your behavior pack's <strong>feature_rules</strong> folder. Each rule controls one feature. A biome filter is included so the feature can be attached to matching biomes.</div>
+</div></div>
+<div class="panel"><div class="code-actions"><div><h2>JSON preview</h2><p class="hint">Generate the rule, then download it as a .json file.</p></div><button class="btn small" id="frm-preview-btn">Generate preview</button></div><pre id="frm-preview" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px;min-height:180px"></pre><div class="actions"><button class="btn primary" id="frm-download">⬇ Download feature rule JSON</button></div></div>
+</section>
+\n<section id="page-json" class="page hidden">
 <div class="page-head"><div><div class="eyebrow">DEVELOPER TOOL</div><h1>JSON Editor</h1><p class="sub">Paste JSON, format it, and check whether it's valid.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
 <div class="panel"><div class="tabline"><button class="tab active" id="json-tab-edit">Editor</button><button class="tab" id="json-tab-sample">Sample entity</button></div>
 <div class="field"><label for="json-input">JSON content</label><textarea id="json-input" spellcheck="false">{
@@ -193,7 +235,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 </section>
 
 <section id="page-about" class="page hidden"><div class="page-head"><div><div class="eyebrow">ABOUT THE PROJECT</div><h1>Built for Bedrock creators.</h1><p class="sub">Bedrock Studio is an independent browser-based toolkit for making Minecraft Bedrock resource packs and add-ons.</p></div></div>
-<div class="panel"><h2>Current features</h2><ul style="color:var(--muted);line-height:2"><li>Resource pack manifest generator</li><li>Texture and asset import into a resource pack</li><li>Pack icon support</li><li>Export as .mcpack</li><li>Entity Maker for basic custom mob behavior</li><li>Block Maker with optional separate top, bottom, north, south, east and west textures</li><li>Behavior pack + resource pack starter export as .mcaddon</li><li>JSON validation, formatting and download</li></ul></div>
+<div class="panel"><h2>Current features</h2><ul style="color:var(--muted);line-height:2"><li>Resource pack manifest generator</li><li>Texture and asset import into a resource pack</li><li>Pack icon support</li><li>Export as .mcpack</li><li>Entity Maker for basic custom mob behavior</li><li>Block Maker with optional separate top, bottom, north, south, east and west textures</li><li>Feature Maker for ore veins and single-block world-generation features</li><li>Feature Rules Maker for biome filters, placement passes and distributions</li><li>Behavior pack + resource pack starter export as .mcaddon</li><li>JSON validation, formatting and download</li></ul></div>
 <div class="panel"><h2>Project links</h2><p><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer" style="color:var(--green2)">GitHub repository ↗</a></p><p class="hint">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p></div></section>
 <div class="footer">Bedrock Studio • Early access • Projects are processed locally in your browser.</div>
 </main></div></div>
@@ -201,7 +243,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const pages=["home","resource","entity","block","addon","json","about"];
+const pages=["home","resource","entity","block","addon","feature","featurerule","json","about"];
 function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));window.scrollTo(0,0);if(page==="resource")refreshManifest();}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelector("[data-toggle=addon-tools]").addEventListener("click",()=>{$("addon-tools").classList.toggle("hidden");});
@@ -239,7 +281,41 @@ function makeDefaultBlockTexture(){const canvas=document.createElement("canvas")
 $("bm-separate-faces").addEventListener("change",()=>{$("bm-face-textures").classList.toggle("hidden",!$("bm-separate-faces").checked);});
 $("bm-preview-btn").onclick=()=>{const d=buildBlockData();if(!d)return;const p=$("bm-preview");p.textContent=JSON.stringify(d.block,null,2);p.classList.remove("hidden");};
 $("bm-export").onclick=async()=>{const d=buildBlockData();if(!d)return;const zip=await makeZip();if(!zip)return;const bpId=uuid(),rpId=uuid(),bpModule=uuid(),rpModule=uuid();const bp={format_version:2,header:{name:d.name+" BP",description:"Behavior pack for "+d.name,uuid:bpId,version:[1,0,0],min_engine_version:[1,20,0]},modules:[{type:"data",uuid:bpModule,version:[1,0,0]}],dependencies:[{uuid:rpId,version:[1,0,0]}]};const rp={format_version:2,header:{name:d.name+" RP",description:"Resources for "+d.name,uuid:rpId,version:[1,0,0],min_engine_version:[1,20,0]},modules:[{type:"resources",uuid:rpModule,version:[1,0,0]}]};zip.file("Behavior_Pack/manifest.json",JSON.stringify(bp,null,2));zip.file("Resource_Pack/manifest.json",JSON.stringify(rp,null,2));zip.file("Behavior_Pack/blocks/"+d.textureKey+".json",JSON.stringify(d.block,null,2));const textureData={};const mainFile=$("bm-texture").files[0];if(mainFile&&![ "image/png","image/jpeg"].includes(mainFile.type)){toast("Please choose a PNG or JPG texture.");return;}let mainBlob;if(mainFile){const bitmap=await createImageBitmap(mainFile);const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;canvas.getContext("2d").drawImage(bitmap,0,0);mainBlob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));}else{mainBlob=await makeDefaultBlockTexture();}const addTexture=async(key,file,fallback)=>{let blob=fallback;if(file){if(!["image/png","image/jpeg"].includes(file.type)){throw new Error("Please choose PNG or JPG images for block textures.");}const bitmap=await createImageBitmap(file);const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;canvas.getContext("2d").drawImage(bitmap,0,0);blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));}zip.file("Resource_Pack/textures/blocks/"+key+".png",await blob.arrayBuffer());textureData[key]={textures:"textures/blocks/"+key};};try{if(d.separate){for(const face of d.faces){const input=$("bm-face-"+face),file=input.files[0];await addTexture(d.textureKey+"_"+face,file,mainBlob);}}else{await addTexture(d.textureKey,mainFile,mainBlob);}}catch(err){toast(err.message||"Could not process a texture.");return;}zip.file("Resource_Pack/textures/terrain_texture.json",JSON.stringify({resource_pack_name:"vanilla",texture_name:"atlas.terrain",padding:8,num_mip_levels:4,texture_data:textureData},null,2));zip.file("README.txt","Block add-on generated by Bedrock Studio.\nImport this .mcaddon into Minecraft Bedrock.\nBlock identifier: "+d.identifier+"\n"+(d.separate?"Uses separate textures for top, bottom, north, south, east and west faces.":"Uses one texture on every face.")+"\nThis is a basic cube block starter. Test it in your target Bedrock version.\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName(d.name)+".mcaddon");toast("Your block add-on is ready!");};
-function downloadBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+
+function validNamespacedId(value){return /^[a-z0-9_.-]+:[a-z0-9_./-]+$/i.test(value);}
+function buildFeatureData(){
+ const type=$("fm-type").value,identifier=$("fm-id").value.trim(),block=$("fm-block").value.trim();
+ if(!validNamespacedId(identifier)){toast("Use a feature identifier like creator:custom_feature");return null;}
+ if(!validNamespacedId(block)){toast("Use a block identifier like minecraft:stone");return null;}
+ let feature;
+ if(type==="ore"){
+  const count=Math.max(1,Math.min(256,Math.floor(Number($("fm-count").value)||1)));
+  const chance=Math.max(0,Math.min(1,Number($("fm-discard").value)||0));
+  const replace=$("fm-replace").value.split(",").map(x=>x.trim()).filter(Boolean);
+  if(replace.some(x=>!validNamespacedId(x))){toast("Check the replaceable block identifiers.");return null;}
+  const rule={places_block:block};if(replace.length)rule.may_replace=replace;
+  feature={"format_version":"1.20.30","minecraft:ore_feature":{description:{identifier},count,discard_chance_on_air_exposure:chance,replace_rules:[rule]}};
+ }else{
+  feature={"format_version":"1.20.30","minecraft:single_block_feature":{description:{identifier},places_block:[{block,weight:1}],randomize_rotation:$("fm-rotate").checked,enforce_survivability_rules:$("fm-survival").checked,enforce_placement_rules:$("fm-placement").checked}};
+ }
+ return {identifier,feature};
+}
+function buildFeatureRuleData(){
+ const identifier=$("frm-id").value.trim(),places=$("frm-feature").value.trim(),tag=$("frm-biome").value.trim();
+ if(!validNamespacedId(identifier)){toast("Use a rule identifier like creator:custom_rule");return null;}
+ if(!validNamespacedId(places)){toast("Use a feature identifier like creator:custom_feature");return null;}
+ if(!tag||tag.length>64){toast("Enter a valid biome tag.");return null;}
+ const integer=(id,min,max,fallback)=>Math.max(min,Math.min(max,Math.floor(Number($(id).value)||fallback)));
+ const rule={"format_version":"1.13.0","minecraft:feature_rules":{description:{identifier,places_feature:places},conditions:{placement_pass:$("frm-pass").value,"minecraft:biome_filter":[{test:"has_biome_tag",operator:"==",value:tag}]},distribution:{iterations:integer("frm-iterations",1,256,1),x:integer("frm-x",-16,16,0),y:integer("frm-y",-64,320,0),z:integer("frm-z",-16,16,0)}}};
+ return {identifier,rule};
+}
+function downloadJsonFile(data,filename){downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),filename+".json");}
+$("fm-type").addEventListener("change",()=>{$("fm-ore-fields").classList.toggle("hidden",$("fm-type").value!=="ore");$("fm-single-fields").classList.toggle("hidden",$("fm-type").value!=="single");});
+$("fm-preview-btn").onclick=()=>{const d=buildFeatureData();if(d)$("fm-preview").textContent=JSON.stringify(d.feature,null,2);};
+$("fm-download").onclick=()=>{const d=buildFeatureData();if(d)downloadJsonFile(d.feature,safeName(d.identifier.split(":").pop()));};
+$("frm-preview-btn").onclick=()=>{const d=buildFeatureRuleData();if(d)$("frm-preview").textContent=JSON.stringify(d.rule,null,2);};
+$("frm-download").onclick=()=>{const d=buildFeatureRuleData();if(d)downloadJsonFile(d.rule,safeName(d.identifier.split(":").pop()));};
+\nfunction downloadBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 $("ad-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const name=$("ad-name").value||"My Add-on",identifier=$("ad-entity").value.trim(),health=Math.max(1,Math.min(2048,Number($("ad-health").value)||20)),speed=Math.max(0,Math.min(10,Number($("ad-speed").value)||0.25));if(!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/i.test(identifier)){toast("Use an identifier like creator:example_mob");return;}const bpId=uuid(),rpId=uuid(),bpModule=uuid(),rpModule=uuid();const bp={format_version:2,header:{name:name+" BP",description:$("ad-desc").value,uuid:bpId,version:[1,0,0],min_engine_version:[1,20,0]},modules:[{type:"data",uuid:bpModule,version:[1,0,0]}],dependencies:[{uuid:rpId,version:[1,0,0]}]};const rp={format_version:2,header:{name:name+" RP",description:"Resources for "+name,uuid:rpId,version:[1,0,0],min_engine_version:[1,20,0]},modules:[{type:"resources",uuid:rpModule,version:[1,0,0]}]};const entity={"format_version":"1.20.0","minecraft:entity":{description:{identifier:identifier,is_spawnable:true,is_summonable:true,is_experimental:false},components:{"minecraft:health":{value:health,max:health},"minecraft:movement":{value:speed},"minecraft:physics":{},"minecraft:pushable":{is_pushable:true,is_pushable_by_piston:true},"minecraft:collision_box":{width:0.6,height:1.8}}}};zip.file("Behavior_Pack/manifest.json",JSON.stringify(bp,null,2));zip.file("Resource_Pack/manifest.json",JSON.stringify(rp,null,2));zip.file("Behavior_Pack/entities/example_mob.json",JSON.stringify(entity,null,2));zip.file("README.txt","Starter add-on generated by Bedrock Studio.\\nImport the .mcaddon into Minecraft Bedrock.\\nThe sample entity has no custom geometry or texture yet. Add a client entity and model/texture to the resource pack to complete its appearance.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName(name)+".mcaddon");toast("Add-on starter exported!");};
 $("json-check").onclick=()=>{try{JSON.parse($("json-input").value);$("json-result").textContent="✓ Valid JSON";$("json-result").style.color="var(--green2)"}catch(e){$("json-result").textContent="✕ "+e.message;$("json-result").style.color="var(--red)"}};
 $("json-format").onclick=()=>{try{$("json-input").value=JSON.stringify(JSON.parse($("json-input").value),null,2);$("json-result").textContent="JSON formatted successfully.";$("json-result").style.color="var(--green2)"}catch(e){$("json-result").textContent="✕ "+e.message;$("json-result").style.color="var(--red)"}};
