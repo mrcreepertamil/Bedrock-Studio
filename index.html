@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Bedrock Studio is a browser-based workspace for creating Minecraft Bedrock resource packs and add-ons.">
+  <title>Bedrock Studio — Create for Bedrock</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101820;--panel:#182630;--panel2:#20323d;--line:#304550;--text:#f2f7f5;--muted:#a9bbb7;--green:#8bd450;--mint:#c2f29a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29443b 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.mark{width:36px;height:36px;display:grid;place-items:center;background:var(--green);color:#142017;border-radius:10px;font-size:21px}.tag{color:var(--muted);font-size:13px}.top a{font-size:14px;text-decoration:none;color:var(--mint)}
+    .hero{padding:76px 0 48px;max-width:760px}.eyebrow{color:var(--mint);font-size:13px;font-weight:750;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}.hero p{color:var(--muted);font-size:18px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{border:1px solid var(--line);padding:12px 17px;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text)}.btn.primary{background:var(--green);color:#142017;border-color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:20px 0}.section-head h2{margin:0;font-size:24px}.section-head p{margin:0;color:var(--muted);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#20343e,#17252e);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:220px;display:flex;flex-direction:column}.icon{font-size:30px}.card h3{margin:13px 0 5px}.card p{margin:0 0 20px;color:var(--muted);font-size:14px}.card button{margin-top:auto;align-self:flex-start}.soon{font-size:11px;color:var(--mint);letter-spacing:1px;font-weight:800}.note{margin:24px 0 60px;padding:18px 20px;border:1px solid var(--line);border-radius:13px;color:var(--muted);background:#ffffff08;font-size:14px}.foot{border-top:1px solid #ffffff18;padding:22px 0 34px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.cards{grid-template-columns:1fr}.hero{padding-top:55px}.section-head{align-items:start;flex-direction:column}.card{min-height:190px}}
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <div class="brand"><span class="mark">B</span><span>Bedrock Studio</span></div>
+    <a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">View source ↗</a>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">A creation workspace for Minecraft Bedrock</div>
+      <h1>Your ideas.<br><span style="color:var(--green)">Your blocks.</span></h1>
+      <p>Build resource packs and add-ons in your browser. Start simple with visual tools, then explore the files and settings when you're ready.</p>
+      <div class="actions">
+        <a class="btn primary" href="#create">Explore creator tools</a>
+        <a class="btn" href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">Contribute on GitHub</a>
+      </div>
+    </section>
+    <section id="create">
+      <div class="section-head"><div><h2>What do you want to create?</h2><p>Choose a workspace to get started.</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="icon">🎨</div><h3>Resource Pack Creator</h3><p>Organize textures, sounds, UI assets and other resource-pack files.</p><span class="soon">PLANNED</span></article>
+        <article class="card"><div class="icon">🧩</div><h3>Add-on Creator</h3><p>Plan custom entities, items, blocks, recipes and behavior-pack content.</p><span class="soon">PLANNED</span></article>
+        <article class="card"><div class="icon">🛠️</div><h3>Advanced Editor</h3><p>Work directly with JSON files and inspect your pack structure.</p><span class="soon">PLANNED</span></article>
+      </div>
+    </section>
+    <div class="note"><strong>Early preview:</strong> This is the first landing-page scaffold. The editors and pack export tools are not implemented yet. The goal is to keep project creation in the browser and let creators download their own files.</div>
+  </main>
+  <footer class="wrap foot"><span>Bedrock Studio · Community creation tools</span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></footer>
+</body>
+</html>
