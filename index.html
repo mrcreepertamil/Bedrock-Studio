@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#101820"><meta name="description" content="Create Minecraft Bedrock resource packs and add-ons in your browser.">
 <title>Bedrock Studio</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -9,6 +9,64 @@
 :root{color-scheme:dark;--bg:#0d151b;--panel:#15232c;--panel2:#1c2e38;--line:#2b424d;--text:#edf5f1;--muted:#9eb2ae;--green:#9bdf62;--green2:#c7f49b;--red:#ff8d83}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#101c23;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:17px}.logo{width:34px;height:34px;border-radius:9px;background:var(--green);color:#152018;display:grid;place-items:center;font-weight:950;font-size:20px}.topright{display:flex;align-items:center;gap:12px}.status{font-size:12px;color:var(--green2);border:1px solid #557a45;padding:5px 9px;border-radius:20px}.top a{color:var(--muted);text-decoration:none;font-size:13px}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:calc(100vh - 66px)}aside{border-right:1px solid var(--line);padding:22px 14px;background:#101b22}.side-label{font-size:10px;letter-spacing:1.5px;color:#78908b;font-weight:800;padding:8px 10px}.nav{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:11px;align-items:center;margin:2px 0}.nav.active,.nav:hover{background:#21343d;color:var(--text)}.nav.active{box-shadow:inset 3px 0 var(--green)}.side-note{margin:30px 5px 0;padding:13px;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:12px}.side-note strong{color:var(--green2);display:block;margin-bottom:4px}main{padding:34px clamp(18px,4vw,54px);max-width:1250px;width:100%;margin:0 auto}.page-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:27px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--green2);font-weight:800;text-transform:uppercase}.page-head h1{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);margin:0;max-width:650px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;font-weight:700}.btn:hover{border-color:#789c7a}.btn.primary{background:var(--green);border-color:var(--green);color:#142017}.btn.small{font-size:12px;padding:7px 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 17px}.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-size:12px;color:#c4d2ce;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#0f1b22;color:var(--text);padding:10px 11px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}.field textarea{min-height:190px;resize:vertical;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}.preview{border:1px dashed #45616a;border-radius:12px;padding:18px;display:flex;align-items:center;gap:15px;background:#101c23}.packicon{width:70px;height:70px;border-radius:12px;background:#284337;display:grid;place-items:center;font-size:32px;overflow:hidden}.packicon img{width:100%;height:100%;object-fit:cover}.preview small{color:var(--muted)}.drop{border:1px dashed #557078;border-radius:12px;padding:22px;text-align:center;color:var(--muted);background:#101c23}.drop input{max-width:100%;margin-top:12px}.filelist{display:flex;flex-direction:column;gap:8px;margin-top:12px}.file{display:flex;justify-content:space-between;align-items:center;background:#101c23;border:1px solid var(--line);padding:9px 11px;border-radius:8px;font-size:12px}.file button{border:0;background:none;color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{border-left:3px solid var(--green);padding:10px 13px;background:#1c3027;color:#c8dccd;font-size:12px;border-radius:0 8px 8px 0;margin:15px 0}.hidden{display:none!important}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}.tool-card .emoji{font-size:27px}.tool-card h3{margin:7px 0 4px;font-size:15px}.tool-card p{font-size:12px;color:var(--muted);margin:0 0 12px}.footer{color:#708680;font-size:11px;margin:34px 0 10px}.toast{position:fixed;bottom:22px;right:22px;background:#d7f5c1;color:#142017;padding:11px 16px;border-radius:9px;font-weight:750;box-shadow:0 8px 30px #0008;z-index:10}.code-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabline{display:flex;gap:8px;margin-bottom:16px}.tab{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted)}.tab.active{background:#294137;color:var(--green2);border-color:#52734b}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;overflow-x:auto}.side-label,.side-note{display:none}.nav{white-space:nowrap;width:auto;padding:9px 11px}.top{padding:0 14px}.status{display:none}main{padding:25px 15px}.grid{grid-template-columns:1fr}.page-head{flex-direction:column}.row{flex-direction:column;gap:0}}
+
+/* Mobile-first refinements for Android phones, iPhones and tablets */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn,.nav,.tab{min-height:42px;touch-action:manipulation}
+input,select,textarea{font-size:16px!important} /* Prevents iOS Safari zoom on focus */
+.top{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-top:env(safe-area-inset-top)}
+main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ aside{position:sticky;top:66px;z-index:4;display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:7px max(9px,env(safe-area-inset-left));background:#101b22;border-right:0;border-bottom:1px solid var(--line)}
+ aside::-webkit-scrollbar{display:none}
+ .side-label,.side-note{display:none}
+ .nav{flex:0 0 auto;width:auto;min-height:44px;padding:9px 13px;white-space:nowrap;font-size:14px}
+ .nav.active{box-shadow:inset 0 -3px var(--green)}
+ .top{height:60px;min-height:60px}
+ .layout aside{top:60px}
+ main{padding:23px 14px max(30px,env(safe-area-inset-bottom))}
+ .page-head{gap:14px}
+ .page-head>.btn{align-self:flex-start}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .panel,.tool-card{padding:16px;border-radius:12px}
+ .row{flex-direction:column;gap:0}
+ .preview{align-items:flex-start;flex-wrap:wrap}
+ .preview>div:last-child{min-width:0;flex:1}
+ .drop{padding:18px 12px;overflow-wrap:anywhere}
+ .drop input{width:100%;font-size:14px!important}
+ .actions{display:grid;grid-template-columns:1fr}
+ .actions .btn{width:100%;min-height:46px}
+ .code-actions{align-items:flex-start;flex-direction:column}
+ .code-actions .btn{width:100%}
+ .tabline{overflow-x:auto}
+ .tab{flex:0 0 auto}
+ .file{gap:8px;min-width:0}
+ .file span{overflow-wrap:anywhere;min-width:0}
+ .file button{flex:0 0 auto;min-height:38px;padding:6px}
+ .toast{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));text-align:center}
+}
+@media(max-width:380px){
+ .brand{font-size:15px;gap:7px}
+ .logo{width:30px;height:30px}
+ .top a{font-size:12px}
+ main{padding-left:11px;padding-right:11px}
+ .nav{padding:8px 10px;font-size:13px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .layout{grid-template-columns:205px minmax(0,1fr)}
+ main{padding:28px 24px}
+ .grid{gap:12px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+ .top{position:relative}
+ aside{position:relative;top:auto}
+ main{padding-top:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="brand"><span class="logo">B</span>Bedrock Studio</div><div class="topright"><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
