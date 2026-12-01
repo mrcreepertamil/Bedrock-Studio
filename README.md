@@ -2,22 +2,22 @@
 
 A browser-based creation workspace for Minecraft Bedrock resource packs and add-ons.
 
-## Project status
+## Current MVP features
 
-**Early preview.** The repository currently contains a starter landing page. The visual editors, project management, and `.mcpack` / `.mcaddon` export features are planned but are not implemented yet.
-
-## Planned workspaces
-
-- **Resource Pack Creator:** textures, sounds, UI assets, and pack structure.
-- **Add-on Creator:** entities, items, blocks, recipes, and behavior-pack content.
-- **Advanced Editor:** direct JSON editing and pack-file inspection.
-- **Export:** downloadable Bedrock pack files generated in the browser where possible.
+- Resource pack manifest generator with pack name, description, version, and minimum engine version.
+- Add image and other asset files into a selected resource-pack folder.
+- Optional pack icon support.
+- Export resource packs as `.mcpack` files.
+- Generate a paired behavior pack and resource pack starter with a configurable sample entity.
+- Export the starter add-on as `.mcaddon`.
+- JSON editor with validation, formatting, and download.
+- Pack files are generated in the user's browser; this project does not upload user files to a Bedrock Studio server.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve the repository with any static web server.
+Open `index.html` in a modern browser. ZIP export uses JSZip from a CDN, so an internet connection is needed for that feature.
 
-## Hosting with GitHub Pages
+## Publish with GitHub Pages
 
 1. Open the repository's **Settings**.
 2. Select **Pages**.
@@ -27,9 +27,13 @@ Open `index.html` directly in a browser, or serve the repository with any static
 
 Expected URL: https://mrcreepertamil.github.io/Bedrock-Studio/
 
+## Project status and limitations
+
+This is an early MVP, not a complete visual add-on editor. The add-on generator creates starter manifests and a basic behavior entity JSON; it does not yet create custom geometry, animations, client entity definitions, spawn rules, recipes, or every possible Bedrock component. Always test generated packs in the Minecraft Bedrock version you target.
+
 ## Licensing
 
-The project is intended to use a hybrid licensing approach: individual open-source components may use MIT, while specifically identified proprietary components, branding, and assets remain reserved. Until a complete licence and component-by-component notices are added, do not assume every part of this repository is MIT-licensed.
+The project is intended to use a hybrid licensing approach. The repository must clearly identify which individual files or components are MIT-licensed and which are proprietary before redistribution terms are unambiguous. Until those notices are added, do not assume the entire repository is MIT-licensed.
 
 ## Disclaimer
 
