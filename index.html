@@ -1,44 +1,122 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101820">
-  <meta name="description" content="Bedrock Studio is a browser-based workspace for creating Minecraft Bedrock resource packs and add-ons.">
-  <title>Bedrock Studio — Create for Bedrock</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101820;--panel:#182630;--panel2:#20323d;--line:#304550;--text:#f2f7f5;--muted:#a9bbb7;--green:#8bd450;--mint:#c2f29a}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29443b 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    a{color:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.mark{width:36px;height:36px;display:grid;place-items:center;background:var(--green);color:#142017;border-radius:10px;font-size:21px}.tag{color:var(--muted);font-size:13px}.top a{font-size:14px;text-decoration:none;color:var(--mint)}
-    .hero{padding:76px 0 48px;max-width:760px}.eyebrow{color:var(--mint);font-size:13px;font-weight:750;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}.hero p{color:var(--muted);font-size:18px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{border:1px solid var(--line);padding:12px 17px;border-radius:10px;text-decoration:none;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text)}.btn.primary{background:var(--green);color:#142017;border-color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:20px 0}.section-head h2{margin:0;font-size:24px}.section-head p{margin:0;color:var(--muted);font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#20343e,#17252e);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:220px;display:flex;flex-direction:column}.icon{font-size:30px}.card h3{margin:13px 0 5px}.card p{margin:0 0 20px;color:var(--muted);font-size:14px}.card button{margin-top:auto;align-self:flex-start}.soon{font-size:11px;color:var(--mint);letter-spacing:1px;font-weight:800}.note{margin:24px 0 60px;padding:18px 20px;border:1px solid var(--line);border-radius:13px;color:var(--muted);background:#ffffff08;font-size:14px}.foot{border-top:1px solid #ffffff18;padding:22px 0 34px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){.cards{grid-template-columns:1fr}.hero{padding-top:55px}.section-head{align-items:start;flex-direction:column}.card{min-height:190px}}
-  </style>
-</head>
-<body>
-  <header class="wrap top">
-    <div class="brand"><span class="mark">B</span><span>Bedrock Studio</span></div>
-    <a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">View source ↗</a>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">A creation workspace for Minecraft Bedrock</div>
-      <h1>Your ideas.<br><span style="color:var(--green)">Your blocks.</span></h1>
-      <p>Build resource packs and add-ons in your browser. Start simple with visual tools, then explore the files and settings when you're ready.</p>
-      <div class="actions">
-        <a class="btn primary" href="#create">Explore creator tools</a>
-        <a class="btn" href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">Contribute on GitHub</a>
-      </div>
-    </section>
-    <section id="create">
-      <div class="section-head"><div><h2>What do you want to create?</h2><p>Choose a workspace to get started.</p></div></div>
-      <div class="cards">
-        <article class="card"><div class="icon">🎨</div><h3>Resource Pack Creator</h3><p>Organize textures, sounds, UI assets and other resource-pack files.</p><span class="soon">PLANNED</span></article>
-        <article class="card"><div class="icon">🧩</div><h3>Add-on Creator</h3><p>Plan custom entities, items, blocks, recipes and behavior-pack content.</p><span class="soon">PLANNED</span></article>
-        <article class="card"><div class="icon">🛠️</div><h3>Advanced Editor</h3><p>Work directly with JSON files and inspect your pack structure.</p><span class="soon">PLANNED</span></article>
-      </div>
-    </section>
-    <div class="note"><strong>Early preview:</strong> This is the first landing-page scaffold. The editors and pack export tools are not implemented yet. The goal is to keep project creation in the browser and let creators download their own files.</div>
-  </main>
-  <footer class="wrap foot"><span>Bedrock Studio · Community creation tools</span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></footer>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><meta name="description" content="Create Minecraft Bedrock resource packs and add-ons in your browser.">
+<title>Bedrock Studio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d151b;--panel:#15232c;--panel2:#1c2e38;--line:#2b424d;--text:#edf5f1;--muted:#9eb2ae;--green:#9bdf62;--green2:#c7f49b;--red:#ff8d83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#101c23;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:17px}.logo{width:34px;height:34px;border-radius:9px;background:var(--green);color:#152018;display:grid;place-items:center;font-weight:950;font-size:20px}.topright{display:flex;align-items:center;gap:12px}.status{font-size:12px;color:var(--green2);border:1px solid #557a45;padding:5px 9px;border-radius:20px}.top a{color:var(--muted);text-decoration:none;font-size:13px}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:calc(100vh - 66px)}aside{border-right:1px solid var(--line);padding:22px 14px;background:#101b22}.side-label{font-size:10px;letter-spacing:1.5px;color:#78908b;font-weight:800;padding:8px 10px}.nav{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:11px;align-items:center;margin:2px 0}.nav.active,.nav:hover{background:#21343d;color:var(--text)}.nav.active{box-shadow:inset 3px 0 var(--green)}.side-note{margin:30px 5px 0;padding:13px;border:1px solid var(--line);border-radius:11px;color:var(--muted);font-size:12px}.side-note strong{color:var(--green2);display:block;margin-bottom:4px}main{padding:34px clamp(18px,4vw,54px);max-width:1250px;width:100%;margin:0 auto}.page-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:27px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--green2);font-weight:800;text-transform:uppercase}.page-head h1{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-1px;margin:8px 0}.sub{color:var(--muted);margin:0;max-width:650px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;font-weight:700}.btn:hover{border-color:#789c7a}.btn.primary{background:var(--green);border-color:var(--green);color:#142017}.btn.small{font-size:12px;padding:7px 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 17px}.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-size:12px;color:#c4d2ce;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#0f1b22;color:var(--text);padding:10px 11px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}.field textarea{min-height:190px;resize:vertical;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}.preview{border:1px dashed #45616a;border-radius:12px;padding:18px;display:flex;align-items:center;gap:15px;background:#101c23}.packicon{width:70px;height:70px;border-radius:12px;background:#284337;display:grid;place-items:center;font-size:32px;overflow:hidden}.packicon img{width:100%;height:100%;object-fit:cover}.preview small{color:var(--muted)}.drop{border:1px dashed #557078;border-radius:12px;padding:22px;text-align:center;color:var(--muted);background:#101c23}.drop input{max-width:100%;margin-top:12px}.filelist{display:flex;flex-direction:column;gap:8px;margin-top:12px}.file{display:flex;justify-content:space-between;align-items:center;background:#101c23;border:1px solid var(--line);padding:9px 11px;border-radius:8px;font-size:12px}.file button{border:0;background:none;color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{border-left:3px solid var(--green);padding:10px 13px;background:#1c3027;color:#c8dccd;font-size:12px;border-radius:0 8px 8px 0;margin:15px 0}.hidden{display:none!important}.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}.tool-card .emoji{font-size:27px}.tool-card h3{margin:7px 0 4px;font-size:15px}.tool-card p{font-size:12px;color:var(--muted);margin:0 0 12px}.footer{color:#708680;font-size:11px;margin:34px 0 10px}.toast{position:fixed;bottom:22px;right:22px;background:#d7f5c1;color:#142017;padding:11px 16px;border-radius:9px;font-weight:750;box-shadow:0 8px 30px #0008;z-index:10}.code-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabline{display:flex;gap:8px;margin-bottom:16px}.tab{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted)}.tab.active{background:#294137;color:var(--green2);border-color:#52734b}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;overflow-x:auto}.side-label,.side-note{display:none}.nav{white-space:nowrap;width:auto;padding:9px 11px}.top{padding:0 14px}.status{display:none}main{padding:25px 15px}.grid{grid-template-columns:1fr}.page-head{flex-direction:column}.row{flex-direction:column;gap:0}}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="brand"><span class="logo">B</span>Bedrock Studio</div><div class="topright"><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+<div class="layout"><aside>
+<div class="side-label">WORKSPACE</div>
+<button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
+<button class="nav" data-page="resource">▧ <span>Resource pack</span></button>
+<button class="nav" data-page="addon">◆ <span>Add-on starter</span></button>
+<button class="nav" data-page="json">{" "} <span>JSON editor</span></button>
+<button class="nav" data-page="about">ⓘ <span>About</span></button>
+<div class="side-note"><strong>Your files stay yours</strong>Projects are prepared in your browser. Nothing is uploaded to a Bedrock Studio server.</div>
+</aside>
+<main>
+<section id="page-home" class="page">
+<div class="page-head"><div><div class="eyebrow">CREATION WORKSPACE</div><h1>Make something blocky.</h1><p class="sub">Create the foundations of Minecraft Bedrock resource packs and add-ons, right in your browser.</p></div></div>
+<div class="grid">
+<div class="tool-card"><div class="emoji">🎨</div><h3>Resource Pack Creator</h3><p>Set up pack details, add textures, and export a ready-to-import .mcpack file.</p><button class="btn primary" data-go="resource">Create resource pack →</button></div>
+<div class="tool-card"><div class="emoji">🧩</div><h3>Add-on Starter</h3><p>Generate a behavior pack and resource pack starter with a sample custom entity.</p><button class="btn primary" data-go="addon">Create add-on →</button></div>
+<div class="tool-card"><div class="emoji">⌨️</div><h3>JSON Editor</h3><p>Write or paste JSON and validate its syntax before using it in a pack.</p><button class="btn" data-go="json">Open JSON editor →</button></div>
+<div class="tool-card"><div class="emoji">📦</div><h3>Local exports</h3><p>Export files directly to your device. No account or cloud storage required.</p><span class="eyebrow">NO SIGN-UP REQUIRED</span></div>
+</div>
+<div class="notice">This is an early MVP. It creates starter packs and exports files; it does not yet provide a full visual mob model editor, animation editor, or every Bedrock feature.</div>
+</section>
+
+<section id="page-resource" class="page hidden">
+<div class="page-head"><div><div class="eyebrow">RESOURCE PACK WORKSPACE</div><h1>Resource Pack Creator</h1><p class="sub">Create a Bedrock resource pack manifest, add image assets, and export an importable .mcpack.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="grid"><div class="panel">
+<h2>Pack details</h2><p class="hint">These details appear in Minecraft's pack list.</p>
+<div class="field"><label for="rp-name">Pack name</label><input id="rp-name" value="My First Resource Pack" maxlength="64"></div>
+<div class="field"><label for="rp-desc">Description</label><input id="rp-desc" value="Created with Bedrock Studio" maxlength="200"></div>
+<div class="row"><div class="field"><label for="rp-version">Version</label><input id="rp-version" value="1.0.0"></div><div class="field"><label for="rp-min">Minimum engine version</label><input id="rp-min" value="1.20.0"></div></div>
+<div class="field"><label for="rp-author">Author (optional)</label><input id="rp-author" placeholder="Your name"></div>
+<div class="preview"><div class="packicon" id="rp-icon-preview">🟩</div><div><strong>Pack icon</strong><br><small>Optional PNG or JPEG image. Minecraft pack icons are commonly  pack_icon.png (PNG recommended).</small><div><input type="file" id="rp-icon" accept="image/png,image/jpeg"></div></div></div>
+</div>
+<div class="panel"><h2>Add textures and assets</h2><p class="hint">Choose image files. They will be included under a folder you specify inside the resource pack.</p>
+<div class="field"><label for="rp-folder">Destination folder</label><select id="rp-folder"><option value="textures">textures</option><option value="textures/blocks">textures/blocks</option><option value="textures/items">textures/items</option><option value="textures/entity">textures/entity</option><option value="textures/ui">textures/ui</option><option value="sounds">sounds</option><option value="models">models</option></select></div>
+<div class="drop"><strong>Choose files to include</strong><br><small>PNG, JPG, OGG and other asset files can be added.</small><br><input type="file" id="rp-files" multiple></div>
+<div id="rp-file-list" class="filelist"><small class="hint">No assets added yet.</small></div>
+</div></div>
+<div class="panel"><div class="code-actions"><div><h2>Manifest preview</h2><p class="hint">A unique pack UUID is generated when you export.</p></div><button class="btn small" id="rp-preview">Refresh preview</button></div><pre id="rp-manifest" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px"></pre>
+<div class="actions"><button class="btn primary" id="rp-export">⬇ Export .mcpack</button><button class="btn" id="rp-reset">Reset form</button></div></div>
+</section>
+
+<section id="page-addon" class="page hidden">
+<div class="page-head"><div><div class="eyebrow">ADD-ON WORKSPACE</div><h1>Add-on Starter</h1><p class="sub">Generate a paired behavior pack and resource pack with a basic custom entity template.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="panel"><h2>Entity and pack details</h2><p class="hint">This starter creates the pack structure and sample entity JSON. You'll still need to add a model, texture, and further behavior for a complete custom mob.</p>
+<div class="grid"><div class="field"><label for="ad-name">Add-on name</label><input id="ad-name" value="My First Add-on"></div><div class="field"><label for="ad-entity">Entity identifier</label><input id="ad-entity" value="creator:example_mob"></div><div class="field"><label for="ad-health">Max health</label><input id="ad-health" type="number" min="1" max="2048" value="20"></div><div class="field"><label for="ad-speed">Movement speed</label><input id="ad-speed" type="number" min="0" max="10" step="0.05" value="0.25"></div></div>
+<div class="field"><label for="ad-desc">Description</label><input id="ad-desc" value="A starter add-on created with Bedrock Studio"></div>
+<div class="actions"><button class="btn primary" id="ad-export">⬇ Export starter .mcaddon</button></div></div>
+<div class="notice">Compatibility note: Minecraft Bedrock's add-on schemas and supported components vary by game version. Treat this as a starter template and test it in your target Bedrock version.</div>
+</section>
+
+<section id="page-json" class="page hidden">
+<div class="page-head"><div><div class="eyebrow">DEVELOPER TOOL</div><h1>JSON Editor</h1><p class="sub">Paste JSON, format it, and check whether it's valid.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="panel"><div class="tabline"><button class="tab active" id="json-tab-edit">Editor</button><button class="tab" id="json-tab-sample">Sample entity</button></div>
+<div class="field"><label for="json-input">JSON content</label><textarea id="json-input" spellcheck="false">{
+  "format_version": "1.20.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "creator:example_mob",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:health": { "value": 20, "max": 20 }
+    }
+  }
+}</textarea></div>
+<div id="json-result" class="hint">JSON has not been checked yet.</div><div class="actions"><button class="btn primary" id="json-check">Validate JSON</button><button class="btn" id="json-format">Format JSON</button><button class="btn" id="json-download">Download .json</button></div></div>
+</section>
+
+<section id="page-about" class="page hidden"><div class="page-head"><div><div class="eyebrow">ABOUT THE PROJECT</div><h1>Built for Bedrock creators.</h1><p class="sub">Bedrock Studio is an independent browser-based toolkit for making Minecraft Bedrock resource packs and add-ons.</p></div></div>
+<div class="panel"><h2>Current features</h2><ul style="color:var(--muted);line-height:2"><li>Resource pack manifest generator</li><li>Texture and asset import into a resource pack</li><li>Pack icon support</li><li>Export as .mcpack</li><li>Behavior pack + resource pack starter export as .mcaddon</li><li>JSON validation, formatting and download</li></ul></div>
+<div class="panel"><h2>Project links</h2><p><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer" style="color:var(--green2)">GitHub repository ↗</a></p><p class="hint">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Microsoft.</p></div></section>
+<div class="footer">Bedrock Studio • Early access • Projects are processed locally in your browser.</div>
+</main></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const pages=["home","resource","addon","json"];
+function showPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));window.scrollTo(0,0);if(page==="resource")refreshManifest();}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2800)}
+function uuid(){return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)})}
+function version(value){const a=String(value||"1.0.0").split(".").slice(0,3).map(x=>Math.max(0,parseInt(x,10)||0));while(a.length<3)a.push(0);return a}
+function safeName(s){return String(s||"pack").replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"").slice(0,50)||"pack"}
+let rpFiles=[],iconFile=null;
+$("rp-files").addEventListener("change",e=>{Array.from(e.target.files||[]).forEach(f=>rpFiles.push(f));renderFiles();e.target.value="";});
+function renderFiles(){const root=$("rp-file-list");root.innerHTML="";if(!rpFiles.length){root.innerHTML='<small class="hint">No assets added yet.</small>';return;}rpFiles.forEach((f,i)=>{const d=document.createElement("div");d.className="file";const s=document.createElement("span");s.textContent=f.name+" · "+Math.max(1,Math.round(f.size/1024))+" KB";const b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{rpFiles.splice(i,1);renderFiles()};d.append(s,b);root.append(d);});}
+$("rp-icon").addEventListener("change",e=>{iconFile=e.target.files[0]||null;const p=$("rp-icon-preview");if(iconFile){const u=URL.createObjectURL(iconFile);p.innerHTML="";const img=document.createElement("img");img.src=u;p.append(img)}else p.textContent="🟩"});
+function rpManifest(){return{format_version:2,header:{name:$("rp-name").value||"My Resource Pack",description:$("rp-desc").value||"Created with Bedrock Studio",uuid:uuid(),version:version($("rp-version").value),min_engine_version:version($("rp-min").value)},modules:[{type:"resources",uuid:uuid(),version:version($("rp-version").value)}]};}
+let currentManifest=null;
+function refreshManifest(){currentManifest=rpManifest();$("rp-manifest").textContent=JSON.stringify(currentManifest,null,2);}
+$("rp-preview").onclick=refreshManifest;
+async function fileBytes(file){return await file.arrayBuffer()}
+async function makeZip(){if(!window.JSZip){toast("ZIP library could not load. Check your internet connection.");return null;}return new JSZip()}
+$("rp-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const manifest=rpManifest();zip.file("manifest.json",JSON.stringify(manifest,null,2));if(iconFile)zip.file("pack_icon.png",await fileBytes(iconFile));const folder=$("rp-folder").value;for(const f of rpFiles)zip.file(folder+"/"+f.name,await fileBytes(f));zip.file("README.txt","Resource pack created with Bedrock Studio.\\nAdd your textures and other assets to the appropriate folders.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName($("rp-name").value)+".mcpack");toast("Resource pack exported!");};
+$("rp-reset").onclick=()=>{if(!confirm("Reset the resource pack form and remove selected files?"))return;$("rp-name").value="My First Resource Pack";$("rp-desc").value="Created with Bedrock Studio";$("rp-version").value="1.0.0";$("rp-min").value="1.20.0";$("rp-author").value="";rpFiles=[];iconFile=null;$("rp-icon").value="";$("rp-icon-preview").textContent="🟩";renderFiles();refreshManifest()};
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$("ad-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const name=$("ad-name").value||"My Add-on",identifier=$("ad-entity").value.trim(),health=Math.max(1,Math.min(2048,Number($("ad-health").value)||20)),speed=Math.max(0,Math.min(10,Number($("ad-speed").value)||0.25));if(!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/i.test(identifier)){toast("Use an identifier like creator:example_mob");return;}const bpId=uuid(),rpId=uuid(),bpModule=uuid(),rpModule=uuid();const bp={format_version:2,header:{name:name+" BP",description:$("ad-desc").value,uuid:bpId,version:[1,0,0],min_engine_version:[1,20,0]},modules:[{type:"data",uuid:bpModule,version:[1,0,0]}],dependencies:[{uuid:rpId,version:[1,0,0]}]};const rp={format_version:2,header:{name:name+" RP",description:"Resources for "+name,uuid:rpId,version:[1,0,0],min_engine_version:[1,20,0]},modules:[{type:"resources",uuid:rpModule,version:[1,0,0]}]};const entity={"format_version":"1.20.0","minecraft:entity":{description:{identifier:identifier,is_spawnable:true,is_summonable:true,is_experimental:false},components:{"minecraft:health":{value:health,max:health},"minecraft:movement":{value:speed},"minecraft:physics":{},"minecraft:pushable":{is_pushable:true,is_pushable_by_piston:true},"minecraft:collision_box":{width:0.6,height:1.8}}}};zip.file("Behavior_Pack/manifest.json",JSON.stringify(bp,null,2));zip.file("Resource_Pack/manifest.json",JSON.stringify(rp,null,2));zip.file("Behavior_Pack/entities/example_mob.json",JSON.stringify(entity,null,2));zip.file("README.txt","Starter add-on generated by Bedrock Studio.\\nImport the .mcaddon into Minecraft Bedrock.\\nThe sample entity has no custom geometry or texture yet. Add a client entity and model/texture to the resource pack to complete its appearance.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName(name)+".mcaddon");toast("Add-on starter exported!");};
+$("json-check").onclick=()=>{try{JSON.parse($("json-input").value);$("json-result").textContent="✓ Valid JSON";$("json-result").style.color="var(--green2)"}catch(e){$("json-result").textContent="✕ "+e.message;$("json-result").style.color="var(--red)"}};
+$("json-format").onclick=()=>{try{$("json-input").value=JSON.stringify(JSON.parse($("json-input").value),null,2);$("json-result").textContent="JSON formatted successfully.";$("json-result").style.color="var(--green2)"}catch(e){$("json-result").textContent="✕ "+e.message;$("json-result").style.color="var(--red)"}};
+$("json-download").onclick=()=>{try{const data=JSON.stringify(JSON.parse($("json-input").value),null,2);downloadBlob(new Blob([data],{type:"application/json"}),"bedrock-file.json");toast("JSON downloaded.")}catch(e){$("json-result").textContent="✕ Fix JSON errors before downloading.";$("json-result").style.color="var(--red)"}};
+$("json-tab-sample").onclick=()=>{$("json-input").value=JSON.stringify({"format_version":"1.20.0","minecraft:entity":{description:{identifier:"creator:example_mob",is_spawnable:true,is_summonable:true,is_experimental:false},components:{"minecraft:health":{value:20,max:20},"minecraft:movement":{value:0.25}}}},null,2);$("json-tab-sample").classList.add("active");$("json-tab-edit").classList.remove("active")};
+$("json-tab-edit").onclick=()=>{$("json-tab-edit").classList.add("active");$("json-tab-sample").classList.remove("active")};
+refreshManifest();renderFiles();
+})();
+</script></body></html>
