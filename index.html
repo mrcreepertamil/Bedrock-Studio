@@ -112,7 +112,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="maker-menu">
 <button class="maker-choice" data-go="resource"><span class="maker-icon">🎨</span><span><strong>Resource Pack Maker</strong><small>Create a resource pack with textures, assets, and pack settings.</small></span><b>→</b></button>
 <button class="maker-choice" data-go="addon"><span class="maker-icon">🧩</span><span><strong>Add-on Maker</strong><small>Create and manage add-on projects with multiple JSON files in one .mcaddon.</small></span><b>→</b></button>
-<button class="maker-choice" data-go="model"><span class="maker-icon">🧊</span><span><strong>Model Maker</strong><small>Build a 3D Bedrock model from cubes, edit parts, and export geometry.</small></span><b>→</b></button>
+<button class="maker-choice" data-go="model"><span class="maker-icon">🧊</span><span><strong>Model Maker</strong><small>Build, rig, texture, animate, and export Bedrock entity models in a full 3D editor.</small></span><b>→</b></button>
 </div>
 <div class="notice">Your projects are saved locally in this browser. Exported files stay on your device.</div>
 </section>
@@ -265,8 +265,6 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="field"><label for="mm-name">Model name</label><input id="mm-name" value="my_model" maxlength="40"></div>
 <div class="row"><div class="field"><label for="mm-namespace">Entity namespace</label><input id="mm-namespace" value="creator" maxlength="32"></div><div class="field"><label for="mm-identifier">Entity name</label><input id="mm-identifier" value="my_model" maxlength="40"></div></div>
 <div class="row"><div class="field"><label for="mm-tex-width">Texture width</label><input id="mm-tex-width" type="number" min="1" max="512" value="64"></div><div class="field"><label for="mm-tex-height">Texture height</label><input id="mm-tex-height" type="number" min="1" max="512" value="64"></div></div>
-<div class="field"><label for="mm-texture">Optional texture (PNG)</label><input id="mm-texture" type="file" accept="image/png"></div>
-<div id="mm-texture-status" class="hint">No texture selected. Geometry can still be exported.</div>
 <div class="model-toolbar"><button class="btn primary" id="mm-add-cube">＋ Add cube</button><button class="btn" id="mm-duplicate">Duplicate</button><button class="btn" id="mm-delete">Delete part</button></div>
 <h2 class="model-subhead">Model parts</h2>
 <div id="mm-parts" class="model-parts"><p class="hint">Add a cube to start building.</p></div>
