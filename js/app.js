@@ -314,6 +314,7 @@ async function exportProject(){
   toast("Add-on package exported. Choose a save folder to also save the unpacked project files.");
  }
 }
+document.querySelectorAll("[data-project-add]").forEach(button=>button.addEventListener("click",()=>{const type=button.dataset.projectAdd;const names={entity:"my_entity",block:"my_block",feature:"my_feature",feature_rule:"my_feature_rule",custom:"custom_file"};$("project-file-type").value=type;$("project-file-name").value=names[type]||"new_file";addProjectFile();}));
 $("project-create").onclick=createProject;$("project-back").onclick=()=>{$("addon-editor").classList.add("hidden");$("addon-home").classList.remove("hidden");activeProjectId=null;renderRecentProjects()};$("project-add-file").onclick=addProjectFile;$("project-save-file").onclick=saveProjectFile;$("project-delete-file").onclick=deleteProjectFile;$("project-validate-file").onclick=()=>{try{JSON.parse($("project-json-content").value);$("project-file-status").textContent="✓ Valid JSON";}catch(e){$("project-file-status").textContent="Invalid JSON: "+e.message;}};$("project-export").onclick=exportProject;
 ["project-name","project-desc","project-namespace"].forEach(id=>$(id).addEventListener("change",updateProjectMeta));
 
