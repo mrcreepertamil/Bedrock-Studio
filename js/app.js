@@ -229,7 +229,60 @@ feature:{pack:"Behavior_Pack",path:"features/"+identifier+".json",data:{"format_
 feature_rule:{pack:"Behavior_Pack",path:"feature_rules/"+identifier+".json",data:{"format_version":"1.13.0","minecraft:feature_rules":{description:{identifier:id,places_feature:ns+":"+identifier.replace(/_rule$/,"")},conditions:{placement_pass:"underground_pass","minecraft:biome_filter":[{test:"has_biome_tag",operator:"==",value:"overworld"}]},distribution:{iterations:1,x:0,y:0,z:0}}}},
 custom:{pack:"Behavior_Pack",path:"custom/"+identifier+".json",data:{format_version:"1.0.0",description:"Edit this JSON for your add-on."}}
 };return templates[type]||templates.custom}
-async function addProjectFile(){const p=currentProject();if(!p)return;const type=$("project-file-type").value;let name=$("project-file-name").value.trim().replace(/\.json$/i,"").replace(/[^a-z0-9_-]/gi,"_").toLowerCase()||"new_file";const base=starterJson(type,name);let path=base.path,n=2;while(p.files.some(f=>f.pack===base.pack&&f.path===path)){path=base.path.replace(/\.json$/,"_"+n+".json");n++;}const file={id:makeProjectId(),type,pack:base.pack,path,content:JSON.stringify(base.data,null,2)};p.files.push(file);p.updated=Date.now();saveAddonProjects();renderProjectFiles();selectProjectFile(file.id);$("project-file-name").value=name+"_2";try{if(await persistProjectToFolder(p))$("project-file-status").textContent="Added and saved "+file.pack+"/"+file.path+" to your selected folder.";}catch(e){$("project-file-status").textContent="Added in browser, but folder sync failed: "+e.message;}}
+function addOrMergeProjectJson(p,type,pack,path,data,merge){
+ const existing=p.files.find(f=>f.pack===pack&&f.path===path);
+ if(existing){
+  try{
+   const current=JSON.parse(existing.content);
+   const combined=merge?merge(current,data):{...current,...data};
+   existing.content=JSON.stringify(combined,null,2);
+   existing.type=type;
+   return {file:existing,merged:true,conflict:false};
+  }catch(e){}
+ }
+ let finalPath=path,n=2;
+ while(p.files.some(f=>f.pack===pack&&f.path===finalPath)){
+  finalPath=path.replace(/\.json$/,"_"+n+".json");n++;
+ }
+ const file={id:makeProjectId(),type,pack,path:finalPath,content:JSON.stringify(data,null,2)};
+ p.files.push(file);
+ return {file,merged:false,conflict:finalPath!==path};
+}
+async function addProjectFile(){
+ const p=currentProject();if(!p)return;
+ const type=$("project-file-type").value;
+ let name=$("project-file-name").value.trim().replace(/\.json$/i,"").replace(/[^a-z0-9_-]/gi,"_").toLowerCase()||"new_file";
+ const base=starterJson(type,name);
+ let path=base.path,n=2;
+ while(p.files.some(f=>f.pack===base.pack&&f.path===path)){path=base.path.replace(/\.json$/,"_"+n+".json");n++;}
+ const file={id:makeProjectId(),type,pack:base.pack,path,content:JSON.stringify(base.data,null,2)};
+ p.files.push(file);
+ const resourceNotes=[];
+ if(type==="entity"){
+  const entityId=base.data["minecraft:entity"].description.identifier;
+  const resourceName=path.split("/").pop().replace(/\.json$/,"");
+  const clientEntity={"format_version":"1.10.0","minecraft:client_entity":{description:{identifier:entityId,materials:{default:"entity_alphatest"},textures:{default:"textures/entity/"+resourceName},geometry:{default:"geometry.humanoid"},render_controllers:["controller.render.default"]}}};
+  const result=addOrMergeProjectJson(p,"client_entity","Resource_Pack","entity/"+resourceName+".entity.json",clientEntity);
+  resourceNotes.push(result.file.path);
+  resourceNotes.push("Add your mob texture at Resource_Pack/textures/entity/"+resourceName+".png; the starter uses Minecraft's humanoid geometry.");
+ }else if(type==="block"){
+  const blockId=base.data["minecraft:block"].description.identifier;
+  const textureKey=blockId.split(":").pop();
+  const blockAtlas={"format_version":"1.1.0"};
+  blockAtlas[textureKey]={textures:textureKey};
+  const terrainAtlas={resource_pack_name:"vanilla",texture_name:"atlas.terrain",texture_data:{}};
+  terrainAtlas.texture_data[textureKey]={textures:"textures/blocks/"+textureKey};
+  const blockResult=addOrMergeProjectJson(p,"block_atlas","Resource_Pack","blocks.json",blockAtlas,(current,added)=>({...current,...added}));
+  const terrainResult=addOrMergeProjectJson(p,"terrain_texture","Resource_Pack","textures/terrain_texture.json",terrainAtlas,(current,added)=>({...current,resource_pack_name:current.resource_pack_name||added.resource_pack_name,texture_name:current.texture_name||added.texture_name,texture_data:{...(current.texture_data||{}),...added.texture_data}}));
+  resourceNotes.push(blockResult.file.path,terrainResult.file.path);
+  resourceNotes.push("Add your block texture at Resource_Pack/textures/blocks/"+textureKey+".png.");
+ }
+ p.updated=Date.now();saveAddonProjects();renderProjectFiles();selectProjectFile(file.id);$("project-file-name").value=name+"_2";
+ const summary="Added "+file.pack+"/"+file.path+(resourceNotes.length?" and generated Resource Pack setup: "+resourceNotes.join(" · "):"")+".";
+ $("project-file-status").textContent=summary;
+ try{if(await persistProjectToFolder(p))$("project-file-status").textContent=summary+" Synced to your selected folder.";}
+ catch(e){$("project-file-status").textContent=summary+" Added in browser, but folder sync failed: "+e.message;}
+}
 function renderProjectFiles(){const p=currentProject(),root=$("project-files");if(!p)return;root.innerHTML="";$("project-file-count").textContent=p.files.length+" FILE"+(p.files.length===1?"":"S");if(!p.files.length){root.innerHTML='<p class="hint">No JSON files yet. Add one above.</p>';return;}p.files.forEach(f=>{const b=document.createElement("button");b.className="project-file-button"+(f.id===activeFileId?" active":"");b.innerHTML="";const strong=document.createElement("strong");strong.textContent=f.path.split("/").pop();const small=document.createElement("small");small.textContent=(f.pack==="Behavior_Pack"?"Behavior Pack":"Resource Pack")+" · "+f.path;b.append(strong,small);b.onclick=()=>selectProjectFile(f.id);root.append(b);});}
 function selectProjectFile(id){const p=currentProject(),f=p&&p.files.find(x=>x.id===id);if(!f)return;activeFileId=id;$("project-file-path").value=f.path;$("project-file-pack").value=f.pack;$("project-json-content").value=f.content;renderProjectFiles();$("project-file-status").textContent="Editing "+f.path;}
 async function saveProjectFile(){const p=currentProject(),f=p&&p.files.find(x=>x.id===activeFileId);if(!f){$("project-file-status").textContent="Select a file first.";return false;}const path=$("project-file-path").value.trim().replace(/^\/+|\.\.+/g,"");if(!path||!path.toLowerCase().endsWith(".json")||path.includes("\\")||path.split("/").some(x=>!x||x==="."||x==="..")){$("project-file-status").textContent="Use a safe relative file path ending in .json.";return false;}const pack=$("project-file-pack").value;if(p.files.some(x=>x.id!==f.id&&x.pack===pack&&x.path===path)){$("project-file-status").textContent="Another file already uses that path in this pack.";return false;}let parsed;try{parsed=JSON.parse($("project-json-content").value)}catch(e){$("project-file-status").textContent="Invalid JSON: "+e.message;return false;}const oldPath=f.pack+"/"+f.path;f.path=path;f.pack=pack;f.content=JSON.stringify(parsed,null,2);p.updated=Date.now();saveAddonProjects();renderProjectFiles();try{const storage=window.BedrockStorage;if(storage){await storage.ready;if(storage.hasStoredFolder()){if(!await storage.ensurePermission())throw new Error("Reconnect the save folder and allow access.");const folder=safeName(p.name)+"_"+String(p.id).slice(-6);if(oldPath!==f.pack+"/"+f.path)await storage.remove(oldPath,folder);if(!await persistProjectToFolder(p))throw new Error(storage.lastError||"Folder sync failed.");$("project-file-status").textContent="Saved "+f.pack+"/"+f.path+" and synced all project files to your folder.";return true;}}$("project-file-status").textContent="Saved "+path+" in this browser. Choose a save folder to sync it to your device.";}catch(e){$("project-file-status").textContent="Saved in browser, but folder sync failed: "+e.message;}return true;}
