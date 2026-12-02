@@ -59,7 +59,7 @@ function restore() {
   }
 }
 function addPart(source) {
-  const base = source || {name:"cube_" + nextPart, origin:[-2,0,-2], size:[4,4,4], uv:[0,0], color:palette[(nextPart-1)%palette.length]};
+  const base = source || {name:"cube_" + nextPart, origin:[(parts.length % 4) * 5 - 2,0,-2 - Math.floor(parts.length / 4) * 5], size:[4,4,4], uv:[0,0], color:palette[(nextPart-1)%palette.length]};
   const part = {
     id:makeId(),
     name:base.name || "cube_" + nextPart,
@@ -134,7 +134,7 @@ function updateSelectedFromInputs() {
 function drawScene() {
   if (!three || !rootGroup) return;
   while (rootGroup.children.length) {
-    const child = rootGroup.children.pop();
+    const child = rootGroup.children[0];
     rootGroup.remove(child);
     if (child.geometry) child.geometry.dispose();
     if (child.material) {
@@ -176,7 +176,7 @@ async function init3D() {
   const viewport = byId("mm-viewport");
   try {
     const [THREE, Orbit] = await Promise.all([
-      import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"),
+      import("three"),
       import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js")
     ]);
     three = THREE;
@@ -254,15 +254,26 @@ function geometryDocument() {
   const entityName = safeToken(byId("mm-identifier").value, modelName);
   const textureWidth = Math.max(1, Math.min(512, Number(byId("mm-tex-width").value) || 64));
   const textureHeight = Math.max(1, Math.min(512, Number(byId("mm-tex-height").value) || 64));
-  const bones = parts.map((part) => ({
-    name:safeToken(part.name, "cube"),
+  const usedBoneNames = new Set();
+  const bones = parts.map((part) => {
+    const baseBoneName = safeToken(part.name, "cube");
+    let boneName = baseBoneName;
+    let suffix = 2;
+    while (usedBoneNames.has(boneName)) {
+      boneName = baseBoneName + "_" + suffix;
+      suffix++;
+    }
+    usedBoneNames.add(boneName);
+    return {
+    name:boneName,
     pivot:[0,0,0],
     cubes:[{
       origin:part.origin.map((value) => Number(value)),
       size:part.size.map((value) => Number(value)),
       uv:part.uv.map((value) => Number(value))
     }]
-  }));
+  };
+  });
   return {
     format_version:"1.12.0",
     "minecraft:geometry":[{
@@ -277,6 +288,13 @@ function geometryDocument() {
       bones
     }]
   };
+}
+function makeUuid() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") return window.makeUuid();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = Math.random() * 16 | 0;
+    return (c === "x" ? r : (r & 3 | 8)).toString(16);
+  });
 }
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
@@ -314,8 +332,8 @@ async function exportResourcePack() {
   const zip = new JSZip();
   const manifest = {
     format_version:2,
-    header:{name:name + " Model Resources",description:"Model assets created with Bedrock Studio",uuid:crypto.randomUUID(),version:[1,0,0],min_engine_version:[1,20,0]},
-    modules:[{type:"resources",uuid:crypto.randomUUID(),version:[1,0,0]}]
+    header:{name:name + " Model Resources",description:"Model assets created with Bedrock Studio",uuid:makeUuid(),version:[1,0,0],min_engine_version:[1,20,0]},
+    modules:[{type:"resources",uuid:makeUuid(),version:[1,0,0]}]
   };
   zip.file("manifest.json", JSON.stringify(manifest, null, 2));
   zip.file("models/entity/" + name + ".geo.json", JSON.stringify(geometryDocument(), null, 2));
