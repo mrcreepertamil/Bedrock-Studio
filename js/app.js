@@ -154,19 +154,22 @@ $("fm-preview-btn").onclick=()=>{const d=buildFeatureData();if(d)$("fm-preview")
 $("fm-download").onclick=()=>{const d=buildFeatureData();if(d)downloadJsonFile(d.feature,safeName(d.identifier.split(":").pop()));};
 $("frm-preview-btn").onclick=()=>{const d=buildFeatureRuleData();if(d)$("frm-preview").textContent=JSON.stringify(d.rule,null,2);};
 $("frm-download").onclick=()=>{const d=buildFeatureRuleData();if(d)downloadJsonFile(d.rule,safeName(d.identifier.split(":").pop()));};
-async function downloadBlob(blob,name){
+async function downloadBlob(blob,name,subfolder){
  const storage=window.BedrockStorage;
  if(storage){
   try{
    await storage.ready;
    if(storage.hasFolder()){
-    const saved=await storage.save(blob,name);
-    if(saved){toast("Saved "+name+" directly into your selected folder.");return true;}
-    browserDownload(blob,name);toast("Folder access was unavailable. Downloaded "+name+" instead; reconnect your save folder to retry.");return false;
+    const saved=await storage.save(blob,name,subfolder||"");
+    if(saved){toast("Saved "+name+(subfolder?" in "+subfolder:"")+" inside your selected folder.");return true;}
+    const reason=storage.lastError?": "+storage.lastError:"";
+    browserDownload(blob,name);
+    toast("Could not save to the selected folder"+reason+". Downloaded the file instead.");
+    return false;
    }
-   if(storage.hasStoredFolder())toast("Your save folder needs permission. Press Reconnect save folder, then export again.");
+   if(storage.hasStoredFolder())toast("Your save folder needs permission. Press Reconnect save folder, allow access, then export again.");
    else toast("No save folder selected. Downloaded "+name+" using your browser.");
-  }catch(error){toast("Folder save failed. Using browser download instead.");}
+  }catch(error){toast("Folder save failed: "+(error.message||"unknown error")+". Downloaded the file instead.");}
  }
  browserDownload(blob,name);return false;
 }
@@ -193,7 +196,7 @@ function renderProjectFiles(){const p=currentProject(),root=$("project-files");i
 function selectProjectFile(id){const p=currentProject(),f=p&&p.files.find(x=>x.id===id);if(!f)return;activeFileId=id;$("project-file-path").value=f.path;$("project-file-pack").value=f.pack;$("project-json-content").value=f.content;renderProjectFiles();$("project-file-status").textContent="Editing "+f.path;}
 function saveProjectFile(){const p=currentProject(),f=p&&p.files.find(x=>x.id===activeFileId);if(!f){$("project-file-status").textContent="Select a file first.";return false;}const path=$("project-file-path").value.trim().replace(/^\/+|\.\.+/g,"");if(!path||!path.toLowerCase().endsWith(".json")||path.includes("\\")||path.split("/").some(x=>!x||x==="."||x==="..")){$("project-file-status").textContent="Use a safe relative file path ending in .json.";return false;}if(p.files.some(x=>x.id!==f.id&&x.pack===$("project-file-pack").value&&x.path===path)){$("project-file-status").textContent="Another file already uses that path in this pack.";return false;}try{JSON.parse($("project-json-content").value)}catch(e){$("project-file-status").textContent="Invalid JSON: "+e.message;return false;}f.path=path;f.pack=$("project-file-pack").value;f.content=$("project-json-content").value;p.updated=Date.now();saveAddonProjects();renderProjectFiles();$("project-file-status").textContent="Saved "+path;return true;}
 function deleteProjectFile(){const p=currentProject();if(!p||!activeFileId)return;if(!confirm("Delete this JSON file from the project?"))return;p.files=p.files.filter(x=>x.id!==activeFileId);activeFileId=null;saveAddonProjects();renderProjectFiles();$("project-json-content").value="";$("project-file-path").value="";$("project-file-status").textContent="File deleted.";}
-async function exportProject(){const p=currentProject();if(!p)return;if(activeFileId&&!saveProjectFile())return;const zip=await makeZip();if(!zip)return;const bpId=uuid(),rpId=uuid(),bpModule=uuid(),rpModule=uuid();const ver=[1,0,0];const bp={format_version:2,header:{name:p.name+" BP",description:p.description,uuid:bpId,version:ver,min_engine_version:[1,20,0]},modules:[{type:"data",uuid:bpModule,version:ver}],dependencies:[{uuid:rpId,version:ver}]};const rp={format_version:2,header:{name:p.name+" RP",description:"Resources for "+p.name,uuid:rpId,version:ver,min_engine_version:[1,20,0]},modules:[{type:"resources",uuid:rpModule,version:ver}]};zip.file("Behavior_Pack/manifest.json",JSON.stringify(bp,null,2));zip.file("Resource_Pack/manifest.json",JSON.stringify(rp,null,2));for(const f of p.files){try{const parsed=JSON.parse(f.content);zip.file(f.pack+"/"+f.path,JSON.stringify(parsed,null,2));}catch(e){toast("Fix invalid JSON in "+f.path+" before exporting.");return;}}zip.file("README.txt","Add-on project exported from Bedrock Studio.\nBehavior and resource pack JSON files are organized in their selected folders.\nTest this add-on in your target Minecraft Bedrock version.\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName(p.name)+".mcaddon");toast("Add-on project exported with "+p.files.length+" JSON file(s)!");}
+async function exportProject(){const p=currentProject();if(!p)return;if(activeFileId&&!saveProjectFile())return;const zip=await makeZip();if(!zip)return;const bpId=uuid(),rpId=uuid(),bpModule=uuid(),rpModule=uuid();const ver=[1,0,0];const bp={format_version:2,header:{name:p.name+" BP",description:p.description,uuid:bpId,version:ver,min_engine_version:[1,20,0]},modules:[{type:"data",uuid:bpModule,version:ver}],dependencies:[{uuid:rpId,version:ver}]};const rp={format_version:2,header:{name:p.name+" RP",description:"Resources for "+p.name,uuid:rpId,version:ver,min_engine_version:[1,20,0]},modules:[{type:"resources",uuid:rpModule,version:ver}]};zip.file("Behavior_Pack/manifest.json",JSON.stringify(bp,null,2));zip.file("Resource_Pack/manifest.json",JSON.stringify(rp,null,2));for(const f of p.files){try{const parsed=JSON.parse(f.content);zip.file(f.pack+"/"+f.path,JSON.stringify(parsed,null,2));}catch(e){toast("Fix invalid JSON in "+f.path+" before exporting.");return;}}zip.file("README.txt","Add-on project exported from Bedrock Studio.\nBehavior and resource pack JSON files are organized in their selected folders.\nTest this add-on in your target Minecraft Bedrock version.\n");const blob=await zip.generateAsync({type:"blob"});const projectFolder=safeName(p.name)+"_"+String(p.id).slice(-6);await downloadBlob(blob,safeName(p.name)+".mcaddon",projectFolder);toast("Add-on project exported with "+p.files.length+" JSON file(s)!");}
 $("project-create").onclick=createProject;$("project-back").onclick=()=>{$("addon-editor").classList.add("hidden");$("addon-home").classList.remove("hidden");activeProjectId=null;renderRecentProjects()};$("project-add-file").onclick=addProjectFile;$("project-save-file").onclick=saveProjectFile;$("project-delete-file").onclick=deleteProjectFile;$("project-validate-file").onclick=()=>{try{JSON.parse($("project-json-content").value);$("project-file-status").textContent="✓ Valid JSON";}catch(e){$("project-file-status").textContent="Invalid JSON: "+e.message;}};$("project-export").onclick=exportProject;
 ["project-name","project-desc","project-namespace"].forEach(id=>$(id).addEventListener("change",updateProjectMeta));
 
