@@ -5,7 +5,7 @@ const PREF_COOKIE="bedrock_studio_prefs";
 function readPreferences(){try{const item=document.cookie.split("; ").find(x=>x.startsWith(PREF_COOKIE+"="));return item?JSON.parse(decodeURIComponent(item.slice(PREF_COOKIE.length+1))):{};}catch(e){return {};}}
 function savePreferences(patch){const prefs={...readPreferences(),...patch};const secure=location.protocol==="https:"?"; Secure":"";document.cookie=PREF_COOKIE+"="+encodeURIComponent(JSON.stringify(prefs))+"; Max-Age=15552000; Path=/; SameSite=Lax"+secure;return prefs;}
 
-function showPage(page){if(!pages.includes(page))page="home";document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));savePreferences({lastPage:page});window.scrollTo(0,0);if(page==="resource")refreshManifest();if(page==="addon")renderRecentProjects();}
+function showPage(page){if(!pages.includes(page))page="home";document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));savePreferences({lastPage:page});window.scrollTo(0,0);if(page==="resource")refreshManifest();if(page==="addon"){$("addon-editor").classList.add("hidden");$("addon-home").classList.remove("hidden");activeProjectId=null;activeFileId=null;renderRecentProjects();}}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
