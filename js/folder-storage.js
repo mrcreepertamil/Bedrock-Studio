@@ -30,17 +30,32 @@ async function chooseFolder(){
   updateButton();
  }catch(error){if(error.name!=="AbortError")alert("Could not select that folder: "+error.message);}
 }
-async function save(blob,name){
+let lastError="";
+async function save(blob,name,subfolder){
  await storageReady;
- if(!directoryHandle)return false;
+ lastError="";
+ if(!directoryHandle){lastError="No save folder is selected.";return false;}
  try{
   let permission=await directoryHandle.queryPermission({mode:"readwrite"});
-  if(permission!=="granted"){permissionGranted=false;updateButton();return false;}
-  const fileHandle=await directoryHandle.getFileHandle(name,{create:true});
+  if(permission!=="granted"){
+   permissionGranted=false;
+   lastError="Folder permission is not granted. Press Reconnect save folder and allow access.";
+   updateButton();return false;
+  }
+  let targetDirectory=directoryHandle;
+  if(subfolder){
+   const safeFolder=String(subfolder).replace(/[\\/]+/g,"_").replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"").slice(0,80);
+   if(!safeFolder)throw new Error("The add-on folder name is invalid.");
+   targetDirectory=await directoryHandle.getDirectoryHandle(safeFolder,{create:true});
+  }
+  const fileHandle=await targetDirectory.getFileHandle(name,{create:true});
   const writable=await fileHandle.createWritable();
   await writable.write(blob);await writable.close();
   permissionGranted=true;updateButton();return true;
- }catch(error){permissionGranted=false;updateButton();return false;}
+ }catch(error){
+  lastError=error&&error.message?error.message:"The browser blocked access to the selected folder.";
+  permissionGranted=false;updateButton();return false;
+ }
 }
 async function init(){
  try{directoryHandle=await loadHandle();if(directoryHandle)permissionGranted=(await directoryHandle.queryPermission({mode:"readwrite"}))==="granted";}
@@ -52,4 +67,4 @@ async function init(){
 let resolveReady;
 const storageReady=new Promise(resolve=>{resolveReady=resolve;});
 const initPromise=init().finally(()=>resolveReady());
-window.BedrockStorage={ready:initPromise,hasFolder:()=>ready&&!!directoryHandle&&permissionGranted,hasStoredFolder:()=>ready&&!!directoryHandle,save};
+window.BedrockStorage={ready:initPromise,hasFolder:()=>ready&&!!directoryHandle&&permissionGranted,hasStoredFolder:()=>ready&&!!directoryHandle,get lastError(){return lastError;},save};
