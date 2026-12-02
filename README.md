@@ -1,43 +1,61 @@
 # Bedrock Studio
 
-A browser-based creation workspace for Minecraft Bedrock resource packs and add-ons.
+**Bedrock Studio** is a browser-based workspace for creating and inspecting Minecraft Bedrock resource packs and add-ons. It is an independent community project and is not an official Minecraft product.
 
-## Current MVP features
+The application is a static website. Pack creation, project editing, and backup files are processed in your browser; Bedrock Studio does not need to upload your project files to its own server.
 
-- Resource pack manifest generator with pack name, description, version, and minimum engine version.
-- Add image and other asset files into a selected resource-pack folder.
-- Optional pack icon support.
-- Export resource packs as `.mcpack` files.
-- Generate a paired behavior pack and resource pack starter with a configurable sample entity.
-- Export the starter add-on as `.mcaddon`.
-- JSON editor with validation, formatting, and download.
-- Pack files are generated in the user's browser; this project does not upload user files to a Bedrock Studio server.
+## Current tools
+
+- **Resource Pack Maker** — create a resource-pack manifest, add assets and an optional pack icon, browse vanilla textures for replacement, and export a `.mcpack`.
+- **Add-on Workspace** — organize Behavior Pack and Resource Pack files in projects, start from entity/block/feature templates, edit JSON and JavaScript files, and export a paired `.mcaddon`.
+- **Entity and Block tools** — generate starter add-on files for custom entities and blocks.
+- **World-generation tools** — create feature and feature-rule JSON for world-generation experiments.
+- **JSON Editor** — edit, format, validate, preview, and download JSON.
+- **Pack Inspector** — inspect `.mcpack`, `.mcaddon`, and ZIP archives; review manifests, UUIDs, dependencies, JSON syntax, and file inventory.
+- **Visual scripting** — assemble supported event/action blocks and generate starter Script API code.
+- **3D Model Maker** — build bone-and-cube geometry, edit face UVs, paint textures, create animation clips/keyframes, preview animations, and export geometry/animation files or a resource-pack archive.
+- **Project backup and restore** — export add-on projects and the saved Model Maker workspace into a JSON backup, then merge or restore that backup in the browser.
+- **Folder storage** — where supported by the browser, save project files and exports to a user-selected local folder.
+
+Feature coverage and Minecraft compatibility vary by tool. Treat generated files as starting points and test them in the exact Bedrock version and platform you target.
 
 ## Run locally
 
-Open `index.html` in a modern browser. ZIP export uses JSZip from a CDN, so an internet connection is needed for that feature.
+1. Download or clone this repository.
+2. Serve the repository root with a local web server.
+3. Open the local URL in a modern browser.
 
-## Publish with GitHub Pages
+The app uses JavaScript modules and dynamic imports, so serving it over HTTP is more reliable than opening `index.html` directly with a `file://` URL. ZIP packaging uses JSZip from a CDN, and the 3D editor loads Three.js modules; those features need an internet connection unless the dependencies are hosted locally.
 
-1. Open the repository's **Settings**.
-2. Select **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/(root)`, then save.
-5. Wait for GitHub Pages to publish the site.
+## Hosting
 
-Expected URL: https://mrcreepertamil.github.io/Bedrock-Studio/
+The project is configured for deployment with **Cloudflare Pages** from the `main` branch. The live site is:
 
-## Project status and limitations
+https://bedrockstudio.pages.dev/
 
-This is an early MVP, not a complete visual add-on editor. The add-on generator creates starter manifests and a basic behavior entity JSON; it does not yet create custom geometry, animations, client entity definitions, spawn rules, recipes, or every possible Bedrock component. Always test generated packs in the Minecraft Bedrock version you target.
+## Data and privacy
+
+- Add-on projects and Model Maker state are stored in browser storage unless you use the optional folder-storage feature.
+- Browser storage can be cleared by the browser or operating system. Export backups regularly if your projects matter.
+- Folder access is optional and depends on browser support and permissions.
+- Project backup files may contain your project source and model textures. Store and share them accordingly.
+
+## Development notes
+
+- Main page: `index.html`
+- Application entry point: `js/main.js`
+- Main application logic: `js/app.js`
+- 3D Model Maker: `js/model-maker.js`
+- Pack Inspector: `js/pack-inspector.js`
+- Folder storage: `js/folder-storage.js`
+- Project backup/restore: `js/project-backups.js`
+
+The application is currently a client-side toolset, not a full replacement for Minecraft's official development documentation or a complete game-runtime debugger.
 
 ## Licensing
 
-The project is intended to use a hybrid licensing approach. The repository must clearly identify which individual files or components are MIT-licensed and which are proprietary before redistribution terms are unambiguous. Until those notices are added, do not assume the entire repository is MIT-licensed.
+The repository has used a hybrid licensing intention. Check the individual file/component notices before reusing or redistributing code; do not assume every part of the repository has identical licensing terms.
 
 ## Disclaimer
 
-Bedrock Studio is an independent community project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
-
-## Hosting
-This static site is deployed with Cloudflare Pages from the `main` branch.
+Minecraft is a trademark of Microsoft. Bedrock Studio is an independent community project and is not approved by, affiliated with, or associated with Mojang or Microsoft.
