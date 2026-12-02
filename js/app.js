@@ -39,6 +39,12 @@ function vanillaCategory(path){
  if(p.includes("/particle")||p.includes("/particles/"))return "particle";
  return "other";
 }
+function openUiTextureEditor(){
+ $("vanilla-category").value="ui";$("vanilla-search").value="";vanillaVisibleCount=60;
+ if(!vanillaLoaded){loadVanillaTextures().then(()=>{if(vanillaLoaded){renderVanillaTextures();$("vanilla-panel-anchor")?.scrollIntoView({behavior:"smooth",block:"start"});}});return;}
+ renderVanillaTextures();$("vanilla-editor").classList.add("hidden");$("vanilla-panel-anchor")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("ui-texture-open").addEventListener("click",openUiTextureEditor);
 function vanillaRawUrl(path){return "https://raw.githubusercontent.com/"+VANILLA_REPO+"/"+VANILLA_BRANCH+"/"+path.split("/").map(encodeURIComponent).join("/");}
 async function loadVanillaTextures(){
  const status=$("vanilla-status"),button=$("vanilla-load");
