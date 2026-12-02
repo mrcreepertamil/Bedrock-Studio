@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <path fill="#20362d" stroke="#9bdf62" stroke-width="2" shape-rendering="crispEdges" d="M4 1H32L35 4V32L32 35H4L1 32V4Z"/>
+  <path fill="none" stroke="#52734b" stroke-width="1" shape-rendering="crispEdges" d="M12 3H24M3 12V24M33 12V24M12 33H24"/>
+  <path fill="none" stroke="#c7f49b" stroke-width="1" shape-rendering="crispEdges" d="M4 2H10M2 4V10M26 2H32M34 4V10M2 26V32M4 34H10M26 34H32M34 26V32"/>
+</svg>
