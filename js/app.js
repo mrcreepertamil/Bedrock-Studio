@@ -154,7 +154,22 @@ $("fm-preview-btn").onclick=()=>{const d=buildFeatureData();if(d)$("fm-preview")
 $("fm-download").onclick=()=>{const d=buildFeatureData();if(d)downloadJsonFile(d.feature,safeName(d.identifier.split(":").pop()));};
 $("frm-preview-btn").onclick=()=>{const d=buildFeatureRuleData();if(d)$("frm-preview").textContent=JSON.stringify(d.rule,null,2);};
 $("frm-download").onclick=()=>{const d=buildFeatureRuleData();if(d)downloadJsonFile(d.rule,safeName(d.identifier.split(":").pop()));};
-function downloadBlob(blob,name){if(window.BedrockStorage&&window.BedrockStorage.hasFolder()){window.BedrockStorage.save(blob,name).then(saved=>{if(!saved)browserDownload(blob,name)}).catch(()=>browserDownload(blob,name));return;}browserDownload(blob,name)}
+async function downloadBlob(blob,name){
+ const storage=window.BedrockStorage;
+ if(storage){
+  try{
+   await storage.ready;
+   if(storage.hasFolder()){
+    const saved=await storage.save(blob,name);
+    if(saved){toast("Saved "+name+" directly into your selected folder.");return true;}
+    browserDownload(blob,name);toast("Folder access was unavailable. Downloaded "+name+" instead; reconnect your save folder to retry.");return false;
+   }
+   if(storage.hasStoredFolder())toast("Your save folder needs permission. Press Reconnect save folder, then export again.");
+   else toast("No save folder selected. Downloaded "+name+" using your browser.");
+  }catch(error){toast("Folder save failed. Using browser download instead.");}
+ }
+ browserDownload(blob,name);return false;
+}
 function browserDownload(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 
 let addonProjects=loadAddonProjects(),activeProjectId=null,activeFileId=null;
