@@ -310,12 +310,12 @@ async function exportProject(){
  }
  const zip=await makeZip();if(!zip)return;
  const bpId=uuid(),rpId=uuid(),bpModule=uuid(),rpModule=uuid(),ver=[1,0,0];
+ const scriptFiles=p.files.filter(f=>f.pack==="Behavior_Pack"&&f.path.toLowerCase().endsWith(".js"));
  const bpModules=[{type:"data",uuid:bpModule,version:ver}],bpDependencies=[{uuid:rpId,version:ver}];
  if(scriptFiles.length){bpModules.push({type:"script",language:"javascript",uuid:uuid(),version:ver,entry:scriptFiles[0].path});bpDependencies.push({module_name:"@minecraft/server",version:"2.0.0"});}
  const bp={format_version:2,header:{name:p.name+" BP",description:p.description,uuid:bpId,version:ver,min_engine_version:scriptFiles.length?[1,21,0]:[1,20,0]},modules:bpModules,dependencies:bpDependencies};
  const rp={format_version:2,header:{name:p.name+" RP",description:"Resources for "+p.name,uuid:rpId,version:ver,min_engine_version:[1,20,0]},modules:[{type:"resources",uuid:rpModule,version:ver}]};
  zip.file("Behavior_Pack/manifest.json",JSON.stringify(bp,null,2));zip.file("Resource_Pack/manifest.json",JSON.stringify(rp,null,2));
- const scriptFiles=p.files.filter(f=>f.pack==="Behavior_Pack"&&f.path.toLowerCase().endsWith(".js"));
  for(const f of p.files){if(f.path.toLowerCase().endsWith(".js")){zip.file(f.pack+"/"+f.path,f.content);continue;}try{const parsed=JSON.parse(f.content);zip.file(f.pack+"/"+f.path,JSON.stringify(parsed,null,2));}catch(e){toast("Fix invalid JSON in "+f.path+" before exporting.");return;}}
  zip.file("README.txt","Add-on project exported from Bedrock Studio.\\nBehavior and resource pack JSON files are organized in their selected folders.\\nTest this add-on in your target Minecraft Bedrock version.\\n");
  const blob=await zip.generateAsync({type:"blob"}),projectFolder=safeName(p.name)+"_"+String(p.id).slice(-6),packageName=safeName(p.name)+".mcaddon";
