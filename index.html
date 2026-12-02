@@ -82,6 +82,16 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .model-layout{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}.model-controls{margin-bottom:16px}.model-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.model-subhead{padding-top:12px;border-top:1px solid var(--line)}.model-parts{display:flex;flex-direction:column;gap:7px;max-height:250px;overflow:auto}.model-part{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1px solid var(--line);border-radius:8px;background:#101c23;color:var(--text);padding:9px 10px;text-align:left}.model-part.active{border-color:var(--green);background:#24392e}.model-part small{color:var(--muted)}.model-workspace{min-width:0}.model-view-panel{margin-bottom:16px}.model-viewport{position:relative;height:480px;min-height:300px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#243943,#0b141a 75%)}.model-viewport canvas{display:block;width:100%;height:100%;touch-action:none}.model-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;pointer-events:none}.model-view-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px}.model-view-footer .hint{margin:0}.model-controls .row{gap:8px}.model-controls .field{min-width:0}.model-controls .field input{min-width:0}.model-selected-panel{min-width:0}
 @media(max-width:900px){.model-layout{grid-template-columns:1fr}.model-viewport{height:390px}.model-controls{order:1}.model-workspace{order:2}}
 @media(max-width:520px){.model-viewport{height:320px}.model-toolbar .btn{flex:1}.model-controls .row{gap:6px}.model-controls .field label{font-size:11px}}
+
+/* Blockbench-inspired editor panels */
+.model-layout{grid-template-columns:minmax(230px,285px) minmax(0,1fr);align-items:start}
+.model-viewport{height:540px;background:radial-gradient(ellipse at 50% 45%,#263d47,#080f14 78%)}
+.mm-tools{background:#13212a}.mm-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.mm-section-title h2{margin:0}
+.mm-tree-row{display:flex;gap:5px;align-items:center;border:1px solid transparent;border-radius:7px;margin:3px 0}.mm-tree-row.active{background:#24392e;border-color:#65845c}.mm-tree-pick{flex:1;text-align:left;background:transparent;border:0;color:var(--text);padding:8px 5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mm-tree-delete{background:transparent;color:var(--red);border:0;padding:5px 10px}
+.mm-face-editor{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mm-face-row{display:grid;grid-template-columns:54px repeat(4,minmax(0,1fr));gap:4px;align-items:center;background:#0d181f;padding:6px;border-radius:7px}.mm-face-row strong{font-size:11px;text-transform:capitalize}.mm-face-row input{width:100%;min-width:0;padding:5px 3px!important;font-size:12px!important;text-align:center}
+.mm-paint-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.mm-paint-grid>div{min-width:0;text-align:center}.mm-paint-grid canvas{width:100%;max-width:300px;aspect-ratio:1;object-fit:contain;background-color:#1c2c34;background-image:linear-gradient(45deg,#263943 25%,transparent 25%),linear-gradient(-45deg,#263943 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263943 75%),linear-gradient(-45deg,transparent 75%,#263943 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;image-rendering:pixelated;border:1px solid var(--line);touch-action:none}#mm-paint-canvas{cursor:crosshair}
+.mm-timeline-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mm-timeline-controls input[type=range]{flex:1;min-width:100px}.mm-timeline-controls strong{font-size:12px;white-space:nowrap}.mm-keyframes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;min-height:34px}.mm-keyframe{background:#253b45;border:1px solid #45616a;color:var(--green2);border-radius:6px;padding:6px 9px;font-size:11px}
+@media(max-width:900px){.model-layout{grid-template-columns:1fr}.model-viewport{height:410px}}@media(max-width:520px){.model-viewport{height:320px}.mm-face-editor{grid-template-columns:1fr}.mm-timeline-controls{align-items:stretch}.mm-timeline-controls>*{min-height:40px}}
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="brand"><span class="logo">B</span>Bedrock Studio</div><div class="topright"><button class="btn" id="choose-save-folder" type="button">Choose save folder</button><span id="folder-status" class="folder-status" role="status">Choose a folder for direct exports</span><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
@@ -260,7 +270,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="model-toolbar"><button class="btn primary" id="mm-add-cube">＋ Add cube</button><button class="btn" id="mm-duplicate">Duplicate</button><button class="btn" id="mm-delete">Delete part</button></div>
 <h2 class="model-subhead">Model parts</h2>
 <div id="mm-parts" class="model-parts"><p class="hint">Add a cube to start building.</p></div>
-<div class="notice">This first version uses cube geometry and separate named bones. Custom mesh editing, rig hierarchies, and animation tools are not included yet.</div>
+<div class="notice">Full editor workspace: parented bones, transform gizmos, face UVs, pixel texture painting, keyframes, and Bedrock exports. Save a project file to back up your work.</div>
 </div>
 <div class="model-workspace">
 <div class="panel model-view-panel">
@@ -274,6 +284,32 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="row"><div class="field"><label for="mm-x">Origin X</label><input id="mm-x" type="number" step="1" value="-2" disabled></div><div class="field"><label for="mm-y">Origin Y</label><input id="mm-y" type="number" step="1" value="0" disabled></div><div class="field"><label for="mm-z">Origin Z</label><input id="mm-z" type="number" step="1" value="-2" disabled></div></div>
 <div class="row"><div class="field"><label for="mm-sx">Size X</label><input id="mm-sx" type="number" min="0.1" max="64" step="0.5" value="4" disabled></div><div class="field"><label for="mm-sy">Size Y</label><input id="mm-sy" type="number" min="0.1" max="64" step="0.5" value="4" disabled></div><div class="field"><label for="mm-sz">Size Z</label><input id="mm-sz" type="number" min="0.1" max="64" step="0.5" value="4" disabled></div></div>
 <div class="row"><div class="field"><label for="mm-uvx">UV X</label><input id="mm-uvx" type="number" min="0" max="512" step="1" value="0" disabled></div><div class="field"><label for="mm-uvy">UV Y</label><input id="mm-uvy" type="number" min="0" max="512" step="1" value="0" disabled></div></div>
+</div>
+<div class="panel mm-tools">
+<div class="mm-section-title"><div><h2>Bone properties</h2><p class="hint">Set pivot, rotation, and parent bone.</p></div></div>
+<div class="field"><label for="mm-parent">Parent bone</label><select id="mm-parent"><option value="">(Root)</option></select></div>
+<div class="row"><div class="field"><label for="mm-px">Pivot X</label><input id="mm-px" type="number" step=".5" value="0"></div><div class="field"><label for="mm-py">Pivot Y</label><input id="mm-py" type="number" step=".5" value="0"></div><div class="field"><label for="mm-pz">Pivot Z</label><input id="mm-pz" type="number" step=".5" value="0"></div></div>
+<div class="row"><div class="field"><label for="mm-rx">Rotation X°</label><input id="mm-rx" type="number" step="1" value="0"></div><div class="field"><label for="mm-ry">Rotation Y°</label><input id="mm-ry" type="number" step="1" value="0"></div><div class="field"><label for="mm-rz">Rotation Z°</label><input id="mm-rz" type="number" step="1" value="0"></div></div>
+<h2>UV editor · face mapping</h2><p class="hint">Set UV origin (U,V) and face size (W,H) for each face.</p><div id="mm-face-editor" class="mm-face-editor"></div>
+</div>
+<div class="panel mm-tools">
+<div class="mm-section-title"><div><h2>Texture painter</h2><p class="hint">Paint directly on a pixel texture, or import a PNG.</p></div></div>
+<div class="field"><label for="mm-texture-upload">Import texture PNG</label><input id="mm-texture-upload" type="file" accept="image/png"></div>
+<div class="row"><div class="field"><label for="mm-brush-color">Brush colour</label><input id="mm-brush-color" type="color" value="#82c98a"></div><div class="field"><label for="mm-brush-size">Brush size</label><input id="mm-brush-size" type="number" min="1" max="32" value="1"></div></div>
+<div class="mm-paint-grid"><div><canvas id="mm-paint-canvas" width="64" height="64"></canvas><p class="hint">Editable texture</p></div><div><canvas id="mm-paint-preview" width="64" height="64"></canvas><p class="hint">Texture preview</p></div></div>
+<div class="actions"><button class="btn small" id="mm-paint-undo">Undo</button><button class="btn small" id="mm-paint-clear">Clear texture</button></div>
+</div>
+<div class="panel mm-tools">
+<div class="mm-section-title"><div><h2>Animation editor</h2><p class="hint">Create clips and add position/rotation keyframes to the selected bone.</p></div><button class="btn small" id="mm-add-clip">＋ New animation</button></div>
+<div class="row"><div class="field"><label for="mm-clip-select">Animation</label><select id="mm-clip-select"></select></div><div class="field"><label for="mm-clip-name">Identifier</label><input id="mm-clip-name" value="animation.new"></div></div>
+<div class="row"><div class="field"><label for="mm-clip-length">Length (seconds)</label><input id="mm-clip-length" type="number" min=".1" step=".1" value="1"></div><div class="field"><label><input id="mm-clip-loop" type="checkbox" checked> Loop animation</label></div></div>
+<div class="mm-timeline-controls"><button class="btn small" id="mm-play">▶ Play</button><input id="mm-time-slider" type="range" min="0" max="20" value="0"><strong id="mm-time-label">0.00s</strong><button class="btn primary small" id="mm-add-keyframe">＋ Add keyframe</button></div>
+<div id="mm-keyframes" class="mm-keyframes"></div>
+<div class="notice">The timeline stores bone transform keyframes and exports Bedrock animation JSON. Review the generated animation controller/client entity setup for your target game version.</div>
+</div>
+<div class="panel mm-tools">
+<h2>Project files</h2><p class="hint">Export a portable project backup or import one later.</p>
+<div class="actions"><button class="btn" id="mm-project-export">Export project file</button><label class="btn" for="mm-project-import">Import project file</label><input id="mm-project-import" class="hidden" type="file" accept=".json,application/json"><button class="btn" id="mm-export-animation">Export animation JSON</button></div>
 </div>
 <div class="panel">
 <h2>Export model</h2><p class="hint">Export geometry JSON for your add-on, or package a starter Resource Pack. The optional PNG texture is included if you upload one.</p>
