@@ -31,31 +31,40 @@ async function chooseFolder(){
  }catch(error){if(error.name!=="AbortError")alert("Could not select that folder: "+error.message);}
 }
 let lastError="";
-async function save(blob,name,subfolder){
+async function ensurePermission(){
  await storageReady;
- lastError="";
+ if(!directoryHandle)return false;
+ try{
+  let permission=await directoryHandle.queryPermission({mode:"readwrite"});
+  if(permission!=="granted")permission=await directoryHandle.requestPermission({mode:"readwrite"});
+  permissionGranted=permission==="granted";updateButton();return permissionGranted;
+ }catch(error){lastError=error&&error.message?error.message:"Folder permission was not granted.";permissionGranted=false;updateButton();return false;}
+}
+async function save(blob,name,subfolder){
+ await storageReady;lastError="";
  if(!directoryHandle){lastError="No save folder is selected.";return false;}
  try{
   let permission=await directoryHandle.queryPermission({mode:"readwrite"});
-  if(permission!=="granted"){
-   permissionGranted=false;
-   lastError="Folder permission is not granted. Press Reconnect save folder and allow access.";
-   updateButton();return false;
-  }
+  if(permission!=="granted"){permissionGranted=false;lastError="Folder permission is not granted. Press Reconnect save folder and allow access.";updateButton();return false;}
   let targetDirectory=directoryHandle;
   if(subfolder){
    const safeFolder=String(subfolder).replace(/[\\/]+/g,"_").replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"").slice(0,80);
    if(!safeFolder)throw new Error("The add-on folder name is invalid.");
    targetDirectory=await directoryHandle.getDirectoryHandle(safeFolder,{create:true});
   }
-  const fileHandle=await targetDirectory.getFileHandle(name,{create:true});
-  const writable=await fileHandle.createWritable();
-  await writable.write(blob);await writable.close();
+  const parts=String(name).split("/").filter(Boolean);
+  if(!parts.length)throw new Error("The file path is empty.");
+  for(const part of parts.slice(0,-1)){
+   const safePart=part.replace(/[^a-z0-9_.-]/gi,"_");
+   if(!safePart||safePart==="."||safePart==="..")throw new Error("Invalid folder path.");
+   targetDirectory=await targetDirectory.getDirectoryHandle(safePart,{create:true});
+  }
+  const fileName=parts[parts.length-1].replace(/[^a-z0-9_.-]/gi,"_");
+  if(!fileName||fileName==="."||fileName==="..")throw new Error("Invalid file name.");
+  const fileHandle=await targetDirectory.getFileHandle(fileName,{create:true});
+  const writable=await fileHandle.createWritable();await writable.write(blob);await writable.close();
   permissionGranted=true;updateButton();return true;
- }catch(error){
-  lastError=error&&error.message?error.message:"The browser blocked access to the selected folder.";
-  permissionGranted=false;updateButton();return false;
- }
+ }catch(error){lastError=error&&error.message?error.message:"The browser blocked access to the selected folder.";permissionGranted=false;updateButton();return false;}
 }
 async function init(){
  try{directoryHandle=await loadHandle();if(directoryHandle)permissionGranted=(await directoryHandle.queryPermission({mode:"readwrite"}))==="granted";}
@@ -67,4 +76,4 @@ async function init(){
 let resolveReady;
 const storageReady=new Promise(resolve=>{resolveReady=resolve;});
 const initPromise=init().finally(()=>resolveReady());
-window.BedrockStorage={ready:initPromise,hasFolder:()=>ready&&!!directoryHandle&&permissionGranted,hasStoredFolder:()=>ready&&!!directoryHandle,get lastError(){return lastError;},save};
+window.BedrockStorage={ready:initPromise,hasFolder:()=>ready&&!!directoryHandle&&permissionGranted,hasStoredFolder:()=>ready&&!!directoryHandle,get lastError(){return lastError;},ensurePermission,save};
