@@ -290,7 +290,7 @@ function geometryDocument() {
   };
 }
 function makeUuid() {
-  if (window.crypto && typeof window.crypto.randomUUID === "function") return window.makeUuid();
+  if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
     const r = Math.random() * 16 | 0;
     return (c === "x" ? r : (r & 3 | 8)).toString(16);
