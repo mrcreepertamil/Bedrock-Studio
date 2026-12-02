@@ -1,6 +1,6 @@
 (function(){
 const $=id=>document.getElementById(id);
-const pages=["home","resource","entity","block","addon","model","feature","featurerule","json","inspector","websiteui","about"];
+const pages=["home","resource","entity","block","addon","model","feature","featurerule","json","inspector","about"];
 const PREF_COOKIE="bedrock_studio_prefs";
 function readPreferences(){try{const item=document.cookie.split("; ").find(x=>x.startsWith(PREF_COOKIE+"="));return item?JSON.parse(decodeURIComponent(item.slice(PREF_COOKIE.length+1))):{};}catch(e){return {};}}
 function savePreferences(patch){const prefs={...readPreferences(),...patch};const secure=location.protocol==="https:"?"; Secure":"";document.cookie=PREF_COOKIE+"="+encodeURIComponent(JSON.stringify(prefs))+"; Max-Age=15552000; Path=/; SameSite=Lax"+secure;return prefs;}
