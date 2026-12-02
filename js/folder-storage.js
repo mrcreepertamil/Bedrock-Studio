@@ -66,6 +66,21 @@ async function save(blob,name,subfolder){
   permissionGranted=true;updateButton();return true;
  }catch(error){lastError=error&&error.message?error.message:"The browser blocked access to the selected folder.";permissionGranted=false;updateButton();return false;}
 }
+async function remove(name,subfolder){
+ await storageReady;lastError="";if(!directoryHandle){lastError="No save folder is selected.";return false;}
+ try{if(await directoryHandle.queryPermission({mode:"readwrite"})!=="granted"){lastError="Folder permission is not granted. Reconnect the save folder.";return false;}
+ let targetDirectory=directoryHandle;if(subfolder)targetDirectory=await directoryHandle.getDirectoryHandle(String(subfolder),{create:false});
+ const parts=String(name).split("/").filter(Boolean);if(!parts.length)throw new Error("The file path is empty.");
+ for(const part of parts.slice(0,-1))targetDirectory=await targetDirectory.getDirectoryHandle(part,{create:false});
+ await targetDirectory.removeEntry(parts[parts.length-1]);return true;
+ }catch(error){if(error.name==="NotFoundError")return true;lastError=error&&error.message?error.message:"Could not remove the saved file.";return false;}
+}
+async function removeFolder(name){
+ await storageReady;lastError="";if(!directoryHandle){lastError="No save folder is selected.";return false;}
+ try{if(await directoryHandle.queryPermission({mode:"readwrite"})!=="granted"){lastError="Folder permission is not granted. Reconnect the save folder.";return false;}
+ await directoryHandle.removeEntry(String(name),{recursive:true});return true;
+ }catch(error){if(error.name==="NotFoundError")return true;lastError=error&&error.message?error.message:"Could not remove the project folder.";return false;}
+}
 async function init(){
  try{directoryHandle=await loadHandle();if(directoryHandle)permissionGranted=(await directoryHandle.queryPermission({mode:"readwrite"}))==="granted";}
  catch(error){directoryHandle=null;permissionGranted=false;}
@@ -76,4 +91,4 @@ async function init(){
 let resolveReady;
 const storageReady=new Promise(resolve=>{resolveReady=resolve;});
 const initPromise=init().finally(()=>resolveReady());
-window.BedrockStorage={ready:initPromise,hasFolder:()=>ready&&!!directoryHandle&&permissionGranted,hasStoredFolder:()=>ready&&!!directoryHandle,get lastError(){return lastError;},ensurePermission,save};
+window.BedrockStorage={ready:initPromise,hasFolder:()=>ready&&!!directoryHandle&&permissionGranted,hasStoredFolder:()=>ready&&!!directoryHandle,get lastError(){return lastError;},ensurePermission,save,remove,removeFolder};
