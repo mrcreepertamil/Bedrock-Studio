@@ -86,7 +86,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 /* Blockbench-inspired editor panels */
 .model-layout{grid-template-columns:minmax(230px,285px) minmax(0,1fr);align-items:start}
 .model-viewport{height:540px;background:radial-gradient(ellipse at 50% 45%,#263d47,#080f14 78%)}
-.mm-tools{background:#13212a}.mm-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.mm-section-title h2{margin:0}
+.mm-gizmo-tools{display:flex;gap:5px;flex-wrap:wrap}.mm-tools{background:#13212a}.mm-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}.mm-section-title h2{margin:0}
 .mm-tree-row{display:flex;gap:5px;align-items:center;border:1px solid transparent;border-radius:7px;margin:3px 0}.mm-tree-row.active{background:#24392e;border-color:#65845c}.mm-tree-pick{flex:1;text-align:left;background:transparent;border:0;color:var(--text);padding:8px 5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mm-tree-delete{background:transparent;color:var(--red);border:0;padding:5px 10px}
 .mm-face-editor{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mm-face-row{display:grid;grid-template-columns:54px repeat(4,minmax(0,1fr));gap:4px;align-items:center;background:#0d181f;padding:6px;border-radius:7px}.mm-face-row strong{font-size:11px;text-transform:capitalize}.mm-face-row input{width:100%;min-width:0;padding:5px 3px!important;font-size:12px!important;text-align:center}
 .mm-paint-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.mm-paint-grid>div{min-width:0;text-align:center}.mm-paint-grid canvas{width:100%;max-width:300px;aspect-ratio:1;object-fit:contain;background-color:#1c2c34;background-image:linear-gradient(45deg,#263943 25%,transparent 25%),linear-gradient(-45deg,#263943 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#263943 75%),linear-gradient(-45deg,transparent 75%,#263943 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;image-rendering:pixelated;border:1px solid var(--line);touch-action:none}#mm-paint-canvas{cursor:crosshair}
@@ -274,7 +274,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 </div>
 <div class="model-workspace">
 <div class="panel model-view-panel">
-<div class="code-actions"><div><h2>3D preview</h2><p class="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan.</p></div><button class="btn small" id="mm-reset-camera">Reset camera</button></div>
+<div class="code-actions"><div><h2>3D preview</h2><p class="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan.</p></div><div class="mm-gizmo-tools"><button class="btn small active" data-mm-transform="translate" type="button">Move</button><button class="btn small" data-mm-transform="rotate" type="button">Rotate</button><button class="btn small" data-mm-transform="scale" type="button">Scale</button><button class="btn small" id="mm-reset-camera">Reset view</button></div></div>
 <div id="mm-viewport" class="model-viewport"><div class="model-loading" id="mm-loading">Loading 3D preview…</div></div>
 <div class="model-view-footer"><span id="mm-scene-status" class="hint">Add a cube to begin.</span><span class="hint">1 model unit = 1 Bedrock pixel</span></div>
 </div>
