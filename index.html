@@ -75,6 +75,8 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 
 .vanilla-panel{margin-top:16px}.vanilla-controls{align-items:flex-end}.vanilla-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px}.vanilla-card{min-width:0;border:1px solid var(--line);background:#101c23;border-radius:9px;padding:8px;text-align:left;color:var(--text)}.vanilla-card.selected{border-color:var(--green);background:#20352d}.vanilla-card img{display:block;width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#0b1217;border-radius:6px}.vanilla-card strong{display:block;font-size:11px;overflow-wrap:anywhere;margin-top:6px}.vanilla-card small{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.vanilla-editor{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#101c23}.vanilla-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.vanilla-previews>div{min-width:0}.vanilla-previews small{display:block;color:var(--muted);margin-bottom:6px}.vanilla-previews img{display:block;width:100%;max-height:230px;object-fit:contain;image-rendering:pixelated;background:#0b1217;border:1px solid var(--line);border-radius:8px}.vanilla-editor .hint{display:block;margin:4px 0 0;overflow-wrap:anywhere}@media(max-width:760px){.vanilla-list{grid-template-columns:repeat(2,minmax(0,1fr))}.vanilla-controls{flex-direction:column;gap:0}.vanilla-previews{grid-template-columns:1fr 1fr}}
 
+.ui-control-lab .grid{align-items:stretch}.ui-control-lab .panel{background:#101c23}.ui-button-stage{min-height:145px;display:grid;place-items:center;background:#0b1217;border:1px dashed var(--line);border-radius:10px;padding:18px;overflow:hidden}.ui-nine-slice-preview{width:190px;height:62px;display:grid;place-items:center;border:18px solid transparent;background:#294137;color:#efffe4;font-weight:850;letter-spacing:1px;box-sizing:border-box;border-image-repeat:stretch;border-image-width:18px;border-image-slice:8 fill;background-clip:padding-box}.ui-nine-slice-preview.small{width:130px;height:48px}.ui-nine-slice-preview.large{width:260px;height:82px}.ui-toggle-stage{min-height:145px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0b1217;border:1px dashed var(--line);border-radius:10px;padding:18px}.ui-toggle-preview{width:76px;height:40px;min-height:40px;border:2px solid #60736c;border-radius:30px;background:#34433e;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s;overflow:hidden}.ui-toggle-knob{width:28px;height:28px;border-radius:50%;background:#eaf2e9;box-shadow:0 1px 4px #0008;transition:transform .15s;pointer-events:none}.ui-toggle-preview[aria-checked="true"]{justify-content:flex-end;background:#8fca61;border-color:#b5e68a}.ui-toggle-preview.has-art{background-size:100% 100%;background-position:center;background-repeat:no-repeat}.ui-toggle-preview.has-art .ui-toggle-knob{display:none}@media(max-width:760px){.ui-control-lab .grid{grid-template-columns:1fr}.ui-nine-slice-preview.large{max-width:100%}}
+
 .folder-status{font-size:11px;color:var(--muted);max-width:190px;line-height:1.25}.topright{flex-wrap:wrap}@media(max-width:760px){.folder-status{max-width:130px}}
 </style></head>
 <body><div class="shell">
@@ -128,6 +130,25 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="actions"><button class="btn" id="vanilla-remove" type="button">Remove replacement</button></div>
 </div>
 </div>
+<div class="panel ui-control-lab" id="ui-control-lab">
+<h2>UI control texture lab</h2><p class="hint">Prepare a nine-slice button texture and the two visual states of a toggle switch. These assets are added to textures/ui when you export.</p>
+<div class="grid">
+ <div class="panel" style="margin:0"><h2>9-slice button</h2><p class="hint">Upload a border texture, then adjust the fixed corner margins. The center and edges resize in the preview.</p>
+  <div class="field"><label for="ui-button-texture">Button texture (PNG recommended)</label><input id="ui-button-texture" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  <div class="row"><div class="field"><label for="ui-slice-top">Top margin (px)</label><input id="ui-slice-top" type="number" min="0" value="8"></div><div class="field"><label for="ui-slice-right">Right margin (px)</label><input id="ui-slice-right" type="number" min="0" value="8"></div></div>
+  <div class="row"><div class="field"><label for="ui-slice-bottom">Bottom margin (px)</label><input id="ui-slice-bottom" type="number" min="0" value="8"></div><div class="field"><label for="ui-slice-left">Left margin (px)</label><input id="ui-slice-left" type="number" min="0" value="8"></div></div>
+  <div class="field"><label for="ui-button-size">Preview size</label><select id="ui-button-size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+  <div class="ui-button-stage"><div id="ui-nine-slice-preview" class="ui-nine-slice-preview">PLAY</div></div><small id="ui-button-status" class="hint">Upload a texture to preview its nine-slice scaling.</small>
+ </div>
+ <div class="panel" style="margin:0"><h2>Toggle switch</h2><p class="hint">Upload separate OFF and ON textures. Tap the preview to switch states.</p>
+  <div class="field"><label for="ui-toggle-off">OFF state texture</label><input id="ui-toggle-off" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  <div class="field"><label for="ui-toggle-on">ON state texture</label><input id="ui-toggle-on" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  <div class="ui-toggle-stage"><button id="ui-toggle-preview" class="ui-toggle-preview" type="button" role="switch" aria-checked="false"><span class="ui-toggle-knob"></span></button><strong id="ui-toggle-label">OFF</strong></div><small id="ui-toggle-status" class="hint">Upload both states to preview your custom switch artwork.</small>
+ </div>
+</div>
+<div class="notice">These are texture assets and editor previews. Minecraft Bedrock does not automatically apply nine-slice scaling or custom toggle behavior to arbitrary UI images; a compatible UI definition or interface implementation is still needed.</div>
+</div>
+
 <div class="panel"><div class="code-actions"><div><h2>Manifest preview</h2><p class="hint">A unique pack UUID is generated when you export.</p></div><button class="btn small" id="rp-preview">Refresh preview</button></div><pre id="rp-manifest" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px"></pre>
 <div class="actions"><button class="btn primary" id="rp-export">⬇ Export .mcpack</button><button class="btn" id="rp-reset">Reset form</button></div></div>
 </section>
