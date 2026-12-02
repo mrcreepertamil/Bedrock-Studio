@@ -69,39 +69,29 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+.maker-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.maker-choice{display:flex;align-items:center;gap:17px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--text);min-height:150px}.maker-choice:hover{border-color:var(--green);transform:translateY(-2px)}.maker-icon{font-size:38px;width:58px;height:58px;display:grid;place-items:center;background:#20352d;border-radius:14px;flex:0 0 auto}.maker-choice strong,.maker-choice small{display:block}.maker-choice strong{font-size:18px;margin-bottom:5px}.maker-choice small{font-size:13px;color:var(--muted);font-weight:400}.maker-choice b{margin-left:auto;color:var(--green);font-size:22px}.project-list{display:flex;flex-direction:column;gap:8px}.project-row{display:flex;align-items:center;gap:12px;padding:12px;background:#101c23;border:1px solid var(--line);border-radius:10px}.project-row .project-meta{flex:1;min-width:0}.project-row strong,.project-row small{display:block;overflow-wrap:anywhere}.project-row small{color:var(--muted);font-size:12px}.project-layout{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.5fr);gap:16px}.project-file-editor{min-width:0}.project-file-button{width:100%;text-align:left;background:#101c23;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);margin-bottom:7px}.project-file-button.active{border-color:var(--green);background:#20352d}.project-file-button small{display:block;color:var(--muted);overflow-wrap:anywhere}.project-file-editor textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:#0f1b22;color:var(--text);padding:12px;font:12px/1.5 ui-monospace,monospace;resize:vertical}.project-file-editor .row{align-items:flex-end}@media(max-width:760px){.maker-menu,.project-layout{grid-template-columns:1fr}.maker-choice{padding:18px;min-height:125px}.project-row{flex-wrap:wrap}.project-file-editor .row{flex-direction:column}}
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="brand"><span class="logo">B</span>Bedrock Studio</div><div class="topright"><button class="btn" id="choose-save-folder" type="button">Choose save folder</button><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
 <div class="layout"><aside>
-<div class="side-label">WORKSPACE</div>
-<button class="nav active" data-page="home">⌂ <span>Dashboard</span></button>
-<button class="nav" data-page="resource">▧ <span>Resource pack</span></button>
-<button class="nav" type="button" data-toggle="addon-tools">◆ <span>Add-on Maker</span><span class="group-arrow">▾</span></button>
-<div id="addon-tools" class="nav-submenu">
-<button class="nav subnav" data-page="entity">🐾 <span>Entity Maker</span></button>
-<button class="nav subnav" data-page="block">🧱 <span>Block Maker</span></button>
-<button class="nav subnav" data-page="addon">🧩 <span>Add-on Starter</span></button>
-<button class="nav subnav" data-page="feature">🌱 <span>Feature Maker</span></button>
-<button class="nav subnav" data-page="featurerule">🗺️ <span>Feature Rules Maker</span></button>
-</div>
-<button class="nav" data-page="json">{" "} <span>JSON editor</span></button>
+<div class="side-label">MAIN MENU</div>
+<button class="nav active" data-page="home">⌂ <span>Main menu</span></button>
+<button class="nav" data-page="resource">🎨 <span>Resource Pack Maker</span></button>
+<button class="nav" data-page="addon">🧩 <span>Add-on Maker</span></button>
+<div class="side-label">EXTRAS</div>
+<button class="nav" data-page="json">⌨️ <span>JSON editor</span></button>
 <button class="nav" data-page="about">ⓘ <span>About</span></button>
 <div class="side-note"><strong>Your files stay yours</strong>Projects are prepared in your browser. Nothing is uploaded to a Bedrock Studio server.</div>
 </aside>
 <main>
 <section id="page-home" class="page">
-<div class="page-head"><div><div class="eyebrow">CREATION WORKSPACE</div><h1>Make something blocky.</h1><p class="sub">Create the foundations of Minecraft Bedrock resource packs and add-ons, right in your browser.</p></div></div>
-<div class="grid">
-<div class="tool-card"><div class="emoji">🎨</div><h3>Resource Pack Creator</h3><p>Set up pack details, add textures, and export a ready-to-import .mcpack file.</p><button class="btn primary" data-go="resource">Create resource pack →</button></div>
-<div class="tool-card"><div class="emoji">🐾</div><h3>Entity Maker</h3><p>Make a basic custom mob by choosing its name, type, health, speed, and attack.</p><button class="btn primary" data-go="entity">Make an entity →</button></div>
-<div class="tool-card"><div class="emoji">🧱</div><h3>Block Maker</h3><p>Create a basic custom Bedrock block with its behavior, texture, and paired pack files.</p><button class="btn primary" data-go="block">Make a block →</button></div>
-<div class="tool-card"><div class="emoji">🧩</div><h3>Add-on Starter</h3><p>Generate a behavior pack and resource pack starter with a sample custom entity.</p><button class="btn" data-go="addon">Create add-on →</button></div>
-<div class="tool-card"><div class="emoji">🌱</div><h3>Feature Maker</h3><p>Create ore-vein or single-block world-generation feature JSON.</p><button class="btn" data-go="feature">Make a feature →</button></div>
-<div class="tool-card"><div class="emoji">🗺️</div><h3>Feature Rules Maker</h3><p>Attach a feature to biomes and choose its world-generation placement pass.</p><button class="btn" data-go="featurerule">Make feature rules →</button></div>
-<div class="tool-card"><div class="emoji">⌨️</div><h3>JSON Editor</h3><p>Write or paste JSON and validate its syntax before using it in a pack.</p><button class="btn" data-go="json">Open JSON editor →</button></div>
-<div class="tool-card"><div class="emoji">📦</div><h3>Local exports</h3><p>Export files directly to your device. No account or cloud storage required.</p><span class="eyebrow">NO SIGN-UP REQUIRED</span></div>
+<div class="page-head"><div><div class="eyebrow">BEDROCK STUDIO</div><h1>What do you want to make?</h1><p class="sub">Choose a workspace to start creating Minecraft Bedrock content.</p></div></div>
+<div class="maker-menu">
+<button class="maker-choice" data-go="resource"><span class="maker-icon">🎨</span><span><strong>Resource Pack Maker</strong><small>Create a resource pack with textures, assets, and pack settings.</small></span><b>→</b></button>
+<button class="maker-choice" data-go="addon"><span class="maker-icon">🧩</span><span><strong>Add-on Maker</strong><small>Create and manage add-on projects with multiple JSON files in one .mcaddon.</small></span><b>→</b></button>
 </div>
-<div class="notice">This is an early MVP. It creates starter packs and exports files; it does not yet provide a full visual mob model editor, animation editor, or every Bedrock feature.</div>
+<div class="notice">Your projects are saved locally in this browser. Exported files stay on your device.</div>
 </section>
 
 <section id="page-resource" class="page hidden">
@@ -168,12 +158,46 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="panel"><h2>3. Export your block add-on</h2><p class="hint">The export contains a behavior pack, resource pack, block definition, texture atlas entry, and texture.</p><div class="actions"><button class="btn primary" id="bm-export">⬇ Export block add-on (.mcaddon)</button><button class="btn" id="bm-preview-btn">Preview block JSON</button></div><pre id="bm-preview" class="hidden" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px;margin-top:16px"></pre></div>
 </section>
 <section id="page-addon" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">ADD-ON WORKSPACE</div><h1>Add-on Starter</h1><p class="sub">Generate a paired behavior pack and resource pack with a basic custom entity template.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
-<div class="panel"><h2>Entity and pack details</h2><p class="hint">This starter creates the pack structure and sample entity JSON. You'll still need to add a model, texture, and further behavior for a complete custom mob.</p>
-<div class="grid"><div class="field"><label for="ad-name">Add-on name</label><input id="ad-name" value="My First Add-on"></div><div class="field"><label for="ad-entity">Entity identifier</label><input id="ad-entity" value="creator:example_mob"></div><div class="field"><label for="ad-health">Max health</label><input id="ad-health" type="number" min="1" max="2048" value="20"></div><div class="field"><label for="ad-speed">Movement speed</label><input id="ad-speed" type="number" min="0" max="10" step="0.05" value="0.25"></div></div>
-<div class="field"><label for="ad-desc">Description</label><input id="ad-desc" value="A starter add-on created with Bedrock Studio"></div>
-<div class="actions"><button class="btn primary" id="ad-export">⬇ Export starter .mcaddon</button></div></div>
-<div class="notice">Compatibility note: Minecraft Bedrock's add-on schemas and supported components vary by game version. Treat this as a starter template and test it in your target Bedrock version.</div>
+<div id="addon-home">
+<div class="page-head"><div><div class="eyebrow">ADD-ON WORKSPACE</div><h1>Your add-ons</h1><p class="sub">Open a recent project or start a new add-on. Each project can contain many JSON files for its behavior and resource packs.</p></div><button class="btn" data-go="home">← Main menu</button></div>
+<div class="panel">
+<h2>Start a new add-on</h2><p class="hint">Give your project a name. You can add entities, blocks, features, feature rules, and your own JSON files after creating it.</p>
+<div class="row"><div class="field"><label for="project-new-name">Add-on name</label><input id="project-new-name" value="My First Add-on" maxlength="64"></div><div class="field"><label for="project-new-desc">Description</label><input id="project-new-desc" value="Created with Bedrock Studio" maxlength="200"></div></div>
+<button class="btn primary" id="project-create">＋ New add-on project</button>
+</div>
+<div class="panel"><h2>Recent add-ons</h2><p class="hint">Projects saved in this browser appear here.</p><div id="recent-projects" class="project-list"><p class="hint">No projects yet. Create your first add-on above.</p></div></div>
+</div>
+<div id="addon-editor" class="hidden">
+<div class="page-head"><div><div class="eyebrow">ADD-ON PROJECT</div><h1 id="project-title">My Add-on</h1><p class="sub">Add multiple JSON files to this project, organize them into pack folders, and export everything together.</p></div><div class="actions"><button class="btn" id="project-back">← All add-ons</button><button class="btn primary" id="project-export">⬇ Export .mcaddon</button></div></div>
+<div class="grid">
+<div class="panel">
+<h2>Project settings</h2>
+<div class="field"><label for="project-name">Add-on name</label><input id="project-name" maxlength="64"></div>
+<div class="field"><label for="project-desc">Description</label><input id="project-desc" maxlength="200"></div>
+<div class="field"><label for="project-namespace">Default namespace</label><input id="project-namespace" value="creator" maxlength="32"></div>
+<div class="notice">Your add-on is a paired Behavior Pack and Resource Pack. Add JSON files to either side using the file manager.</div>
+</div>
+<div class="panel">
+<h2>Add files to this add-on</h2><p class="hint">Choose a starter type. Each click adds a separate editable JSON file to your project.</p>
+<div class="field"><label for="project-file-type">JSON type</label><select id="project-file-type"><option value="entity">Entity behavior</option><option value="block">Block definition</option><option value="feature">World-generation feature</option><option value="feature_rule">Feature rule</option><option value="custom">Custom JSON file</option></select></div>
+<div class="field"><label for="project-file-name">File name (without .json)</label><input id="project-file-name" value="example"></div>
+<button class="btn primary" id="project-add-file">＋ Add JSON file</button>
+</div>
+</div>
+<div class="panel">
+<div class="code-actions"><div><h2>Project files</h2><p class="hint">Select a file to edit its folder, path, and JSON content.</p></div><span class="eyebrow" id="project-file-count">0 FILES</span></div>
+<div class="project-layout">
+<div id="project-files" class="project-list"><p class="hint">No JSON files yet. Add one above.</p></div>
+<div class="project-file-editor">
+<div class="row"><div class="field"><label for="project-file-path">Pack path</label><input id="project-file-path" placeholder="entities/example.json"></div><div class="field"><label for="project-file-pack">Pack</label><select id="project-file-pack"><option value="Behavior_Pack">Behavior Pack</option><option value="Resource_Pack">Resource Pack</option></select></div></div>
+<div class="field"><label for="project-json-content">JSON content</label><textarea id="project-json-content" spellcheck="false" style="min-height:300px"></textarea></div>
+<div class="actions"><button class="btn primary" id="project-save-file">Save file changes</button><button class="btn" id="project-delete-file">Delete JSON file</button><button class="btn" id="project-validate-file">Validate JSON</button></div>
+<div id="project-file-status" class="hint" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="notice">The exporter creates manifests for both packs and places every saved JSON file in the folder you specify. Add matching client-side assets and other required files where your add-on needs them.</div>
+</div>
 </section>
 
 
