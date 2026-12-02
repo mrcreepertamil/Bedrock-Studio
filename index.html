@@ -215,11 +215,11 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="field"><label for="project-name">Add-on name</label><input id="project-name" maxlength="64"></div>
 <div class="field"><label for="project-desc">Description</label><input id="project-desc" maxlength="200"></div>
 <div class="field"><label for="project-namespace">Default namespace</label><input id="project-namespace" value="creator" maxlength="32"></div>
-<div class="notice">Your add-on is a paired Behavior Pack and Resource Pack. Add JSON files to either side using the file manager.</div>
+<div class="notice">Your add-on is a paired Behavior Pack and Resource Pack. Adding an entity or block also creates matching Resource Pack JSON setup. You still need to add your own textures (and custom models/animations where needed).</div>
 </div>
 <div class="panel">
 <h2>Add files to this add-on</h2><p class="hint">Choose a starter type. Each click adds a separate editable JSON file to your project.</p>
-<div class="field"><label for="project-file-type">JSON type</label><select id="project-file-type"><option value="entity">Entity behavior</option><option value="block">Block definition</option><option value="feature">World-generation feature</option><option value="feature_rule">Feature rule</option><option value="custom">Custom JSON file</option></select></div>
+<div class="field"><label for="project-file-type">JSON type</label><select id="project-file-type"><option value="entity">Entity (Behavior + client setup)</option><option value="block">Block (Behavior + texture setup)</option><option value="feature">World-generation feature</option><option value="feature_rule">Feature rule</option><option value="custom">Custom JSON file</option></select></div>
 <div class="field"><label for="project-file-name">File name (without .json)</label><input id="project-file-name" value="example"></div>
 <button class="btn primary" id="project-add-file">＋ Add JSON file</button>
 </div>
