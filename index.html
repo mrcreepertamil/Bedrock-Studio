@@ -75,7 +75,7 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 
 .vanilla-panel{margin-top:16px}.vanilla-controls{align-items:flex-end}.vanilla-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px}.vanilla-card{min-width:0;border:1px solid var(--line);background:#101c23;border-radius:9px;padding:8px;text-align:left;color:var(--text)}.vanilla-card.selected{border-color:var(--green);background:#20352d}.vanilla-card img{display:block;width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;background:#0b1217;border-radius:6px}.vanilla-card strong{display:block;font-size:11px;overflow-wrap:anywhere;margin-top:6px}.vanilla-card small{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.vanilla-editor{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#101c23}.vanilla-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.vanilla-previews>div{min-width:0}.vanilla-previews small{display:block;color:var(--muted);margin-bottom:6px}.vanilla-previews img{display:block;width:100%;max-height:230px;object-fit:contain;image-rendering:pixelated;background:#0b1217;border:1px solid var(--line);border-radius:8px}.vanilla-editor .hint{display:block;margin:4px 0 0;overflow-wrap:anywhere}@media(max-width:760px){.vanilla-list{grid-template-columns:repeat(2,minmax(0,1fr))}.vanilla-controls{flex-direction:column;gap:0}.vanilla-previews{grid-template-columns:1fr 1fr}}
 
-.ui-control-lab .grid{align-items:stretch}.ui-control-lab .panel{background:#101c23}.ui-button-stage{min-height:145px;display:grid;place-items:center;background:#0b1217;border:1px dashed var(--line);border-radius:10px;padding:18px;overflow:hidden}.ui-nine-slice-preview{width:190px;height:62px;display:grid;place-items:center;border:18px solid transparent;background:#294137;color:#efffe4;font-weight:850;letter-spacing:1px;box-sizing:border-box;border-image-repeat:stretch;border-image-width:18px;border-image-slice:8 fill;background-clip:padding-box}.ui-nine-slice-preview.small{width:130px;height:48px}.ui-nine-slice-preview.large{width:260px;height:82px}.ui-toggle-stage{min-height:145px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0b1217;border:1px dashed var(--line);border-radius:10px;padding:18px}.ui-toggle-preview{width:76px;height:40px;min-height:40px;border:2px solid #60736c;border-radius:30px;background:#34433e;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s;overflow:hidden}.ui-toggle-knob{width:28px;height:28px;border-radius:50%;background:#eaf2e9;box-shadow:0 1px 4px #0008;transition:transform .15s;pointer-events:none}.ui-toggle-preview[aria-checked="true"]{justify-content:flex-end;background:#8fca61;border-color:#b5e68a}.ui-toggle-preview.has-art{background-size:100% 100%;background-position:center;background-repeat:no-repeat}.ui-toggle-preview.has-art .ui-toggle-knob{display:none}@media(max-width:760px){.ui-control-lab .grid{grid-template-columns:1fr}.ui-nine-slice-preview.large{max-width:100%}}
+.ui-control-lab .grid{align-items:stretch}.ui-control-lab .panel{background:#101c23}.ui-button-stage{min-height:145px;display:grid;place-items:center;background:#0b1217;border:1px dashed var(--line);border-radius:10px;padding:18px;overflow:hidden}.ui-toggle-stage{min-height:145px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0b1217;border:1px dashed var(--line);border-radius:10px;padding:18px}.ui-toggle-preview{width:76px;height:40px;min-height:40px;border:2px solid #60736c;border-radius:30px;background:#34433e;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s;overflow:hidden}.ui-toggle-knob{width:28px;height:28px;border-radius:50%;background:#eaf2e9;box-shadow:0 1px 4px #0008;transition:transform .15s;pointer-events:none}.ui-toggle-preview[aria-checked="true"]{justify-content:flex-end;background:#8fca61;border-color:#b5e68a}.ui-toggle-preview.has-art{background-size:100% 100%;background-position:center;background-repeat:no-repeat}.ui-toggle-preview.has-art .ui-toggle-knob{display:none}@media(max-width:760px){.ui-control-lab .grid{grid-template-columns:1fr}}
 
 .folder-status{font-size:11px;color:var(--muted);max-width:190px;line-height:1.25}.topright{flex-wrap:wrap}@media(max-width:760px){.folder-status{max-width:130px}}
 
@@ -203,6 +203,8 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 
 
 #pack-inspector-drop.dragover{border-color:var(--green);background:#1c3027;color:var(--text)}.inspector-finding{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#101c23;margin:7px 0}.inspector-finding strong{display:block;font-size:12px}.inspector-finding small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.inspector-tag{flex:0 0 auto;font-size:10px;font-weight:850;letter-spacing:.5px;padding:4px 7px;border-radius:5px;background:#263943;color:#c8d8d3}.inspector-tag.error{background:#482a2b;color:#ffb2aa}.inspector-tag.warning{background:#453b25;color:#f1d18c}.inspector-tag.success{background:#243c2b;color:#bde99b}.inspector-stat{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.inspector-stat:last-child{border:0}.inspector-stat strong{color:var(--text)}
+
+.website-nine-stage{min-height:220px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px;background:repeating-conic-gradient(#15232a 0% 25%,#101b21 0% 50%) 50%/22px 22px;border:1px dashed var(--line);border-radius:10px}.website-nine-preview{width:260px;height:76px;min-height:0;max-width:none;display:grid;place-items:center;box-sizing:border-box;padding:0 18px;border-style:solid;border-color:transparent;border-width:8px;background:#294137;color:#efffe4;font-weight:850;letter-spacing:1px;white-space:nowrap;border-image-repeat:stretch;cursor:pointer;flex:none}.website-nine-preview:focus-visible{outline:2px solid var(--green2);outline-offset:5px}
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="brand"><span class="logo">B</span>Bedrock Studio</div><div class="topright"><button class="btn" id="choose-save-folder" type="button">Choose save folder</button><span id="folder-status" class="folder-status" role="status">Choose a folder for direct exports</span><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
@@ -213,6 +215,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 <button class="nav" data-page="addon">🧩 <span>Add-on Maker</span></button>
 <button class="nav" data-page="model">🧊 <span>Model Maker</span></button>
 <button class="nav" data-page="inspector">🔍 <span>Pack Inspector</span></button>
+<button class="nav" data-page="websiteui">🖥️ <span>Website UI</span></button>
 <div class="side-label">EXTRAS</div>
 <button class="nav" data-page="json">⌨️ <span>JSON editor</span></button>
 <button class="nav" data-page="about">ⓘ <span>About</span></button>
@@ -226,6 +229,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 <button class="maker-choice" data-go="addon"><span class="maker-icon">🧩</span><span><strong>Add-on Maker</strong><small>Create and manage add-on projects with multiple JSON files in one .mcaddon.</small></span><b>→</b></button>
 <button class="maker-choice" data-go="model"><span class="maker-icon">🧊</span><span><strong>Model Maker</strong><small>Build, rig, texture, animate, and export Bedrock entity models in a full 3D editor.</small></span><b>→</b></button>
 <button class="maker-choice" data-go="inspector"><span class="maker-icon">🔍</span><span><strong>Pack Inspector</strong><small>Open .mcpack and .mcaddon files, check manifests and JSON, and review pack contents.</small></span><b>→</b></button>
+<button class="maker-choice" data-go="websiteui"><span class="maker-icon">🖥️</span><span><strong>Website UI Designer</strong><small>Create scalable nine-slice website buttons and export ready-to-use CSS.</small></span><b>→</b></button>
 </div>
 <div class="notice">Your projects are saved locally in this browser. Exported files stay on your device.</div>
 </section>
@@ -260,22 +264,15 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 </div>
 </div>
 <div class="panel ui-control-lab" id="ui-control-lab">
-<h2>UI control texture lab</h2><p class="hint">Prepare a nine-slice button texture and the two visual states of a toggle switch. These assets are added to textures/ui when you export.</p>
+<h2>Toggle switch texture preview</h2><p class="hint">Preview OFF and ON artwork for a toggle switch. These images are included in textures/ui when you export.</p>
 <div class="grid">
- <div class="panel" style="margin:0"><h2>9-slice button</h2><p class="hint">Upload a border texture, then adjust the fixed corner margins. The center and edges resize in the preview.</p>
-  <div class="field"><label for="ui-button-texture">Button texture (PNG recommended)</label><input id="ui-button-texture" type="file" accept="image/png,image/jpeg,image/webp"></div>
-  <div class="row"><div class="field"><label for="ui-slice-top">Top margin (px)</label><input id="ui-slice-top" type="number" min="0" value="8"></div><div class="field"><label for="ui-slice-right">Right margin (px)</label><input id="ui-slice-right" type="number" min="0" value="8"></div></div>
-  <div class="row"><div class="field"><label for="ui-slice-bottom">Bottom margin (px)</label><input id="ui-slice-bottom" type="number" min="0" value="8"></div><div class="field"><label for="ui-slice-left">Left margin (px)</label><input id="ui-slice-left" type="number" min="0" value="8"></div></div>
-  <div class="field"><label for="ui-button-size">Preview size</label><select id="ui-button-size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
-  <div class="ui-button-stage"><div id="ui-nine-slice-preview" class="ui-nine-slice-preview">PLAY</div></div><small id="ui-button-status" class="hint">Upload a texture to preview its nine-slice scaling.</small>
- </div>
- <div class="panel" style="margin:0"><h2>Toggle switch</h2><p class="hint">Upload separate OFF and ON textures. Tap the preview to switch states.</p>
+  <div class="panel" style="margin:0"><h2>Toggle switch</h2><p class="hint">Upload separate OFF and ON textures. Tap the preview to switch states.</p>
   <div class="field"><label for="ui-toggle-off">OFF state texture</label><input id="ui-toggle-off" type="file" accept="image/png,image/jpeg,image/webp"></div>
   <div class="field"><label for="ui-toggle-on">ON state texture</label><input id="ui-toggle-on" type="file" accept="image/png,image/jpeg,image/webp"></div>
   <div class="ui-toggle-stage"><button id="ui-toggle-preview" class="ui-toggle-preview" type="button" role="switch" aria-checked="false"><span class="ui-toggle-knob"></span></button><strong id="ui-toggle-label">OFF</strong></div><small id="ui-toggle-status" class="hint">Upload both states to preview your custom switch artwork.</small>
  </div>
 </div>
-<div class="notice">These are texture assets and editor previews. Minecraft Bedrock does not automatically apply nine-slice scaling or custom toggle behavior to arbitrary UI images; a compatible UI definition or interface implementation is still needed.</div>
+<div class="notice">The toggle images are included as resource-pack assets. A compatible UI definition is still needed to use them in a Minecraft interface.</div>
 </div>
 
 <div class="panel"><div class="code-actions"><div><h2>Manifest preview</h2><p class="hint">A unique pack UUID is generated when you export.</p></div><button class="btn small" id="rp-preview">Refresh preview</button></div><pre id="rp-manifest" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px"></pre>
@@ -497,6 +494,31 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
   }
 }</textarea></div>
 <div id="json-result" class="hint">JSON has not been checked yet.</div><div class="actions"><button class="btn primary" id="json-check">Validate JSON</button><button class="btn" id="json-format">Format JSON</button><button class="btn" id="json-download">Download .json</button></div></div>
+</section>
+
+<section id="page-websiteui" class="page hidden">
+<div class="page-head"><div><div class="eyebrow">WEB DESIGN TOOL</div><h1>Website UI Designer</h1><p class="sub">Create nine-slice website buttons from your own image, preview them at different sizes, and generate CSS for your website.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="grid">
+ <div class="panel">
+  <h2>1. Button artwork</h2><p class="hint">Upload a PNG, JPG, or WEBP with corners you want to keep intact while the middle stretches.</p>
+  <div class="field"><label for="web-nine-image">Button image</label><input id="web-nine-image" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  <div class="row"><div class="field"><label for="web-nine-top">Top slice (px)</label><input id="web-nine-top" type="number" min="0" value="8"></div><div class="field"><label for="web-nine-right">Right slice (px)</label><input id="web-nine-right" type="number" min="0" value="8"></div></div>
+  <div class="row"><div class="field"><label for="web-nine-bottom">Bottom slice (px)</label><input id="web-nine-bottom" type="number" min="0" value="8"></div><div class="field"><label for="web-nine-left">Left slice (px)</label><input id="web-nine-left" type="number" min="0" value="8"></div></div>
+  <div class="row"><div class="field"><label for="web-nine-width">Preview width (px)</label><input id="web-nine-width" type="number" min="80" max="900" value="260"></div><div class="field"><label for="web-nine-height">Preview height (px)</label><input id="web-nine-height" type="number" min="36" max="400" value="76"></div></div>
+  <div class="field"><label for="web-nine-label">Button text</label><input id="web-nine-label" value="PLAY" maxlength="40"></div>
+ </div>
+ <div class="panel">
+  <h2>2. Live website preview</h2><p class="hint">The four corners stay fixed while the edges and center stretch.</p>
+  <div class="website-nine-stage"><button id="web-nine-preview" class="website-nine-preview" type="button">PLAY</button></div>
+  <div class="actions"><button class="btn" id="web-nine-small" type="button">Small</button><button class="btn" id="web-nine-medium" type="button">Medium</button><button class="btn" id="web-nine-large" type="button">Large</button></div>
+  <p id="web-nine-status" class="hint" role="status">Upload a button image to start.</p>
+ </div>
+</div>
+<div class="panel">
+ <div class="code-actions"><div><h2>3. Generated CSS</h2><p class="hint">Copy this CSS into your website stylesheet. The uploaded image is embedded as a data URL.</p></div><div class="actions" style="margin:0"><button class="btn small" id="web-nine-copy" type="button">Copy CSS</button><button class="btn small" id="web-nine-download" type="button">Download CSS</button></div></div>
+ <pre id="web-nine-css" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px">/* Upload an image to generate nine-slice CSS. */</pre>
+ <p class="hint">This tool is for HTML/CSS website interfaces. It does not add anything to your Minecraft resource pack.</p>
+</div>
 </section>
 
 <section id="page-inspector" class="page hidden">
