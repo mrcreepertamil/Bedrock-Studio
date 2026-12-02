@@ -14,6 +14,9 @@ function uuid(){return"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>
 function version(value){const a=String(value||"1.0.0").split(".").slice(0,3).map(x=>Math.max(0,parseInt(x,10)||0));while(a.length<3)a.push(0);return a}
 function safeName(s){return String(s||"pack").replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"").slice(0,50)||"pack"}
 let rpFiles=[],iconFile=null;
+const VANILLA_REPO="YozakuraStudios/MCBVanillaResourcePack";
+const VANILLA_BRANCH="master";
+let vanillaTextureFiles=[],vanillaLoaded=false,vanillaSelectedPath="",vanillaReplacements=new Map(),vanillaVisibleCount=60;
 $("rp-files").addEventListener("change",e=>{Array.from(e.target.files||[]).forEach(f=>rpFiles.push(f));renderFiles();e.target.value="";});
 function renderFiles(){const root=$("rp-file-list");root.innerHTML="";if(!rpFiles.length){root.innerHTML='<small class="hint">No assets added yet.</small>';return;}rpFiles.forEach((f,i)=>{const d=document.createElement("div");d.className="file";const s=document.createElement("span");s.textContent=f.name+" · "+Math.max(1,Math.round(f.size/1024))+" KB";const b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{rpFiles.splice(i,1);renderFiles()};d.append(s,b);root.append(d);});}
 $("rp-icon").addEventListener("change",e=>{iconFile=e.target.files[0]||null;const p=$("rp-icon-preview");if(iconFile){const u=URL.createObjectURL(iconFile);p.innerHTML="";const img=document.createElement("img");img.src=u;p.append(img)}else p.textContent="🟩"});
@@ -23,8 +26,81 @@ function refreshManifest(){currentManifest=rpManifest();$("rp-manifest").textCon
 $("rp-preview").onclick=refreshManifest;
 async function fileBytes(file){return await file.arrayBuffer()}
 async function makeZip(){if(!window.JSZip){toast("ZIP library could not load. Check your internet connection.");return null;}return new JSZip()}
-$("rp-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const manifest=rpManifest();zip.file("manifest.json",JSON.stringify(manifest,null,2));if(iconFile)zip.file("pack_icon.png",await fileBytes(iconFile));const folder=$("rp-folder").value;for(const f of rpFiles)zip.file(folder+"/"+f.name,await fileBytes(f));zip.file("README.txt","Resource pack created with Bedrock Studio.\\nAdd your textures and other assets to the appropriate folders.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName($("rp-name").value)+".mcpack");toast("Resource pack exported!");};
-$("rp-reset").onclick=()=>{if(!confirm("Reset the resource pack form and remove selected files?"))return;$("rp-name").value="My First Resource Pack";$("rp-desc").value="Created with Bedrock Studio";$("rp-version").value="1.0.0";$("rp-min").value="1.20.0";$("rp-author").value="";rpFiles=[];iconFile=null;$("rp-icon").value="";$("rp-icon-preview").textContent="🟩";renderFiles();refreshManifest()};
+$("rp-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const manifest=rpManifest();zip.file("manifest.json",JSON.stringify(manifest,null,2));if(iconFile)zip.file("pack_icon.png",await fileBytes(iconFile));const folder=$("rp-folder").value;for(const f of rpFiles)zip.file(folder+"/"+f.name,await fileBytes(f));for(const [path,file] of vanillaReplacements)zip.file(path,await fileBytes(file));zip.file("README.txt","Resource pack created with Bedrock Studio.\\nAdd your textures and other assets to the appropriate folders.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName($("rp-name").value)+".mcpack");toast("Resource pack exported!");};
+$("rp-reset").onclick=()=>{if(!confirm("Reset the resource pack form and remove selected files?"))return;$("rp-name").value="My First Resource Pack";$("rp-desc").value="Created with Bedrock Studio";$("rp-version").value="1.0.0";$("rp-min").value="1.20.0";$("rp-author").value="";rpFiles=[];iconFile=null;vanillaReplacements.clear();vanillaSelectedPath="";$("vanilla-editor").classList.add("hidden");$("vanilla-replace-file").value="";renderVanillaTextures();$("rp-icon").value="";$("rp-icon-preview").textContent="🟩";renderFiles();refreshManifest()};
+
+function vanillaCategory(path){
+ const p=path.toLowerCase();
+ if(p.startsWith("textures/blocks/"))return "blocks";
+ if(p.startsWith("textures/items/"))return "items";
+ if(p.startsWith("textures/entity/"))return "entity";
+ if(p.startsWith("textures/ui/")||p.startsWith("textures/gui/"))return "ui";
+ if(p.startsWith("textures/environment/"))return "environment";
+ if(p.includes("/particle")||p.includes("/particles/"))return "particle";
+ return "other";
+}
+function vanillaRawUrl(path){return "https://raw.githubusercontent.com/"+VANILLA_REPO+"/"+VANILLA_BRANCH+"/"+path.split("/").map(encodeURIComponent).join("/");}
+async function loadVanillaTextures(){
+ const status=$("vanilla-status"),button=$("vanilla-load");
+ button.disabled=true;status.textContent="Connecting to the master branch...";
+ try{
+  const rootResponse=await fetch("https://api.github.com/repos/"+VANILLA_REPO+"/contents?ref="+VANILLA_BRANCH,{headers:{Accept:"application/vnd.github+json"}});
+  if(!rootResponse.ok)throw new Error(rootResponse.status===403?"GitHub API rate limit reached. Try again later.":"Could not read the repository root ("+rootResponse.status+").");
+  const root=await rootResponse.json(),textureDir=root.find(x=>x.name==="textures"&&x.type==="dir");
+  if(!textureDir)throw new Error("The repository does not contain a textures folder on master.");
+  const treeResponse=await fetch("https://api.github.com/repos/"+VANILLA_REPO+"/git/trees/"+textureDir.sha+"?recursive=1",{headers:{Accept:"application/vnd.github+json"}});
+  if(!treeResponse.ok)throw new Error("Could not load the texture file list ("+treeResponse.status+").");
+  const tree=await treeResponse.json();
+  if(tree.truncated)status.textContent="GitHub returned a partial file listing; showing the files it provided.";
+  vanillaTextureFiles=(tree.tree||[]).filter(x=>x.type==="blob"&&/\.(png|jpe?g|webp)$/i.test(x.path)).map(x=>({path:"textures/"+x.path,name:x.path.split("/").pop(),category:vanillaCategory("textures/"+x.path)})).sort((a,b)=>a.path.localeCompare(b.path));
+  if(!vanillaTextureFiles.length)throw new Error("No supported image textures were found.");
+  vanillaLoaded=true;vanillaVisibleCount=60;renderVanillaTextures();
+  status.textContent=vanillaTextureFiles.length+" vanilla textures loaded from "+VANILLA_REPO+" / "+VANILLA_BRANCH+".";
+ }catch(error){status.textContent=error.message||"Could not load vanilla textures.";toast(status.textContent);}
+ finally{button.disabled=false;}
+}
+function renderVanillaTextures(){
+ const root=$("vanilla-list");if(!root)return;root.innerHTML="";
+ if(!vanillaLoaded){root.innerHTML='<small class="hint">The vanilla texture list has not been loaded yet.</small>';$("vanilla-more").hidden=true;return;}
+ const query=$("vanilla-search").value.trim().toLowerCase(),category=$("vanilla-category").value;
+ const filtered=vanillaTextureFiles.filter(item=>(category==="all"||item.category===category)&&(!query||item.path.toLowerCase().includes(query)));
+ const shown=filtered.slice(0,vanillaVisibleCount);
+ if(!shown.length)root.innerHTML='<small class="hint">No matching textures. Try another search or category.</small>';
+ shown.forEach(item=>{
+  const card=document.createElement("button");card.type="button";card.className="vanilla-card"+(vanillaSelectedPath===item.path?" selected":"");
+  const img=document.createElement("img");img.loading="lazy";img.alt=item.name;img.src=vanillaRawUrl(item.path);img.onerror=()=>{img.style.visibility="hidden";};
+  const title=document.createElement("strong");title.textContent=item.name;
+  const path=document.createElement("small");path.textContent=item.path;
+  if(vanillaReplacements.has(item.path)){const badge=document.createElement("small");badge.textContent="✓ Replacement added";badge.style.color="var(--green2)";card.append(img,title,path,badge);}else card.append(img,title,path);
+  card.append();card.onclick=()=>selectVanillaTexture(item.path);root.append(card);
+ });
+ $("vanilla-more").hidden=shown.length>=filtered.length;
+ $("vanilla-more").textContent="Load more ("+(filtered.length-shown.length)+" remaining)";
+}
+function selectVanillaTexture(path){
+ vanillaSelectedPath=path;const item=vanillaTextureFiles.find(x=>x.path===path);if(!item)return;
+ $("vanilla-editor").classList.remove("hidden");$("vanilla-selected-name").textContent=item.name;
+ $("vanilla-selected-path").textContent=path;
+ $("vanilla-original-preview").src=vanillaRawUrl(path);
+ const replacement=vanillaReplacements.get(path);
+ $("vanilla-new-preview").src=replacement?URL.createObjectURL(replacement):"";
+ $("vanilla-new-preview").style.visibility=replacement?"visible":"hidden";
+ $("vanilla-replace-file").value="";
+ renderVanillaTextures();
+}
+$("vanilla-load").addEventListener("click",loadVanillaTextures);
+$("vanilla-search").addEventListener("input",()=>{vanillaVisibleCount=60;renderVanillaTextures()});
+$("vanilla-category").addEventListener("change",()=>{vanillaVisibleCount=60;renderVanillaTextures()});
+$("vanilla-more").addEventListener("click",()=>{vanillaVisibleCount+=60;renderVanillaTextures()});
+$("vanilla-replace-file").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file||!vanillaSelectedPath)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(file.type)){toast("Choose a PNG, JPG, or WEBP image.");e.target.value="";return;}
+ vanillaReplacements.set(vanillaSelectedPath,file);selectVanillaTexture(vanillaSelectedPath);toast("Replacement added for "+vanillaSelectedPath);
+});
+$("vanilla-remove").addEventListener("click",()=>{
+ if(!vanillaSelectedPath)return;vanillaReplacements.delete(vanillaSelectedPath);selectVanillaTexture(vanillaSelectedPath);toast("Replacement removed.");
+});
+
 function buildEasyEntity(){
  const name=$("em-name").value.trim()||"My Creature",identifier=$("em-id").value.trim(),type=$("em-type").value;
  const health=Math.max(1,Math.min(2048,Number($("em-health").value)||20)),speed=Math.max(0,Math.min(10,Number($("em-speed").value)||0.25)),damage=Math.max(1,Math.min(100,Number($("em-damage").value)||3));
