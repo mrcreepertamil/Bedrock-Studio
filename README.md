@@ -38,3 +38,6 @@ The project is intended to use a hybrid licensing approach. The repository must 
 ## Disclaimer
 
 Bedrock Studio is an independent community project. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+
+## Hosting
+This static site is deployed with Cloudflare Pages from the `main` branch.
