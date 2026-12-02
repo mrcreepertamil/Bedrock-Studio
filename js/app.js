@@ -17,6 +17,7 @@ let rpFiles=[],iconFile=null;
 const VANILLA_REPO="YozakuraStudios/MCBVanillaResourcePack";
 const VANILLA_BRANCH="master";
 let vanillaTextureFiles=[],vanillaLoaded=false,vanillaSelectedPath="",vanillaReplacements=new Map(),vanillaVisibleCount=60;
+const uiControlAssets={button:null,toggleOff:null,toggleOn:null};let uiToggleOn=false;let uiButtonObjectUrl="",uiToggleOffUrl="",uiToggleOnUrl="";
 $("rp-files").addEventListener("change",e=>{Array.from(e.target.files||[]).forEach(f=>rpFiles.push(f));renderFiles();e.target.value="";});
 function renderFiles(){const root=$("rp-file-list");root.innerHTML="";if(!rpFiles.length){root.innerHTML='<small class="hint">No assets added yet.</small>';return;}rpFiles.forEach((f,i)=>{const d=document.createElement("div");d.className="file";const s=document.createElement("span");s.textContent=f.name+" · "+Math.max(1,Math.round(f.size/1024))+" KB";const b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{rpFiles.splice(i,1);renderFiles()};d.append(s,b);root.append(d);});}
 $("rp-icon").addEventListener("change",e=>{iconFile=e.target.files[0]||null;const p=$("rp-icon-preview");if(iconFile){const u=URL.createObjectURL(iconFile);p.innerHTML="";const img=document.createElement("img");img.src=u;p.append(img)}else p.textContent="🟩"});
@@ -26,8 +27,9 @@ function refreshManifest(){currentManifest=rpManifest();$("rp-manifest").textCon
 $("rp-preview").onclick=refreshManifest;
 async function fileBytes(file){return await file.arrayBuffer()}
 async function makeZip(){if(!window.JSZip){toast("ZIP library could not load. Check your internet connection.");return null;}return new JSZip()}
-$("rp-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const manifest=rpManifest();zip.file("manifest.json",JSON.stringify(manifest,null,2));if(iconFile)zip.file("pack_icon.png",await fileBytes(iconFile));const folder=$("rp-folder").value;for(const f of rpFiles)zip.file(folder+"/"+f.name,await fileBytes(f));for(const [path,file] of vanillaReplacements)zip.file(path,await fileBytes(file));zip.file("README.txt","Resource pack created with Bedrock Studio.\\nAdd your textures and other assets to the appropriate folders.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName($("rp-name").value)+".mcpack");toast("Resource pack exported!");};
-$("rp-reset").onclick=()=>{if(!confirm("Reset the resource pack form and remove selected files?"))return;$("rp-name").value="My First Resource Pack";$("rp-desc").value="Created with Bedrock Studio";$("rp-version").value="1.0.0";$("rp-min").value="1.20.0";$("rp-author").value="";rpFiles=[];iconFile=null;vanillaReplacements.clear();vanillaSelectedPath="";$("vanilla-editor").classList.add("hidden");$("vanilla-replace-file").value="";renderVanillaTextures();$("rp-icon").value="";$("rp-icon-preview").textContent="🟩";renderFiles();refreshManifest()};
+$("rp-export").onclick=async()=>{const zip=await makeZip();if(!zip)return;const manifest=rpManifest();zip.file("manifest.json",JSON.stringify(manifest,null,2));if(iconFile)zip.file("pack_icon.png",await fileBytes(iconFile));const folder=$("rp-folder").value;for(const f of rpFiles)zip.file(folder+"/"+f.name,await fileBytes(f));for(const [path,file] of vanillaReplacements)zip.file(path,await fileBytes(file));
+if(uiControlAssets.button)zip.file("textures/ui/bedrock_studio_button_9slice.png",await fileBytes(uiControlAssets.button));if(uiControlAssets.toggleOff)zip.file("textures/ui/bedrock_studio_toggle_off.png",await fileBytes(uiControlAssets.toggleOff));if(uiControlAssets.toggleOn)zip.file("textures/ui/bedrock_studio_toggle_on.png",await fileBytes(uiControlAssets.toggleOn));zip.file("README.txt","Resource pack created with Bedrock Studio.\\nAdd your textures and other assets to the appropriate folders.\\n");const blob=await zip.generateAsync({type:"blob"});downloadBlob(blob,safeName($("rp-name").value)+".mcpack");toast("Resource pack exported!");};
+$("rp-reset").onclick=()=>{if(!confirm("Reset the resource pack form and remove selected files?"))return;$("rp-name").value="My First Resource Pack";$("rp-desc").value="Created with Bedrock Studio";$("rp-version").value="1.0.0";$("rp-min").value="1.20.0";$("rp-author").value="";rpFiles=[];iconFile=null;vanillaReplacements.clear();uiControlAssets.button=null;uiControlAssets.toggleOff=null;uiControlAssets.toggleOn=null;uiToggleOn=false;updateUiTogglePreview();if(uiButtonObjectUrl)URL.revokeObjectURL(uiButtonObjectUrl);if(uiToggleOffUrl)URL.revokeObjectURL(uiToggleOffUrl);if(uiToggleOnUrl)URL.revokeObjectURL(uiToggleOnUrl);uiButtonObjectUrl=uiToggleOffUrl=uiToggleOnUrl="";$("ui-button-texture").value="";$("ui-toggle-off").value="";$("ui-toggle-on").value="";updateNineSlicePreview();vanillaSelectedPath="";$("vanilla-editor").classList.add("hidden");$("vanilla-replace-file").value="";renderVanillaTextures();$("rp-icon").value="";$("rp-icon-preview").textContent="🟩";renderFiles();refreshManifest()};
 
 function vanillaCategory(path){
  const p=path.toLowerCase();
@@ -106,6 +108,24 @@ $("vanilla-replace-file").addEventListener("change",e=>{
 $("vanilla-remove").addEventListener("click",()=>{
  if(!vanillaSelectedPath)return;vanillaReplacements.delete(vanillaSelectedPath);selectVanillaTexture(vanillaSelectedPath);toast("Replacement removed.");
 });
+
+function updateNineSlicePreview(){
+ const preview=$("ui-nine-slice-preview"),file=uiControlAssets.button;
+ const top=Math.max(0,Number($("ui-slice-top").value)||0),right=Math.max(0,Number($("ui-slice-right").value)||0),bottom=Math.max(0,Number($("ui-slice-bottom").value)||0),left=Math.max(0,Number($("ui-slice-left").value)||0);
+ preview.className="ui-nine-slice-preview "+$("ui-button-size").value;
+ if(file){if(uiButtonObjectUrl)URL.revokeObjectURL(uiButtonObjectUrl);uiButtonObjectUrl=URL.createObjectURL(file);preview.style.borderImageSource="url("+JSON.stringify(uiButtonObjectUrl)+")";preview.style.borderImageSlice=top+" "+right+" "+bottom+" "+left+" fill";preview.style.background="transparent";$("ui-button-status").textContent="Nine-slice preview active · "+file.name;}
+ else{preview.style.borderImageSource="none";preview.style.background="#294137";$("ui-button-status").textContent="Upload a texture to preview its nine-slice scaling.";}
+}
+function updateUiTogglePreview(){
+ const preview=$("ui-toggle-preview"),label=$("ui-toggle-label"),file=uiToggleOn?uiControlAssets.toggleOn:uiControlAssets.toggleOff,url=uiToggleOn?uiToggleOnUrl:uiToggleOffUrl;
+ preview.setAttribute("aria-checked",String(uiToggleOn));label.textContent=uiToggleOn?"ON":"OFF";preview.classList.toggle("has-art",!!file);preview.style.backgroundImage=file&&url?"url("+JSON.stringify(url)+")":"";
+ const status=[];if(uiControlAssets.toggleOff)status.push("OFF texture added");if(uiControlAssets.toggleOn)status.push("ON texture added");$("ui-toggle-status").textContent=status.length?status.join(" · ")+".":"Upload both states to preview your custom switch artwork.";
+}
+$("ui-button-texture").addEventListener("change",e=>{uiControlAssets.button=e.target.files&&e.target.files[0]||null;updateNineSlicePreview();});
+["ui-slice-top","ui-slice-right","ui-slice-bottom","ui-slice-left","ui-button-size"].forEach(id=>$(id).addEventListener("input",updateNineSlicePreview));
+$("ui-toggle-off").addEventListener("change",e=>{uiControlAssets.toggleOff=e.target.files&&e.target.files[0]||null;if(uiToggleOffUrl)URL.revokeObjectURL(uiToggleOffUrl);uiToggleOffUrl=uiControlAssets.toggleOff?URL.createObjectURL(uiControlAssets.toggleOff):"";updateUiTogglePreview();});
+$("ui-toggle-on").addEventListener("change",e=>{uiControlAssets.toggleOn=e.target.files&&e.target.files[0]||null;if(uiToggleOnUrl)URL.revokeObjectURL(uiToggleOnUrl);uiToggleOnUrl=uiControlAssets.toggleOn?URL.createObjectURL(uiControlAssets.toggleOn):"";updateUiTogglePreview();});
+$("ui-toggle-preview").addEventListener("click",()=>{uiToggleOn=!uiToggleOn;updateUiTogglePreview();});
 
 function buildEasyEntity(){
  const name=$("em-name").value.trim()||"My Creature",identifier=$("em-id").value.trim(),type=$("em-type").value;
