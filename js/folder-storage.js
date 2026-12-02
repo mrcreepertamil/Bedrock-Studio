@@ -33,11 +33,14 @@ async function chooseFolder(){
  if(!window.showDirectoryPicker){alert("This browser does not support direct folder saving. Use the browser download option, or open Bedrock Studio in a supported desktop Chromium browser.");return;}
  try{
   directoryHandle=await window.showDirectoryPicker({id:"bedrock-studio-exports",mode:"readwrite"});
+  // Persist the directory handle immediately so it survives a page reload,
+  // even if the browser asks the user to grant write permission again later.
+  await storeHandle(directoryHandle);
   let permission=await directoryHandle.queryPermission({mode:"readwrite"});
   if(permission!=="granted")permission=await directoryHandle.requestPermission({mode:"readwrite"});
   permissionGranted=permission==="granted";
-  if(permissionGranted){await storeHandle(directoryHandle);alert("Save folder selected. Exports will now be saved directly into "+directoryHandle.name+".");}
-  else{await storeHandle(directoryHandle);alert("Folder selected, but permission was not granted. Press Reconnect save folder and allow access before exporting.");}
+  if(permissionGranted)alert("Save folder selected and remembered. Exports will now be saved directly into "+directoryHandle.name+".");
+  else alert("Save folder remembered, but write permission was not granted. After reloading, press Reconnect save folder and allow access.");
   updateButton();
  }catch(error){if(error.name!=="AbortError")alert("Could not select that folder: "+error.message);}
 }
