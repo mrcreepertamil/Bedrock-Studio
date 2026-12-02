@@ -218,10 +218,55 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 .btn,.nav.active,.tab.active,.maker-choice,.tool-card,.project-row,.project-file-button.active,.model-part.active,.vanilla-card.selected{border-width:6px;border-image-width:6px}
 .panel,.notice,.side-note{border-width:8px;border-image-width:8px}
 .btn.primary{border-image-source:url("assets/ui/bedrock-nine-slice.svg")}
+
+/* Slide-out navigation drawer */
+.top{z-index:20}
+.topbrand{display:flex;align-items:center;gap:13px;min-width:0}
+.menu-toggle{width:42px;height:42px;min-height:42px;padding:9px;border:1px solid #3a505a;background:#172832;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:background .18s,border-color .18s}
+.menu-toggle:hover,.menu-toggle[aria-expanded="true"]{background:#294137;border-color:var(--green)}
+.menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--green2);transition:transform .18s,opacity .18s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.layout{display:block;min-height:calc(100vh - 66px)}
+#site-sidebar{position:fixed;z-index:15;left:0;top:66px;bottom:0;width:min(290px,86vw);overflow-y:auto;overscroll-behavior:contain;padding:22px 14px max(22px,env(safe-area-inset-bottom));background:#101b22;border-right:1px solid var(--line);box-shadow:18px 0 42px #0007;transform:translateX(-110%);visibility:hidden;transition:transform .23s ease,visibility .23s}
+body.menu-open #site-sidebar{transform:translateX(0);visibility:visible}
+.menu-backdrop{position:fixed;z-index:14;inset:66px 0 0;background:#02080bcc;backdrop-filter:blur(2px)}
+.menu-backdrop[hidden]{display:none}
+body.menu-open{overflow:hidden}
+main{max-width:1250px}
+.btn{transition:transform .14s ease,background .14s ease,border-color .14s ease,box-shadow .14s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #0003}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible,.menu-toggle:focus-visible,.nav:focus-visible{outline:2px solid var(--green2);outline-offset:3px}
+.btn.secondary{background:#203744;border-color:#527b91;color:#d8f1ff}
+.btn.success{background:#203b2c;border-color:#6eaa59;color:#d9ffca}
+.btn.danger{background:#402729;border-color:#a65b5a;color:#ffd4d0}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#1c2e38;border-color:#405762;color:var(--text)}
+.btn.icon{width:42px;padding:8px;display:inline-grid;place-items:center}
+.nav{border-radius:8px}
+.nav:hover{background:#1c3039;color:var(--text)}
+.nav.active{background:#243b32;color:#e5ffd2}
+.maker-choice{transition:transform .16s,border-color .16s,background .16s}
+.maker-choice:hover{background:#1b3029}
+@media(max-width:760px){
+ .top{height:60px;min-height:60px}
+ .layout{min-height:calc(100dvh - 60px)}
+ #site-sidebar{top:60px}
+ .menu-backdrop{inset:60px 0 0}
+ .topright{gap:7px}
+ .folder-status{display:none}
+ .topright .status{display:none}
+ .topright .btn{min-height:38px;padding:7px 9px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #site-sidebar,.menu-toggle span,.btn{transition:none}
+}
 </style></head>
 <body><div class="shell">
-<header class="top"><div class="brand"><span class="logo">B</span>Bedrock Studio</div><div class="topright"><button class="btn" id="choose-save-folder" type="button">Choose save folder</button><span id="folder-status" class="folder-status" role="status">Choose a folder for direct exports</span><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
-<div class="layout"><aside>
+<header class="top"><div class="topbrand"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="logo">B</span>Bedrock Studio</div></div><div class="topright"><button class="btn primary" id="choose-save-folder" type="button">Choose save folder</button><span id="folder-status" class="folder-status" role="status">Choose a folder for direct exports</span><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+<div id="menu-backdrop" class="menu-backdrop" hidden></div><div class="layout"><aside id="site-sidebar" aria-label="Main navigation">
 <div class="side-label">MAIN MENU</div>
 <button class="nav active" data-page="home">⌂ <span>Main menu</span></button>
 <button class="nav" data-page="resource">🎨 <span>Resource Pack Maker</span></button>
@@ -246,7 +291,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 </section>
 
 <section id="page-resource" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">RESOURCE PACK WORKSPACE</div><h1>Resource Pack Creator</h1><p class="sub">Create a Bedrock resource pack manifest, add image assets, and export an importable .mcpack.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">RESOURCE PACK WORKSPACE</div><h1>Resource Pack Creator</h1><p class="sub">Create a Bedrock resource pack manifest, add image assets, and export an importable .mcpack.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="grid"><div class="panel">
 <h2>Pack details</h2><p class="hint">These details appear in Minecraft's pack list.</p>
 <div class="field"><label for="rp-name">Pack name</label><input id="rp-name" value="My First Resource Pack" maxlength="64"></div>
@@ -287,11 +332,11 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 </div>
 
 <div class="panel"><div class="code-actions"><div><h2>Manifest preview</h2><p class="hint">A unique pack UUID is generated when you export.</p></div><button class="btn small" id="rp-preview">Refresh preview</button></div><pre id="rp-manifest" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px"></pre>
-<div class="actions"><button class="btn primary" id="rp-export">⬇ Export .mcpack</button><button class="btn" id="rp-reset">Reset form</button></div></div>
+<div class="actions"><button class="btn primary" id="rp-export">⬇ Export .mcpack</button><button class="btn danger" id="rp-reset">Reset form</button></div></div>
 </section>
 
 <section id="page-entity" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">BEGINNER FRIENDLY CREATOR</div><h1>Entity Maker</h1><p class="sub">Fill in a few details and Bedrock Studio will build a custom entity behavior-pack starter for you.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">BEGINNER FRIENDLY CREATOR</div><h1>Entity Maker</h1><p class="sub">Fill in a few details and Bedrock Studio will build a custom entity behavior-pack starter for you.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="grid"><div class="panel"><h2>1. Give your mob a name</h2><p class="hint">Choose a display name and a unique identifier for Minecraft commands.</p>
 <div class="field"><label for="em-name">Entity name</label><input id="em-name" value="My Creature" maxlength="40"></div>
 <div class="field"><label for="em-id">Entity identifier</label><input id="em-id" value="creator:my_creature" maxlength="64"></div>
@@ -305,7 +350,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 <div class="panel"><h2>3. Create your entity</h2><p class="hint">Export a behavior-pack starter as a .mcpack, then import it into Minecraft Bedrock.</p><div class="actions"><button class="btn primary" id="em-export">⬇ Create entity pack (.mcpack)</button><button class="btn" id="em-json">Preview entity JSON</button></div><pre id="em-preview" class="hidden" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px;margin-top:16px"></pre></div>
 </section>
 <section id="page-block" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">CUSTOM BLOCK CREATOR</div><h1>Block Maker</h1><p class="sub">Create a basic custom Minecraft Bedrock block and export the paired behavior and resource packs as a .mcaddon.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">CUSTOM BLOCK CREATOR</div><h1>Block Maker</h1><p class="sub">Create a basic custom Minecraft Bedrock block and export the paired behavior and resource packs as a .mcaddon.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="grid">
 <div class="panel"><h2>1. Block details</h2><p class="hint">Choose the name and identifier used by Minecraft.</p>
 <div class="field"><label for="bm-name">Block display name</label><input id="bm-name" value="My Custom Block" maxlength="48"></div>
@@ -336,7 +381,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 </section>
 <section id="page-addon" class="page hidden">
 <div id="addon-home">
-<div class="page-head"><div><div class="eyebrow">ADD-ON WORKSPACE</div><h1>Your add-ons</h1><p class="sub">Open a recent project or start a new add-on. Each project can contain many JSON files for its behavior and resource packs.</p></div><button class="btn" data-go="home">← Main menu</button></div>
+<div class="page-head"><div><div class="eyebrow">ADD-ON WORKSPACE</div><h1>Your add-ons</h1><p class="sub">Open a recent project or start a new add-on. Each project can contain many JSON files for its behavior and resource packs.</p></div><button class="btn ghost" data-go="home">← Main menu</button></div>
 <div class="panel">
 <h2>Start a new add-on</h2><p class="hint">Give your project a name. You can add entities, blocks, features, feature rules, and your own JSON files after creating it.</p>
 <div class="row"><div class="field"><label for="project-new-name">Add-on name</label><input id="project-new-name" value="My First Add-on" maxlength="64"></div><div class="field"><label for="project-new-desc">Description</label><input id="project-new-desc" value="Created with Bedrock Studio" maxlength="200"></div></div>
@@ -368,7 +413,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 <div class="project-file-editor">
 <div class="row"><div class="field"><label for="project-file-path">Pack path</label><input id="project-file-path" placeholder="entities/example.json"></div><div class="field"><label for="project-file-pack">Pack</label><select id="project-file-pack"><option value="Behavior_Pack">Behavior Pack</option><option value="Resource_Pack">Resource Pack</option></select></div></div>
 <div class="field"><label for="project-json-content">JSON content</label><textarea id="project-json-content" spellcheck="false" style="min-height:300px"></textarea></div>
-<div class="actions"><button class="btn primary" id="project-save-file">Save file changes</button><button class="btn" id="project-delete-file">Delete JSON file</button><button class="btn" id="project-validate-file">Validate JSON</button></div>
+<div class="actions"><button class="btn primary" id="project-save-file">Save file changes</button><button class="btn danger" id="project-delete-file">Delete JSON file</button><button class="btn" id="project-validate-file">Validate JSON</button></div>
 <div id="project-file-status" class="hint" aria-live="polite"></div>
 </div>
 </div>
@@ -379,14 +424,14 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 
 
 <section id="page-model" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">3D MODEL WORKSPACE</div><h1>Model Maker</h1><p class="sub">Build a Minecraft Bedrock entity model from cubes. Orbit the preview, edit each part, and export Bedrock geometry JSON or a resource-pack starter.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">3D MODEL WORKSPACE</div><h1>Model Maker</h1><p class="sub">Build a Minecraft Bedrock entity model from cubes. Orbit the preview, edit each part, and export Bedrock geometry JSON or a resource-pack starter.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="model-layout">
 <div class="panel model-controls">
 <h2>Model settings</h2>
 <div class="field"><label for="mm-name">Model name</label><input id="mm-name" value="my_model" maxlength="40"></div>
 <div class="row"><div class="field"><label for="mm-namespace">Entity namespace</label><input id="mm-namespace" value="creator" maxlength="32"></div><div class="field"><label for="mm-identifier">Entity name</label><input id="mm-identifier" value="my_model" maxlength="40"></div></div>
 <div class="row"><div class="field"><label for="mm-tex-width">Texture width</label><input id="mm-tex-width" type="number" min="1" max="512" value="64"></div><div class="field"><label for="mm-tex-height">Texture height</label><input id="mm-tex-height" type="number" min="1" max="512" value="64"></div></div>
-<div class="model-toolbar"><button class="btn primary" id="mm-add-cube">＋ Add cube</button><button class="btn" id="mm-duplicate">Duplicate</button><button class="btn" id="mm-delete">Delete part</button></div>
+<div class="model-toolbar"><button class="btn primary" id="mm-add-cube">＋ Add cube</button><button class="btn" id="mm-duplicate">Duplicate</button><button class="btn danger" id="mm-delete">Delete part</button></div>
 <h2 class="model-subhead">Model parts</h2>
 <div id="mm-parts" class="model-parts"><p class="hint">Add a cube to start building.</p></div>
 <div class="notice">Full editor workspace: parented bones, transform gizmos, face UVs, pixel texture painting, keyframes, and Bedrock exports. Save a project file to back up your work.</div>
@@ -451,7 +496,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 </div>
 </section>
 <section id="page-feature" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">WORLD GENERATION</div><h1>Feature Maker</h1><p class="sub">Create a Bedrock feature JSON file for an ore vein or a single block placement.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">WORLD GENERATION</div><h1>Feature Maker</h1><p class="sub">Create a Bedrock feature JSON file for an ore vein or a single block placement.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="grid">
 <div class="panel"><h2>Feature details</h2><p class="hint">The identifier should match the JSON filename (without .json).</p>
 <div class="field"><label for="fm-type">Feature type</label><select id="fm-type"><option value="ore">Ore vein feature</option><option value="single">Single block feature</option></select></div>
@@ -472,7 +517,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 <div class="panel"><div class="code-actions"><div><h2>JSON preview</h2><p class="hint">Preview updates when you press Generate preview.</p></div><button class="btn small" id="fm-preview-btn">Generate preview</button></div><pre id="fm-preview" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px;min-height:180px"></pre><div class="actions"><button class="btn primary" id="fm-download">⬇ Download feature JSON</button></div></div>
 </div></section>
 <section id="page-featurerule" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">WORLD GENERATION</div><h1>Feature Rules Maker</h1><p class="sub">Connect a feature to a biome and choose when and where Minecraft places it.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">WORLD GENERATION</div><h1>Feature Rules Maker</h1><p class="sub">Connect a feature to a biome and choose when and where Minecraft places it.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="grid">
 <div class="panel"><h2>Rule details</h2><p class="hint">The rule identifier should match this JSON filename (without .json).</p>
 <div class="field"><label for="frm-id">Rule identifier</label><input id="frm-id" value="creator:custom_ore_rule" maxlength="64"></div>
@@ -488,7 +533,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 <div class="panel"><div class="code-actions"><div><h2>JSON preview</h2><p class="hint">Generate the rule, then download it as a .json file.</p></div><button class="btn small" id="frm-preview-btn">Generate preview</button></div><pre id="frm-preview" style="white-space:pre-wrap;overflow:auto;background:#0e191f;padding:14px;border-radius:9px;color:#c9e6b2;font-size:12px;min-height:180px"></pre><div class="actions"><button class="btn primary" id="frm-download">⬇ Download feature rule JSON</button></div></div>
 </section>
 <section id="page-json" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">DEVELOPER TOOL</div><h1>JSON Editor</h1><p class="sub">Paste JSON, format it, and check whether it's valid.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">DEVELOPER TOOL</div><h1>JSON Editor</h1><p class="sub">Paste JSON, format it, and check whether it's valid.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="panel"><div class="tabline"><button class="tab active" id="json-tab-edit">Editor</button><button class="tab" id="json-tab-sample">Sample entity</button></div>
 <div class="field"><label for="json-input">JSON content</label><textarea id="json-input" spellcheck="false">{
   "format_version": "1.20.0",
@@ -508,7 +553,7 @@ body:has(#page-model:not(.hidden)) main{max-width:none;padding:12px 16px 18px}
 </section>
 
 <section id="page-inspector" class="page hidden">
-<div class="page-head"><div><div class="eyebrow">PACK QUALITY CHECK</div><h1>Pack Inspector</h1><p class="sub">Open a Bedrock .mcpack, .mcaddon, or ZIP file. Check its manifests, JSON files, UUIDs, dependencies, and included assets locally in your browser.</p></div><button class="btn" data-go="home">← Dashboard</button></div>
+<div class="page-head"><div><div class="eyebrow">PACK QUALITY CHECK</div><h1>Pack Inspector</h1><p class="sub">Open a Bedrock .mcpack, .mcaddon, or ZIP file. Check its manifests, JSON files, UUIDs, dependencies, and included assets locally in your browser.</p></div><button class="btn ghost" data-go="home">← Dashboard</button></div>
 <div class="panel">
 <h2>Choose a pack</h2><p class="hint">Your archive is inspected in this browser; it is not uploaded to a server.</p>
 <div class="drop" id="pack-inspector-drop"><strong>Drop a pack file here</strong><br><small>or choose a .mcpack, .mcaddon, or .zip file</small><br><input id="pack-inspector-file" type="file" accept=".mcpack,.mcaddon,.zip,application/zip"></div>
