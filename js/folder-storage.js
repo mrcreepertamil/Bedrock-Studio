@@ -7,20 +7,31 @@ let ready=false;
 function openDb(){return new Promise((resolve,reject)=>{const request=indexedDB.open(DB_NAME,1);request.onupgradeneeded=()=>request.result.createObjectStore(STORE_NAME);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
 async function storeHandle(handle){const db=await openDb();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).put(handle,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
 async function loadHandle(){const db=await openDb();const value=await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readonly");const request=tx.objectStore(STORE_NAME).get(KEY);request.onsuccess=()=>resolve(request.result||null);request.onerror=()=>reject(request.error);});db.close();return value;}
+async function clearStoredHandle(){const db=await openDb();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE_NAME,"readwrite");tx.objectStore(STORE_NAME).delete(KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
 function updateButton(){
  const button=document.getElementById("choose-save-folder"),status=document.getElementById("folder-status");
  if(button)button.textContent=directoryHandle?(permissionGranted?"Save folder: ":"Reconnect save folder: ")+directoryHandle.name:"Choose save folder";
  if(status)status.textContent=!window.showDirectoryPicker?"Direct folder saving is not supported in this browser":!directoryHandle?"Exports will use browser downloads":permissionGranted?"Exports will save directly to "+directoryHandle.name:"Click Reconnect to allow saving to "+directoryHandle.name;
 }
 async function chooseFolder(){
- if(!window.showDirectoryPicker){alert("This browser does not support direct folder saving. Use the browser download option, or open Bedrock Studio in a supported desktop Chromium browser.");return;}
- try{
-  if(directoryHandle){
+ if(directoryHandle){
+  const unselect=confirm("Do you want to unselect the save folder \""+directoryHandle.name+"\"? Choose OK to disconnect it, or Cancel to keep it selected.");
+  if(unselect){
+   try{await clearStoredHandle();directoryHandle=null;permissionGranted=false;updateButton();alert("Save folder unselected. Exports will use normal browser downloads.");}
+   catch(error){alert("Could not unselect the save folder: "+(error.message||"unknown error"));}
+   return;
+  }
+  try{
    let permission=await directoryHandle.queryPermission({mode:"readwrite"});
    if(permission!=="granted")permission=await directoryHandle.requestPermission({mode:"readwrite"});
-   permissionGranted=permission==="granted";
-   if(permissionGranted){updateButton();alert("Save folder reconnected. New exports will be written directly into it.");return;}
-  }
+   permissionGranted=permission==="granted";updateButton();
+   if(permissionGranted)alert("Save folder reconnected. New exports will be written directly into it.");
+   else alert("Folder is still selected, but write permission was not granted. Exports will use browser downloads until access is allowed.");
+  }catch(error){alert("Could not reconnect the save folder: "+(error.message||"unknown error"));}
+  return;
+ }
+ if(!window.showDirectoryPicker){alert("This browser does not support direct folder saving. Use the browser download option, or open Bedrock Studio in a supported desktop Chromium browser.");return;}
+ try{
   directoryHandle=await window.showDirectoryPicker({id:"bedrock-studio-exports",mode:"readwrite"});
   let permission=await directoryHandle.queryPermission({mode:"readwrite"});
   if(permission!=="granted")permission=await directoryHandle.requestPermission({mode:"readwrite"});
