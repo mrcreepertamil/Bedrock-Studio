@@ -114,8 +114,8 @@ main{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 <div class="drop"><strong>Choose files to include</strong><br><small>PNG, JPG, OGG and other asset files can be added.</small><br><input type="file" id="rp-files" multiple></div>
 <div id="rp-file-list" class="filelist"><small class="hint">No assets added yet.</small></div>
 </div></div>
-<div class="panel vanilla-panel">
-<div class="code-actions"><div><h2>Vanilla texture editor</h2><p class="hint">Browse the live vanilla texture library from YozakuraStudios/MCBVanillaResourcePack (master).</p></div><button class="btn small" id="vanilla-load">Load vanilla textures</button></div>
+<div class="panel vanilla-panel" id="vanilla-panel-anchor">
+<div class="code-actions"><div><h2>Vanilla texture editor</h2><p class="hint">Browse the live vanilla texture library from YozakuraStudios/MCBVanillaResourcePack (master).</p></div><div class="actions" style="margin:0"><button class="btn small" id="ui-texture-open" type="button">Edit UI textures</button><button class="btn small" id="vanilla-load">Load vanilla textures</button></div></div>
 <div class="notice">Choose a vanilla texture, upload your replacement, and export only your changed textures. Original files are loaded directly from GitHub and are not copied into your pack.</div>
 <div class="row vanilla-controls"><div class="field"><label for="vanilla-search">Search textures</label><input id="vanilla-search" placeholder="Search stone, creeper, diamond..."></div><div class="field"><label for="vanilla-category">Category</label><select id="vanilla-category"><option value="all">All categories</option><option value="blocks">Blocks</option><option value="items">Items</option><option value="entity">Entities</option><option value="ui">UI</option><option value="environment">Environment</option><option value="particle">Particles</option><option value="other">Other</option></select></div></div>
 <p id="vanilla-status" class="hint">Press “Load vanilla textures” to browse the repository.</p>
