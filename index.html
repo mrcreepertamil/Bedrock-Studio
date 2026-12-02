@@ -292,6 +292,8 @@ main{max-width:1250px}
  #page-resource #rp-manifest{max-width:100%;overflow-wrap:anywhere}
 }
 
+
+.quick-add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.quick-add-grid .btn{width:100%;min-height:44px}.advanced-add{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.advanced-add summary{cursor:pointer;color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:12px}@media(max-width:520px){.quick-add-grid{grid-template-columns:1fr}}
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="topbrand"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="logo">B</span>Bedrock Studio</div></div><div class="topright"><button class="btn primary" id="choose-save-folder" type="button">Choose save folder</button><span id="folder-status" class="folder-status" role="status">Choose a folder for direct exports</span><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
@@ -430,9 +432,18 @@ main{max-width:1250px}
 </div>
 <div class="panel">
 <h2>Add files to this add-on</h2><p class="hint">Choose a starter type. Each click adds a separate editable JSON file to your project.</p>
+<div class="quick-add-grid">
+<button class="btn primary" type="button" data-project-add="entity">＋ Add Entity</button>
+<button class="btn primary" type="button" data-project-add="block">＋ Add Block</button>
+<button class="btn" type="button" data-project-add="feature">＋ Add Feature</button>
+<button class="btn" type="button" data-project-add="feature_rule">＋ Add Feature Rule</button>
+<button class="btn" type="button" data-project-add="custom">＋ Add Custom JSON</button>
+</div>
+<details class="advanced-add"><summary>Advanced: choose JSON type and file name</summary>
 <div class="field"><label for="project-file-type">JSON type</label><select id="project-file-type"><option value="entity">Entity (Behavior + client setup)</option><option value="block">Block (Behavior + texture setup)</option><option value="feature">World-generation feature</option><option value="feature_rule">Feature rule</option><option value="custom">Custom JSON file</option></select></div>
 <div class="field"><label for="project-file-name">File name (without .json)</label><input id="project-file-name" value="example"></div>
 <button class="btn primary" id="project-add-file">＋ Add JSON file</button>
+</details>
 </div>
 </div>
 <div class="panel">
