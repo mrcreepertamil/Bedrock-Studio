@@ -533,78 +533,7 @@ main:has(#page-home:not(.hidden)){
 .maker-action-icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.maker-section-heading{display:flex;align-items:center;gap:9px}.maker-heading-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:var(--green2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pixel-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.pixel-tool-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
-<style id="bedrock-studio-website-textures">
-/* Extra subtle block/pixel textures for the Bedrock Studio WEBSITE UI. */
-body{
- background-image:
-  radial-gradient(ellipse at 12% 0%,rgba(131,212,107,.075),transparent 34%),
-  radial-gradient(ellipse at 92% 82%,rgba(65,111,91,.07),transparent 38%),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 10px);
- background-attachment:fixed;
-}
-.top{
- background-image:
-  linear-gradient(90deg,rgba(131,212,107,.075),transparent 46%),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),
-  linear-gradient(#101c23,#101c23);
-}
-aside{
- background-image:
-  linear-gradient(180deg,rgba(131,212,107,.045),transparent 240px),
-  repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 8px),
-  linear-gradient(#101b22,#101b22);
-}
-.nav.active,.nav:hover{
- background-image:linear-gradient(110deg,rgba(131,212,107,.12),rgba(131,212,107,.025));
-}
-.panel,.tool-card,.maker-choice,.side-note{
- background-image:
-  linear-gradient(135deg,rgba(255,255,255,.025),transparent 48%),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 9px),
-  linear-gradient(145deg,#172832,#14232c);
- box-shadow:0 8px 24px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.025);
-}
-#page-home .maker-choice{
- background-image:
-  radial-gradient(circle at 18px 18px,rgba(155,223,98,.075) 1px,transparent 1.5px),
-  repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 9px),
-  linear-gradient(120deg,#1b3028,#14232c 72%);
- background-size:18px 18px,auto,auto;
- border-color:#35504b;
-}
-#page-home .maker-choice:hover{
- background-image:
-  radial-gradient(circle at 18px 18px,rgba(155,223,98,.12) 1px,transparent 1.5px),
-  linear-gradient(120deg,rgba(131,212,107,.12),transparent 70%),
-  linear-gradient(120deg,#1b3028,#14232c 72%);
- box-shadow:0 12px 28px rgba(0,0,0,.23),0 0 0 1px rgba(131,212,107,.12);
-}
-.maker-icon{
- background-image:
-  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 6px),
-  linear-gradient(145deg,#294638,#1b3028);
- border:1px solid rgba(155,223,98,.16);
-}
-.preview,.drop,.file,.project-row,.vanilla-card,.vanilla-editor,.ui-button-stage,.ui-toggle-stage{
- background-image:
-  repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 8px),
-  linear-gradient(145deg,#12212a,#0f1b22);
-}
-.btn{
- background-image:linear-gradient(135deg,rgba(255,255,255,.035),transparent 62%);
-}
-.btn.primary{
- background-image:
-  repeating-linear-gradient(135deg,rgba(20,32,23,.045) 0 1px,transparent 1px 7px),
-  linear-gradient(145deg,#a5e779,#83d46b);
-}
-.tool-card,.panel,.maker-choice,.btn,.nav,.tab{
- transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
-}
-@media(prefers-reduced-motion:reduce){
- .tool-card,.panel,.maker-choice,.btn,.nav,.tab{transition:none}
-}
-</style>
+
 </head>
 <body><div class="shell">
 <header class="top"><div class="topbrand"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-sidebar" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand"><span class="logo">B</span>Bedrock Studio</div></div><div class="topright"><button class="btn primary" id="choose-save-folder" type="button">Choose save folder</button><span id="folder-status" class="folder-status" role="status">Choose a folder for direct exports</span><span class="status">BROWSER-BASED • EARLY ACCESS</span><a href="https://github.com/mrcreepertamil/Bedrock-Studio" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
@@ -989,4 +918,76 @@ aside{
 <style>
 /* Consistent vector icons for Bedrock Studio website navigation and dashboard only */
 .nav .ui-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.maker-icon .ui-icon{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.maker-icon{color:var(--green2)}.nav{gap:12px}
+</style>
+<style id="bedrock-studio-website-textures">
+/* Extra subtle block/pixel textures for the Bedrock Studio WEBSITE UI. */
+body{
+ background-image:
+  radial-gradient(ellipse at 12% 0%,rgba(131,212,107,.075),transparent 34%),
+  radial-gradient(ellipse at 92% 82%,rgba(65,111,91,.07),transparent 38%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 1px,transparent 1px 10px);
+ background-attachment:fixed;
+}
+.top{
+ background-image:
+  linear-gradient(90deg,rgba(131,212,107,.075),transparent 46%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 8px),
+  linear-gradient(#101c23,#101c23);
+}
+aside{
+ background-image:
+  linear-gradient(180deg,rgba(131,212,107,.045),transparent 240px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 8px),
+  linear-gradient(#101b22,#101b22);
+}
+.nav.active,.nav:hover{
+ background-image:linear-gradient(110deg,rgba(131,212,107,.12),rgba(131,212,107,.025));
+}
+.panel,.tool-card,.maker-choice,.side-note{
+ background-image:
+  linear-gradient(135deg,rgba(255,255,255,.025),transparent 48%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 9px),
+  linear-gradient(145deg,#172832,#14232c);
+ box-shadow:0 8px 24px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.025);
+}
+#page-home .maker-choice{
+ background-image:
+  radial-gradient(circle at 18px 18px,rgba(155,223,98,.075) 1px,transparent 1.5px),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 9px),
+  linear-gradient(120deg,#1b3028,#14232c 72%);
+ background-size:18px 18px,auto,auto;
+ border-color:#35504b;
+}
+#page-home .maker-choice:hover{
+ background-image:
+  radial-gradient(circle at 18px 18px,rgba(155,223,98,.12) 1px,transparent 1.5px),
+  linear-gradient(120deg,rgba(131,212,107,.12),transparent 70%),
+  linear-gradient(120deg,#1b3028,#14232c 72%);
+ box-shadow:0 12px 28px rgba(0,0,0,.23),0 0 0 1px rgba(131,212,107,.12);
+}
+.maker-icon{
+ background-image:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 6px),
+  linear-gradient(145deg,#294638,#1b3028);
+ border:1px solid rgba(155,223,98,.16);
+}
+.preview,.drop,.file,.project-row,.vanilla-card,.vanilla-editor,.ui-button-stage,.ui-toggle-stage{
+ background-image:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 8px),
+  linear-gradient(145deg,#12212a,#0f1b22);
+}
+.btn{
+ background-image:linear-gradient(135deg,rgba(255,255,255,.035),transparent 62%);
+}
+.btn.primary{
+ background-image:
+  repeating-linear-gradient(135deg,rgba(20,32,23,.045) 0 1px,transparent 1px 7px),
+  linear-gradient(145deg,#a5e779,#83d46b);
+}
+.tool-card,.panel,.maker-choice,.btn,.nav,.tab{
+ transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+@media(prefers-reduced-motion:reduce){
+ .tool-card,.panel,.maker-choice,.btn,.nav,.tab{transition:none}
+}
 </style>
