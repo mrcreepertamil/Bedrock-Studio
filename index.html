@@ -531,6 +531,54 @@ main:has(#page-home:not(.hidden)){
 
 /* Consistent vector icons inside maker workspaces */
 .maker-action-icon{width:17px;height:17px;display:inline-block;vertical-align:-3px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.maker-section-heading{display:flex;align-items:center;gap:9px}.maker-heading-icon{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:var(--green2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pixel-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.pixel-tool-icon{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Mobile paint-app layout inspired by the supplied reference */
+.pixel-browser-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+.pixel-browser-summary::-webkit-details-marker{display:none}
+.pixel-browser-summary strong,.pixel-browser-summary small{display:block}
+.pixel-browser-summary strong{color:var(--text);font-size:13px}
+.pixel-browser-summary small{color:var(--muted);font-size:11px;margin-top:3px}
+.pixel-library-chevron{font-size:22px;color:var(--green2);transition:transform .2s}
+.pixel-vanilla-browser[open] .pixel-library-chevron{transform:rotate(180deg)}
+@media(max-width:600px){
+ #page-pixel{padding:8px!important}
+ #page-pixel .pixel-topbar{display:none}
+ #page-pixel .pixel-vanilla-browser{padding:10px 12px;margin-bottom:8px;border-radius:8px;background:#252525;border:1px solid #3b3b3b}
+ #page-pixel .pixel-browser-head{margin-top:12px}
+ #page-pixel .pixel-browser-head h2{font-size:15px}
+ #page-pixel .pixel-browser-controls input,#page-pixel .pixel-browser-controls select{background:#171717;color:#f5f5f5;border-color:#484848}
+ #page-pixel .pixel-editor-shell{display:flex;flex-direction:column;gap:0;min-height:calc(100svh - 125px);background:#292929;border:1px solid #3c3c3c;border-radius:9px;overflow:hidden}
+ #page-pixel .pixel-workspace{display:flex;flex-direction:column;order:0;min-height:0;flex:1;border:0;border-radius:0;background:#202020}
+ #page-pixel .pixel-toolbar{order:2;flex-direction:row;align-items:center;justify-content:space-around;gap:5px;padding:9px 7px;background:#ffc914;border:0;border-top:1px solid #d8a900}
+ #page-pixel .pixel-toolbar-group{gap:5px;flex-wrap:wrap}
+ #page-pixel .pixel-toolbar .btn{min-width:34px;min-height:34px;padding:5px 8px;background:#eab90c;border:1px solid #c99d00;color:#302600;font-weight:800}
+ #page-pixel .pixel-toolbar-group span{color:#302600;font-weight:800}
+ #page-pixel .pixel-canvas-stage{order:1;flex:1;min-height:clamp(300px,48svh,620px);max-height:none;padding:14px 10px;overflow:auto;display:grid;place-items:center;background:#fff;background-image:none}
+ #page-pixel .pixel-canvas-wrap{box-shadow:0 2px 8px #0002}
+ #page-pixel .pixel-status{order:3;padding:6px 10px;background:#202020;border:0;color:#bdbdbd}
+ #page-pixel .pixel-export-row{order:4;flex-direction:row;align-items:center;gap:8px;padding:8px;background:#202020;border-top:1px solid #3b3b3b}
+ #page-pixel .pixel-export-row .hint{display:none}
+ #page-pixel .pixel-export-row button{width:auto;flex:1;min-height:42px;background:#3984e8;border-color:#2868c1;color:white}
+ #page-pixel .pixel-tools{order:1;display:grid;grid-template-columns:1fr;gap:8px;padding:12px;background:#303030;border:0;border-top:1px solid #424242;border-radius:0}
+ #page-pixel .pixel-section-title{color:#c7c7c7;margin:5px 0 7px}
+ #page-pixel .pixel-tool-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #page-pixel .pixel-tool{min-height:66px;background:#a9a9a9;border:1px solid #858585;border-radius:4px;color:#222;padding:8px}
+ #page-pixel .pixel-tool.active{background:#fff;border-color:#fff;color:#202020;box-shadow:inset 0 -3px 0 #d5a900}
+ #page-pixel .pixel-tool-icon{width:27px;height:27px}
+ #page-pixel .pixel-tool small{font-size:10px;color:inherit}
+ #page-pixel .pixel-current-color{color:#eee}
+ #page-pixel .pixel-current-color input{width:44px;height:38px;background:#444;border-color:#666}
+ #page-pixel .pixel-palette{grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+ #page-pixel .pixel-swatch{min-height:20px;border-radius:2px}
+ #page-pixel .pixel-dimensions input{background:#202020;color:#fff;border-color:#555}
+ #page-pixel .pixel-tools>.btn,#page-pixel .pixel-file-label{min-height:38px;background:#3d3d3d;border-color:#555;color:#fff}
+ #page-pixel .pixel-range-label{color:#ddd}
+}
+@media(max-width:380px){
+ #page-pixel .pixel-toolbar{flex-wrap:wrap}
+ #page-pixel .pixel-canvas-stage{min-height:42svh}
+ #page-pixel .pixel-palette{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
 </style>
 
 
@@ -610,12 +658,14 @@ main:has(#page-home:not(.hidden)){
 
 <section id="page-pixel" class="page hidden">
 <div class="pixel-topbar"><div><div class="eyebrow">BEDROCK STUDIO · VANILLA TEXTURE WORKSPACE</div><h1>Vanilla Texture Editor</h1><p class="sub">Choose a Minecraft Bedrock texture, edit it pixel by pixel, and save it as a resource-pack override.</p></div><div class="pixel-top-actions"><button class="btn" data-go="resource">← Resource Pack Maker</button><button class="btn primary" id="px-export">Export PNG</button></div></div>
-<div class="pixel-vanilla-browser panel">
+<details class="pixel-vanilla-browser panel">
+<summary class="pixel-browser-summary"><span><strong>Texture Library</strong><small>Choose a vanilla Minecraft texture to edit</small></span><span class="pixel-library-chevron">⌄</span></summary>
 <div class="pixel-browser-head"><div><h2>Choose a vanilla texture</h2><p class="hint">Browse the vanilla texture library, then open any texture on the canvas.</p></div><button class="btn small" id="px-load-vanilla">Load vanilla library</button></div>
 <div class="pixel-browser-controls"><input id="px-vanilla-search" placeholder="Search textures: stone, creeper, diamond..." aria-label="Search vanilla textures"><select id="px-vanilla-category" aria-label="Vanilla texture category"><option value="all">All categories</option><option value="blocks">Blocks</option><option value="items">Items</option><option value="entity">Entities</option><option value="ui">UI</option><option value="environment">Environment</option><option value="particle">Particles</option><option value="other">Other</option></select></div>
 <p class="hint" id="px-vanilla-status">Load the vanilla library to browse textures.</p><div id="px-vanilla-list" class="pixel-vanilla-list"></div><button class="btn small" id="px-vanilla-more" hidden>Load more</button>
 <div class="pixel-active-texture"><span>Editing:</span><strong id="px-active-texture">New texture (not a vanilla override)</strong><button class="btn small" id="px-clear-vanilla-selection">Clear selection</button></div>
 </div>
+</details>
 <div class="pixel-editor-shell">
  <div class="pixel-tools panel"><div class="pixel-section-title">TOOLS</div>
   <div class="pixel-tool-grid">
