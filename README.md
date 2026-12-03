@@ -13,8 +13,8 @@ The application is a static website. Pack creation, project editing, and backup 
 - **JSON Editor** — edit, format, validate, preview, and download JSON.
 - **Pack Inspector** — inspect `.mcpack`, `.mcaddon`, and ZIP archives; review manifests, UUIDs, dependencies, JSON syntax, and file inventory.
 - **Visual scripting** — assemble supported event/action blocks and generate starter Script API code.
-- **3D Model Maker** — build bone-and-cube geometry, edit face UVs, paint textures, create animation clips/keyframes, preview animations, and export geometry/animation files or a resource-pack archive.
-- **Project backup and restore** — export add-on projects and the saved Model Maker workspace into a JSON backup, then merge or restore that backup in the browser.
+- **3D Model Maker** — a Blockbench-inspired workspace with an outliner, central 3D viewport, transform tools, bone properties, face UVs, pixel texture painting, animation clips/keyframes, and Bedrock geometry/animation/resource-pack exports. Named workspaces use routes like `/modelmaker/project-name/model-name` and autosave separately in browser storage.
+- **Project backup and restore** — export add-on projects and all named Model Maker workspaces into a JSON backup, then merge or restore that backup in the browser.
 - **Folder storage** — where supported by the browser, save project files and exports to a user-selected local folder.
 
 Feature coverage and Minecraft compatibility vary by tool. Treat generated files as starting points and test them in the exact Bedrock version and platform you target.
