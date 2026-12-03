@@ -213,7 +213,7 @@ if(blockbenchPage){
  body:has(#page-model:not(.hidden)) .layout{display:block;min-height:100dvh}
  body:has(#page-model:not(.hidden)) .layout>aside{display:none!important}
  body:has(#page-model:not(.hidden)) main{max-width:none;width:100%;height:100dvh;padding:0;margin:0}
- #page-model{display:block!important;position:fixed;inset:0;z-index:1000;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#121418;overflow:hidden}
+ #page-model:not(.hidden){display:block!important;position:fixed;inset:0;z-index:1000;width:100vw;height:100dvh;max-width:none;margin:0;padding:0;background:#121418;overflow:hidden}
  #page-model .mm-blockbench-host{display:flex;flex-direction:column;width:100%;height:100%}
  #page-model .mm-blockbench-topbar{height:40px;min-height:40px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#101820;border-bottom:1px solid #2b424d;color:#eaf2ef;font-size:12px}
  #page-model .mm-blockbench-topbar button{border:1px solid #354953;border-radius:6px;background:#1b2b34;color:#eef5f2;padding:5px 9px;font-size:11px}
