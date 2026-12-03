@@ -52,7 +52,7 @@ $("px-brush").addEventListener("input",e=>{brush=+e.target.value;$("px-brush-lab
 $("px-undo").onclick=()=>{if(!undo.length)return;redo.push(snapshot());ctx.putImageData(undo.pop(),0,0);syncHistory();status("Undo")};
 $("px-redo").onclick=()=>{if(!redo.length)return;undo.push(snapshot());ctx.putImageData(redo.pop(),0,0);syncHistory();status("Redo")};
 $("px-clear").onclick=()=>{remember();ctx.clearRect(0,0,canvas.width,canvas.height);status("Canvas cleared")};
-$("px-resize").onclick=()=>{const w=Math.max(8,Math.min(1024,+$("px-width").value||16)),h=Math.max(8,Math.min(1024,+$("px-height").value||16));remember();const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;ctx.drawImage(old,0,0,Math.min(w,old.width),Math.min(h,old.height));$("px-width").value=w;$("px-height").value=h;autoFitZoom();status(w+" × "+h+" px · Resized")};
+$("px-resize").onclick=()=>{const w=Math.max(1,Math.min(1024,+$("px-width").value||16)),h=Math.max(1,Math.min(1024,+$("px-height").value||16));remember();const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;ctx.drawImage(old,0,0,Math.min(w,old.width),Math.min(h,old.height));$("px-width").value=w;$("px-height").value=h;autoFitZoom();status(w+" × "+h+" px · Resized")};
 $("px-zoom-in").onclick=()=>{zoom=Math.min(64,zoom+1);refreshGrid()};
 $("px-zoom-out").onclick=()=>{zoom=Math.max(1,zoom-1);refreshGrid()};
 $("px-grid").onclick=()=>{showGrid=!showGrid;refreshGrid()};
