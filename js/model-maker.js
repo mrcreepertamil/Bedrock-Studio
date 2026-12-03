@@ -1,3 +1,4 @@
+(function installModelTabStyles(){if(document.getElementById("mm-document-tab-styles"))return;const style=document.createElement("style");style.id="mm-document-tab-styles";style.textContent=".mm-document-tabs{display:flex;align-items:stretch;gap:8px;min-height:42px;padding:7px 14px 0;background:#0a1218;border-bottom:1px solid #2b424d;overflow:hidden}\n.mm-document-tab-list{display:flex;align-items:stretch;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:thin}\n.mm-document-tab{display:flex;align-items:center;min-width:112px;max-width:210px;background:#13212a;border:1px solid #2b424d;border-bottom:0;border-radius:8px 8px 0 0}\n.mm-document-tab.active{background:#20352d;border-color:#65845c;box-shadow:inset 0 2px #9bdf62}\n.mm-document-tab-open{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;background:transparent;color:#b8c9c4;padding:8px 10px;font-size:12px}\n.mm-document-tab.active .mm-document-tab-open{color:#eaf5e9;font-weight:750}\n.mm-document-tab-close,.mm-document-tab-add{border:0;background:transparent;color:#9eb2ae;padding:5px 9px;min-width:30px}\n.mm-document-tab-close:hover,.mm-document-tab-add:hover{color:#fff;background:#30434a}\n.mm-document-tab-close:disabled{display:none}\n.mm-document-tab-add{align-self:center;border:1px solid #2b424d;border-radius:7px;font-size:18px;line-height:1}\n@media(max-width:600px){.mm-document-tabs{padding-left:8px;padding-right:8px}.mm-document-tab{min-width:100px;max-width:150px}}";document.head.append(style);})();
 const MODEL_STORAGE_PREFIX="bedrock_studio_model_maker_v2:";
 const MODEL_LEGACY_KEY="bedrock_studio_model_maker_v2";
 const modelSlug=value=>String(value||"untitled").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,64)||"untitled";
@@ -52,12 +53,66 @@ function resetNamedWorkspace(project,model){
  $("mm-project-name").value=project;$("mm-name").value=model;$("mm-namespace").value="creator";$("mm-identifier").value=modelSlug(model).replace(/-/g,"_");$("mm-tex-width").value=64;$("mm-tex-height").value=64;
  initPaint(null,false);renderOutliner();syncSelection();drawScene();renderTimeline();persist();
 }
+
+const MODEL_TABS_KEY="bedrock_studio_model_tabs_v1";
+let modelTabs=[],activeModelTabKey=null,modelTabsReady=false;
+function modelTabRoute(project,model){return "/modelmaker/"+modelSlug(project)+"/"+modelSlug(model)}
+function saveModelTabs(){try{localStorage.setItem(MODEL_TABS_KEY,JSON.stringify({tabs:modelTabs,active:activeModelTabKey}))}catch(e){}}
+function renderModelTabs(){
+ let bar=$("mm-document-tabs");
+ if(!bar){bar=document.createElement("div");bar.id="mm-document-tabs";bar.className="mm-document-tabs";const editor=$("page-model")?.querySelector(".mm-editor-bar");if(editor)editor.parentNode.insertBefore(bar,editor);}
+ if(!bar)return;
+ bar.innerHTML="";
+ const list=document.createElement("div");list.className="mm-document-tab-list";
+ modelTabs.forEach(tab=>{
+  const item=document.createElement("div");item.className="mm-document-tab"+(tab.key===MODEL_STORAGE_KEY?" active":"");
+  const open=document.createElement("button");open.type="button";open.className="mm-document-tab-open";open.textContent=tab.model||"Untitled";open.title=(tab.project||"My Project")+" / "+(tab.model||"Untitled");open.onclick=()=>switchModelTab(tab.key);
+  const close=document.createElement("button");close.type="button";close.className="mm-document-tab-close";close.textContent="×";close.title="Close model tab";close.disabled=modelTabs.length<2;close.onclick=e=>{e.stopPropagation();closeModelTab(tab.key)};
+  item.append(open,close);list.append(item);
+ });
+ const add=document.createElement("button");add.type="button";add.className="mm-document-tab-add";add.textContent="＋";add.title="Create a new model";add.onclick=createModelTab;
+ bar.append(list,add);
+}
+function initializeModelTabs(){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(MODEL_TABS_KEY)||"null")}catch(e){}
+ modelTabs=Array.isArray(saved?.tabs)?saved.tabs.filter(t=>t&&typeof t.key==="string"&&typeof t.project==="string"&&typeof t.model==="string"):[];
+ const project=$("mm-project-name").value.trim()||"My Project",model=$("mm-name").value.trim()||"my_model";
+ if(!modelTabs.some(t=>t.key===MODEL_STORAGE_KEY))modelTabs.push({key:MODEL_STORAGE_KEY,project,model});
+ activeModelTabKey=MODEL_STORAGE_KEY;modelTabsReady=true;saveModelTabs();renderModelTabs();
+}
+function setActiveModelRoute(){
+ const project=$("mm-project-name").value.trim()||"My Project",model=$("mm-name").value.trim()||"my_model",path=modelTabRoute(project,model);
+ history.replaceState({bedrockModel:true},"",path);$("mm-route-label").textContent=location.origin+path;
+}
+function switchModelTab(key){
+ if(!key||key===MODEL_STORAGE_KEY)return;
+ const tab=modelTabs.find(t=>t.key===key);if(!tab)return;
+ persist();if(playing){playing=false;clearInterval(playTimer);$("mm-play").textContent="▶ Play";}
+ MODEL_STORAGE_KEY=key;activeModelTabKey=key;
+ if(localStorage.getItem(key)){restore();if(!$("mm-project-name").value)$("mm-project-name").value=tab.project;if(!$("mm-name").value)$("mm-name").value=tab.model;}
+ else resetNamedWorkspace(tab.project,tab.model);
+ renderOutliner();syncSelection();drawScene();renderTimeline();setActiveModelRoute();saveModelTabs();renderModelTabs();if(renderer)resizeRenderer();
+}
+function createModelTab(){
+ persist();const project=$("mm-project-name").value.trim()||"My Project";const used=new Set(modelTabs.filter(t=>t.project===project).map(t=>modelSlug(t.model)));let n=1,model="my_model";
+ while(used.has(modelSlug(model))){n++;model="my_model_"+n;}
+ const key=modelRouteKey(project,model);modelTabs.push({key,project,model});MODEL_STORAGE_KEY=key;activeModelTabKey=key;
+ resetNamedWorkspace(project,model);setActiveModelRoute();saveModelTabs();renderModelTabs();if(renderer)resizeRenderer();
+}
+function closeModelTab(key){
+ if(modelTabs.length<2)return;const index=modelTabs.findIndex(t=>t.key===key);if(index<0)return;
+ const wasActive=key===MODEL_STORAGE_KEY;modelTabs.splice(index,1);saveModelTabs();
+ if(wasActive){const next=modelTabs[Math.max(0,index-1)];MODEL_STORAGE_KEY=key;switchModelTab(next.key);}
+ else renderModelTabs();
+}
+
 function updateModelRoute(push){
  const project=$("mm-project-name").value.trim()||"My Project",model=$("mm-name").value.trim()||"my_model",path="/modelmaker/"+modelSlug(project)+"/"+modelSlug(model),nextKey=modelRouteKey(project,model);
  if(nextKey!==MODEL_STORAGE_KEY){
-  persist();MODEL_STORAGE_KEY=nextKey;
+  const oldKey=MODEL_STORAGE_KEY;persist();MODEL_STORAGE_KEY=nextKey;
   if(localStorage.getItem(nextKey)){restore();renderOutliner();syncSelection();drawScene();renderTimeline()}
   else persist();
+  if(modelTabsReady){const tab=modelTabs.find(t=>t.key===oldKey);if(tab){tab.key=nextKey;tab.project=project;tab.model=model;}else modelTabs.push({key:nextKey,project,model});activeModelTabKey=nextKey;saveModelTabs();renderModelTabs();}
  }
  const method=push?"pushState":"replaceState";history[method]({bedrockModel:true},"",path);$("mm-route-label").textContent=location.origin+path;
 }
@@ -72,7 +127,7 @@ function loadModelRoute(){
 }
 if(initialModelRoute){$("mm-project-name").value=initialModelRoute.project;$("mm-name").value=initialModelRoute.model;$("mm-route-label").textContent=location.origin+location.pathname}
 else $("mm-project-name").value="My Project";
-restore();bind();renderOutliner();syncSelection();if(!paintCtx)initPaint(null,false);renderTimeline();
+initializeModelTabs();restore();bind();renderOutliner();syncSelection();if(!paintCtx)initPaint(null,false);renderTimeline();
 window.addEventListener("bedrock-page-model",()=>{if(!parseModelRoute())updateModelRoute(false);init3D()});
 window.addEventListener("popstate",()=>{loadModelRoute();if(!$("page-model").classList.contains("hidden"))init3D()});
 if(!$("page-model").classList.contains("hidden")){if(!parseModelRoute())updateModelRoute(false);init3D()}
