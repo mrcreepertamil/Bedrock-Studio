@@ -140,6 +140,7 @@ function selectVanillaTexture(path){
  $("vanilla-replace-file").value="";
  renderVanillaTextures();
 }
+window.BedrockStudioVanillaTextures={load:loadVanillaTextures,list:()=>vanillaTextureFiles.slice(),rawUrl:vanillaRawUrl,getReplacement:path=>vanillaReplacements.get(path)||null,save:(path,file)=>{if(!vanillaTextureFiles.some(item=>item.path===path))throw new Error("Unknown vanilla texture path.");vanillaReplacements.set(path,file);selectVanillaTexture(path);renderVanillaTextures();},remove:path=>{vanillaReplacements.delete(path);renderVanillaTextures();}};
 $("vanilla-load").addEventListener("click",loadVanillaTextures);
 $("vanilla-search").addEventListener("input",()=>{vanillaVisibleCount=60;renderVanillaTextures()});
 $("vanilla-category").addEventListener("change",()=>{vanillaVisibleCount=60;renderVanillaTextures()});
