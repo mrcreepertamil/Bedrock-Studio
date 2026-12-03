@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep, resolve } from "node:path";
 
 const repository = "https://github.com/mrcreepertamil/blockbench.git";
-const commit = "411fba9dd90e957e0b63d9fec812de192cc4f3f5";
+const commit = "b0add1658a48ab5ce5982131c36b0fbf47be9664";
 const work = mkdtempSync(join(tmpdir(), "bedrock-studio-blockbench-"));
 const source = join(work, "source");
 const output = resolve("blockbench");
