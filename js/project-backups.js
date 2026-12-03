@@ -3,6 +3,7 @@
 
   const PROJECTS_KEY = "bedrock-studio-addon-projects";
   const MODEL_KEY = "bedrock_studio_model_maker_v2";
+  const MODEL_PREFIX = "bedrock_studio_model_maker_v2:";
   const BACKUP_FORMAT = "bedrock-studio-backup";
   const BACKUP_VERSION = 1;
   const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
@@ -36,12 +37,22 @@
       throw new Error("This file is not a supported Bedrock Studio backup.");
     }
     data.addonProjects.forEach(validateProject);
-    if (data.modelWorkspace !== null && data.modelWorkspace !== undefined) {
-      if (!data.modelWorkspace || typeof data.modelWorkspace !== "object" ||
-          (data.modelWorkspace.bones !== undefined && !Array.isArray(data.modelWorkspace.bones)) ||
-          (data.modelWorkspace.clips !== undefined && !Array.isArray(data.modelWorkspace.clips))) {
-        throw new Error("The model workspace in this backup is invalid.");
+    const checkModel = (workspace, label) => {
+      if (!workspace || typeof workspace !== "object" ||
+          (workspace.bones !== undefined && !Array.isArray(workspace.bones)) ||
+          (workspace.clips !== undefined && !Array.isArray(workspace.clips))) {
+        throw new Error("The " + label + " in this backup is invalid.");
       }
+    };
+    if (data.modelWorkspace !== null && data.modelWorkspace !== undefined) checkModel(data.modelWorkspace, "model workspace");
+    if (data.modelWorkspaces !== undefined) {
+      if (!data.modelWorkspaces || typeof data.modelWorkspaces !== "object" || Array.isArray(data.modelWorkspaces)) {
+        throw new Error("The model workspace collection in this backup is invalid.");
+      }
+      Object.entries(data.modelWorkspaces).forEach(([key, workspace]) => {
+        if (key !== MODEL_KEY && !key.startsWith(MODEL_PREFIX)) throw new Error("A model workspace has an unsupported storage key.");
+        checkModel(workspace, "model workspace");
+      });
     }
     return data;
   }
@@ -57,11 +68,18 @@
     }
 
     let modelWorkspace = null;
+    const modelWorkspaces = {};
     try {
-      const savedModel = localStorage.getItem(MODEL_KEY);
-      modelWorkspace = savedModel ? JSON.parse(savedModel) : null;
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key === MODEL_KEY || key.startsWith(MODEL_PREFIX)) {
+          const saved = localStorage.getItem(key);
+          if (saved) modelWorkspaces[key] = JSON.parse(saved);
+        }
+      }
+      modelWorkspace = modelWorkspaces[MODEL_KEY] || null;
     } catch (error) {
-      setStatus("The model workspace could not be read. No backup was created.", true);
+      setStatus("A Model Maker workspace could not be read. No backup was created.", true);
       return;
     }
 
@@ -71,7 +89,8 @@
       app: "Bedrock Studio",
       exportedAt: new Date().toISOString(),
       addonProjects: projects,
-      modelWorkspace
+      modelWorkspace,
+      modelWorkspaces
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -115,25 +134,38 @@
       try {
         const current = readProjects();
         if (mode === "replace") {
-          if (!window.confirm("Replace all add-on projects saved in this browser with the backup? This cannot be undone.")) return;
+          if (!window.confirm("Replace all add-on projects and Model Maker workspaces saved in this browser with the backup? This cannot be undone.")) return;
           nextProjects = backup.addonProjects;
         } else {
           const byId = new Map(current.map(project => [project.id, project]));
           backup.addonProjects.forEach(project => byId.set(project.id, project));
           nextProjects = Array.from(byId.values());
-          if (!window.confirm("Merge " + backup.addonProjects.length + " backed-up project(s) with your current " + current.length + " project(s)? Matching project IDs will be updated.")) return;
+          const modelCount = Object.keys(backup.modelWorkspaces || {}).length + (backup.modelWorkspace && !backup.modelWorkspaces ? 1 : 0);
+          if (!window.confirm("Merge " + backup.addonProjects.length + " add-on project(s) and " + modelCount + " model workspace(s) with your current data? Matching project IDs and model URLs will be updated.")) return;
         }
 
-        const oldProjects = localStorage.getItem(PROJECTS_KEY);
-        const oldModel = localStorage.getItem(MODEL_KEY);
+        const previous = new Map();
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key === PROJECTS_KEY || key === MODEL_KEY || key.startsWith(MODEL_PREFIX)) previous.set(key, localStorage.getItem(key));
+        }
         try {
           localStorage.setItem(PROJECTS_KEY, JSON.stringify(nextProjects));
-          if (backup.modelWorkspace) localStorage.setItem(MODEL_KEY, JSON.stringify(backup.modelWorkspace));
+          if (mode === "replace") {
+            Array.from(previous.keys()).forEach(key => {
+              if (key === MODEL_KEY || key.startsWith(MODEL_PREFIX)) localStorage.removeItem(key);
+            });
+          }
+          const modelWorkspaces = { ...(backup.modelWorkspaces || {}) };
+          if (backup.modelWorkspace && !modelWorkspaces[MODEL_KEY]) modelWorkspaces[MODEL_KEY] = backup.modelWorkspace;
+          Object.entries(modelWorkspaces).forEach(([key, workspace]) => localStorage.setItem(key, JSON.stringify(workspace)));
         } catch (error) {
-          if (oldProjects === null) localStorage.removeItem(PROJECTS_KEY);
-          else localStorage.setItem(PROJECTS_KEY, oldProjects);
-          if (oldModel === null) localStorage.removeItem(MODEL_KEY);
-          else localStorage.setItem(MODEL_KEY, oldModel);
+          const currentKeys = [];
+          for (let i = 0; i < localStorage.length; i++) currentKeys.push(localStorage.key(i));
+          currentKeys.forEach(key => {
+            if (key === PROJECTS_KEY || key === MODEL_KEY || key.startsWith(MODEL_PREFIX)) localStorage.removeItem(key);
+          });
+          previous.forEach((value, key) => localStorage.setItem(key, value));
           throw new Error("There is not enough browser storage space to restore this backup. Your existing data was kept.");
         }
         setStatus("Backup restored. Reloading Bedrock Studio…");
