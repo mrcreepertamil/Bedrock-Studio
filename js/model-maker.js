@@ -63,7 +63,7 @@ function updateModelRoute(push){
 }
 function loadModelRoute(){
  const route=parseModelRoute();
- if(!route){const nextKey=MODEL_LEGACY_KEY;if(MODEL_STORAGE_KEY!==nextKey){persist();MODEL_STORAGE_KEY=nextKey;restore();renderOutliner();syncSelection();drawScene();renderTimeline()}$("mm-route-label").textContent=location.origin+"/";return}
+ if(!route){const nextKey=MODEL_LEGACY_KEY;if(MODEL_STORAGE_KEY!==nextKey){persist();MODEL_STORAGE_KEY=nextKey;if(localStorage.getItem(nextKey)||localStorage.getItem("bedrock_studio_model_maker_v1")){restore();renderOutliner();syncSelection();drawScene();renderTimeline()}else resetNamedWorkspace("My Project","my_model")}$("mm-route-label").textContent=location.origin+"/";return}
  const nextKey=modelRouteKey(route.project,route.model);
  if(nextKey===MODEL_STORAGE_KEY)return;
  persist();MODEL_STORAGE_KEY=nextKey;
