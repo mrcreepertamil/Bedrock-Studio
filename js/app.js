@@ -1,12 +1,51 @@
 (function(){
+(function installMakerWorkspaceTabStyles(){if(document.getElementById('bs-workspace-tab-styles'))return;const style=document.createElement('style');style.id='bs-workspace-tab-styles';style.textContent=".bs-workspace-tabs{display:flex;align-items:stretch;min-height:45px;margin:0 0 22px;padding:7px 0 0;border-bottom:1px solid var(--line);overflow:hidden}\n.bs-workspace-tab-list{display:flex;gap:5px;align-items:stretch;max-width:100%;overflow-x:auto;scrollbar-width:thin}\n.bs-workspace-tab{display:flex;align-items:center;flex:0 0 auto;min-width:105px;max-width:190px;background:#13212a;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}\n.bs-workspace-tab.active{background:#20352d;border-color:#65845c;box-shadow:inset 0 2px var(--green)}\n.bs-workspace-tab-select{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;background:transparent;color:var(--muted);padding:8px 10px;font-size:12px;font-weight:700}\n.bs-workspace-tab.active .bs-workspace-tab-select{color:var(--green2)}\n.bs-workspace-tab-close{border:0;background:transparent;color:var(--muted);padding:5px 9px;min-width:29px}\n.bs-workspace-tab-close:hover{background:#30434a;color:var(--text)}\n@media(max-width:760px){.bs-workspace-tabs{margin-bottom:16px}.bs-workspace-tab{min-width:95px;max-width:145px}}";document.head.append(style);})();
 const $=id=>document.getElementById(id);
 const pages=["home","resource","entity","block","addon","model","feature","featurerule","json","inspector","about"];
 const PREF_COOKIE="bedrock_studio_prefs";
 function readPreferences(){try{const item=document.cookie.split("; ").find(x=>x.startsWith(PREF_COOKIE+"="));return item?JSON.parse(decodeURIComponent(item.slice(PREF_COOKIE.length+1))):{};}catch(e){return {};}}
 function savePreferences(patch){const prefs={...readPreferences(),...patch};const secure=location.protocol==="https:"?"; Secure":"";document.cookie=PREF_COOKIE+"="+encodeURIComponent(JSON.stringify(prefs))+"; Max-Age=15552000; Path=/; SameSite=Lax"+secure;return prefs;}
 
+const makerWorkspacePages=["resource","addon","entity","block","model","feature","featurerule","json"];
+const makerWorkspaceLabels={resource:"Resource Pack",addon:"Add-on",entity:"Entity",block:"Block",model:"Model",feature:"Feature",featurerule:"Feature Rules",json:"JSON Editor"};
+let openMakerWorkspaces=[];
+function renderMakerWorkspaceTabs(){
+ let bar=$("bs-workspace-tabs");
+ if(!bar){bar=document.createElement("div");bar.id="bs-workspace-tabs";bar.className="bs-workspace-tabs";const main=document.querySelector("main");if(main)main.insertBefore(bar,main.firstChild);}
+ if(!bar)return;
+ bar.innerHTML="";
+ if(!openMakerWorkspaces.length){bar.classList.add("hidden");return;}
+ bar.classList.remove("hidden");
+ const list=document.createElement("div");list.className="bs-workspace-tab-list";
+ openMakerWorkspaces.forEach(page=>{
+  const active=!$("page-"+page).classList.contains("hidden");
+  const tab=document.createElement("div");tab.className="bs-workspace-tab"+(active?" active":"");
+  const select=document.createElement("button");select.type="button";select.className="bs-workspace-tab-select";select.textContent=makerWorkspaceLabels[page];select.setAttribute("aria-current",active?"page":"false");select.onclick=()=>showPage(page);
+  const close=document.createElement("button");close.type="button";close.className="bs-workspace-tab-close";close.textContent="×";close.title="Close "+makerWorkspaceLabels[page];close.setAttribute("aria-label",close.title);close.onclick=e=>{e.stopPropagation();closeMakerWorkspace(page)};
+  tab.append(select,close);list.append(tab);
+ });
+ bar.append(list);
+}
+function closeMakerWorkspace(page){
+ const index=openMakerWorkspaces.indexOf(page);if(index<0)return;
+ const wasActive=!$("page-"+page).classList.contains("hidden");openMakerWorkspaces.splice(index,1);
+ if(wasActive){const next=openMakerWorkspaces[Math.min(index,openMakerWorkspaces.length-1)];showPage(next||"home");}
+ else renderMakerWorkspaceTabs();
+}
 function setMenuOpen(open){const button=$("menu-toggle"),backdrop=$("menu-backdrop");document.body.classList.toggle("menu-open",open);if(button){button.setAttribute("aria-expanded",String(open));button.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");}if(backdrop)backdrop.hidden=!open;}
-function showPage(page){setMenuOpen(false);if(!pages.includes(page))page="home";if(page!=="model"&&location.pathname.startsWith("/modelmaker/"))history.replaceState({},"","/");document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+page).classList.remove("hidden");document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));savePreferences({lastPage:page});window.scrollTo(0,0);if(page==="resource")refreshManifest();if(page==="model")window.dispatchEvent(new Event("bedrock-page-model"));if(page==="addon"){$("addon-editor").classList.add("hidden");$("addon-home").classList.remove("hidden");activeProjectId=null;activeFileId=null;renderRecentProjects();}}
+function showPage(page){
+ setMenuOpen(false);if(!pages.includes(page))page="home";
+ if(makerWorkspacePages.includes(page)&&!openMakerWorkspaces.includes(page))openMakerWorkspaces.push(page);
+ if(page!=="model"&&location.pathname.startsWith("/modelmaker/"))history.replaceState({},"","/");
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $("page-"+page).classList.remove("hidden");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+ savePreferences({lastPage:page});window.scrollTo(0,0);
+ if(page==="resource")refreshManifest();
+ if(page==="model")window.dispatchEvent(new Event("bedrock-page-model"));
+ if(page==="addon"&&$("addon-editor").classList.contains("hidden")){$("addon-home").classList.remove("hidden");renderRecentProjects();}
+ renderMakerWorkspaceTabs();
+}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("menu-toggle").addEventListener("click",()=>setMenuOpen(!document.body.classList.contains("menu-open")));
 $("menu-backdrop").addEventListener("click",()=>setMenuOpen(false));
