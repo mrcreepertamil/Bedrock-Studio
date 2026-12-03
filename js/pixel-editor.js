@@ -4,6 +4,30 @@ const canvas=$("px-canvas");if(!canvas)return;
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
 let tool="pencil",color="#83d46b",brush=1,zoom=20,showGrid=true,drawing=false,last=null,undo=[],redo=[];
 const palette=["#000000","#ffffff","#7f7f7f","#c3c3c3","#880015","#ed1c24","#ff7f27","#ffca18","#fff200","#a8e61d","#22b14c","#00a2e8","#3f48cc","#a349a4","#b97a57","#ffaec9","#5b3825","#274e13","#134f5c","#1c4587","#351c75","#741b47","#f4cccc","#d9ead3","#cfe2f3","#d9d2e9"];
+
+let activeVanillaPath="",vanillaItems=[],vanillaVisible=48;
+const vanillaApi=()=>window.BedrockStudioVanillaTextures;
+function setCanvasFromBitmap(bitmap,label){
+ canvas.width=bitmap.width;canvas.height=bitmap.height;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(bitmap,0,0);$("px-width").value=canvas.width;$("px-height").value=canvas.height;refreshGrid();undo=[];redo=[];syncHistory();$("px-active-texture").textContent=label;status(canvas.width+" × "+canvas.height+" px · Vanilla texture loaded");
+}
+async function openVanillaTexture(path){
+ const api=vanillaApi();if(!api)return;const item=api.list().find(x=>x.path===path);if(!item)return;
+ try{status("Loading "+item.name+"...");const replacement=api.getReplacement(path);let bitmap;if(replacement)bitmap=await createImageBitmap(replacement);else{const response=await fetch(api.rawUrl(path));if(!response.ok)throw new Error("Could not download this vanilla texture.");bitmap=await createImageBitmap(await response.blob())}activeVanillaPath=path;setCanvasFromBitmap(bitmap,path);renderVanillaPicker();}
+ catch(error){status(error.message||"Could not open vanilla texture.");}
+}
+function renderVanillaPicker(){
+ const root=$("px-vanilla-list");if(!root)return;root.innerHTML="";const query=$("px-vanilla-search").value.trim().toLowerCase(),category=$("px-vanilla-category").value;
+ const filtered=vanillaItems.filter(item=>(category==="all"||item.category===category)&&(!query||item.path.toLowerCase().includes(query))),shown=filtered.slice(0,vanillaVisible);
+ if(!shown.length)root.innerHTML='<small class="hint">No matching vanilla textures.</small>';
+ shown.forEach(item=>{const card=document.createElement("button");card.type="button";card.className="pixel-vanilla-card"+(activeVanillaPath===item.path?" selected":"");const img=document.createElement("img");img.loading="lazy";img.alt=item.name;img.src=vanillaApi().rawUrl(item.path);const title=document.createElement("strong");title.textContent=item.name;const path=document.createElement("small");path.textContent=item.path;card.append(img,title,path);if(vanillaApi().getReplacement(item.path)){const changed=document.createElement("small");changed.textContent="Edited";changed.style.color="var(--green2)";card.append(changed)}card.onclick=()=>openVanillaTexture(item.path);root.append(card)});
+ $("px-vanilla-more").hidden=shown.length>=filtered.length;$("px-vanilla-more").textContent="Load more ("+(filtered.length-shown.length)+" remaining)";
+}
+async function loadVanillaPicker(){
+ const api=vanillaApi();if(!api)return;$("px-load-vanilla").disabled=true;$("px-vanilla-status").textContent="Loading vanilla texture library...";
+ try{if(!api.list().length)await api.load();vanillaItems=api.list();vanillaVisible=48;renderVanillaPicker();$("px-vanilla-status").textContent=vanillaItems.length+" vanilla textures available. Select one to edit."}
+ catch(error){$("px-vanilla-status").textContent=error.message||"Could not load vanilla textures."}
+ finally{$("px-load-vanilla").disabled=false}
+}
 function snapshot(){return ctx.getImageData(0,0,canvas.width,canvas.height)}
 function remember(){undo.push(snapshot());if(undo.length>80)undo.shift();redo=[];syncHistory()}
 function syncHistory(){$("px-undo").disabled=!undo.length;$("px-redo").disabled=!redo.length}
@@ -27,13 +51,19 @@ $("px-brush").addEventListener("input",e=>{brush=+e.target.value;$("px-brush-lab
 $("px-undo").onclick=()=>{if(!undo.length)return;redo.push(snapshot());ctx.putImageData(undo.pop(),0,0);syncHistory();status("Undo")};
 $("px-redo").onclick=()=>{if(!redo.length)return;undo.push(snapshot());ctx.putImageData(redo.pop(),0,0);syncHistory();status("Redo")};
 $("px-clear").onclick=()=>{remember();ctx.clearRect(0,0,canvas.width,canvas.height);status("Canvas cleared")};
-$("px-resize").onclick=()=>{const w=Math.max(8,Math.min(256,+$("px-width").value||16)),h=Math.max(8,Math.min(256,+$("px-height").value||16));remember();const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;ctx.drawImage(old,0,0,Math.min(w,old.width),Math.min(h,old.height));$("px-width").value=w;$("px-height").value=h;refreshGrid();status(w+" × "+h+" px · Resized")};
+$("px-resize").onclick=()=>{const w=Math.max(8,Math.min(1024,+$("px-width").value||16)),h=Math.max(8,Math.min(1024,+$("px-height").value||16));remember();const old=document.createElement("canvas");old.width=canvas.width;old.height=canvas.height;old.getContext("2d").drawImage(canvas,0,0);canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);ctx.imageSmoothingEnabled=false;ctx.drawImage(old,0,0,Math.min(w,old.width),Math.min(h,old.height));$("px-width").value=w;$("px-height").value=h;refreshGrid();status(w+" × "+h+" px · Resized")};
 $("px-zoom-in").onclick=()=>{zoom=Math.min(64,zoom+4);refreshGrid()};
 $("px-zoom-out").onclick=()=>{zoom=Math.max(4,zoom-4);refreshGrid()};
 $("px-grid").onclick=()=>{showGrid=!showGrid;refreshGrid()};
-$("px-import").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const img=await createImageBitmap(file);remember();canvas.width=Math.min(256,img.width);canvas.height=Math.min(256,img.height);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,canvas.width,canvas.height);$("px-width").value=canvas.width;$("px-height").value=canvas.height;refreshGrid();status("Imported "+file.name)}catch(err){status("Could not import that image")}e.target.value=""});
-async function exportFile(addToPack){const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob){status("PNG export failed");return}const name="bedrock_texture_"+canvas.width+"x"+canvas.height+".png",file=new File([blob],name,{type:"image/png"});if(addToPack){window.dispatchEvent(new CustomEvent("bedrock-studio-pixel-export",{detail:{file}}));status("Texture sent to Resource Pack Maker")}else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);status("PNG exported")}}
+$("px-import").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{const img=await createImageBitmap(file);remember();canvas.width=Math.min(1024,img.width);canvas.height=Math.min(1024,img.height);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,canvas.width,canvas.height);$("px-width").value=canvas.width;$("px-height").value=canvas.height;refreshGrid();status("Imported "+file.name)}catch(err){status("Could not import that image")}e.target.value=""});
+async function exportFile(addToPack){const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob){status("PNG export failed");return}const vanillaPath=activeVanillaPath;const name=vanillaPath?vanillaPath.split("/").pop():"bedrock_texture_"+canvas.width+"x"+canvas.height+".png",file=new File([blob],name,{type:"image/png"});if(addToPack&&vanillaPath){try{vanillaApi().save(vanillaPath,file);renderVanillaPicker();status("Saved override: "+vanillaPath);$("px-active-texture").textContent=vanillaPath+" · Edited"}catch(error){status(error.message||"Could not save texture override.")}}else if(addToPack){window.dispatchEvent(new CustomEvent("bedrock-studio-pixel-export",{detail:{file}}));status("Texture sent to Resource Pack Maker")}else{const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);status("PNG exported")}}
 $("px-export").onclick=()=>exportFile(false);$("px-add-to-pack").onclick=()=>exportFile(true);
+$("px-load-vanilla").onclick=loadVanillaPicker;
+$("px-vanilla-search").addEventListener("input",()=>{vanillaVisible=48;renderVanillaPicker()});
+$("px-vanilla-category").addEventListener("change",()=>{vanillaVisible=48;renderVanillaPicker()});
+$("px-vanilla-more").onclick=()=>{vanillaVisible+=48;renderVanillaPicker()};
+$("px-clear-vanilla-selection").onclick=()=>{activeVanillaPath="";$("px-active-texture").textContent="New texture (not a vanilla override)";renderVanillaPicker()};
+
 document.addEventListener("keydown",e=>{if($("page-pixel").classList.contains("hidden")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();$("px-undo").click()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();$("px-redo").click()}else if(e.key.toLowerCase()==="b")setTool("pencil");else if(e.key.toLowerCase()==="e")setTool("eraser");else if(e.key.toLowerCase()==="g")setTool("fill");else if(e.key.toLowerCase()==="i")setTool("eyedropper")});
 renderPalette();refreshGrid();syncHistory();
 })();
