@@ -185,7 +185,7 @@
     panel.id = "bs-backup-panel";
     panel.innerHTML = [
       "<h2>Project backup & restore</h2>",
-      '<p class="hint">Export your add-on projects and 3D Model Maker workspace to a JSON backup, or restore them on this browser.</p>',
+      '<p class="hint">Export your add-on projects and all named 3D Model Maker workspaces to a JSON backup, or restore them on this browser.</p>',
       '<div class="row" style="align-items:end;flex-wrap:wrap">',
       '<div class="field" style="min-width:180px"><label for="bs-backup-mode">Import mode</label><select id="bs-backup-mode"><option value="merge">Merge with existing projects</option><option value="replace">Replace existing projects</option></select></div>',
       '<div class="actions" style="margin-top:0"><button class="btn primary" id="bs-backup-export" type="button">↓ Export backup</button><button class="btn" id="bs-backup-import" type="button">↑ Import backup</button></div>',
