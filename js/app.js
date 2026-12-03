@@ -1,13 +1,13 @@
 (function(){
 (function installMakerWorkspaceTabStyles(){if(document.getElementById('bs-workspace-tab-styles'))return;const style=document.createElement('style');style.id='bs-workspace-tab-styles';style.textContent=".bs-workspace-tabs{display:flex;align-items:stretch;min-height:45px;margin:0 0 22px;padding:7px 0 0;border-bottom:1px solid var(--line);overflow:hidden}\n.bs-workspace-tab-list{display:flex;gap:5px;align-items:stretch;max-width:100%;overflow-x:auto;scrollbar-width:thin}\n.bs-workspace-tab{display:flex;align-items:center;flex:0 0 auto;min-width:105px;max-width:190px;background:#13212a;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}\n.bs-workspace-tab.active{background:#20352d;border-color:#65845c;box-shadow:inset 0 2px var(--green)}\n.bs-workspace-tab-select{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;background:transparent;color:var(--muted);padding:8px 10px;font-size:12px;font-weight:700}\n.bs-workspace-tab.active .bs-workspace-tab-select{color:var(--green2)}\n.bs-workspace-tab-close{border:0;background:transparent;color:var(--muted);padding:5px 9px;min-width:29px}\n.bs-workspace-tab-close:hover{background:#30434a;color:var(--text)}\n@media(max-width:760px){.bs-workspace-tabs{margin-bottom:16px}.bs-workspace-tab{min-width:95px;max-width:145px}}";document.head.append(style);})();
 const $=id=>document.getElementById(id);
-const pages=["home","resource","entity","block","addon","model","feature","featurerule","json","inspector","about"];
+const pages=["home","resource","pixel","entity","block","addon","model","feature","featurerule","json","inspector","about"];
 const PREF_COOKIE="bedrock_studio_prefs";
 function readPreferences(){try{const item=document.cookie.split("; ").find(x=>x.startsWith(PREF_COOKIE+"="));return item?JSON.parse(decodeURIComponent(item.slice(PREF_COOKIE.length+1))):{};}catch(e){return {};}}
 function savePreferences(patch){const prefs={...readPreferences(),...patch};const secure=location.protocol==="https:"?"; Secure":"";document.cookie=PREF_COOKIE+"="+encodeURIComponent(JSON.stringify(prefs))+"; Max-Age=15552000; Path=/; SameSite=Lax"+secure;return prefs;}
 
-const makerWorkspacePages=["resource","addon","entity","block","model","feature","featurerule","json"];
-const makerWorkspaceLabels={resource:"Resource Pack",addon:"Add-on",entity:"Entity",block:"Block",model:"Model",feature:"Feature",featurerule:"Feature Rules",json:"JSON Editor"};
+const makerWorkspacePages=["resource","pixel","addon","entity","block","model","feature","featurerule","json"];
+const makerWorkspaceLabels={resource:"Resource Pack",pixel:"Pixel Editor",addon:"Add-on",entity:"Entity",block:"Block",model:"Model",feature:"Feature",featurerule:"Feature Rules",json:"JSON Editor"};
 let openMakerWorkspaces=[];
 function renderMakerWorkspaceTabs(){
  let bar=$("bs-workspace-tabs");
@@ -63,6 +63,7 @@ let vanillaTextureFiles=[],vanillaLoaded=false,vanillaSelectedPath="",vanillaRep
 const uiControlAssets={toggleOff:null,toggleOn:null};let uiToggleOn=false;let uiToggleOffUrl="",uiToggleOnUrl="";
 $("rp-files").addEventListener("change",e=>{Array.from(e.target.files||[]).forEach(f=>rpFiles.push(f));renderFiles();e.target.value="";});
 function renderFiles(){const root=$("rp-file-list");root.innerHTML="";if(!rpFiles.length){root.innerHTML='<small class="hint">No assets added yet.</small>';return;}rpFiles.forEach((f,i)=>{const d=document.createElement("div");d.className="file";const s=document.createElement("span");s.textContent=f.name+" · "+Math.max(1,Math.round(f.size/1024))+" KB";const b=document.createElement("button");b.textContent="Remove";b.onclick=()=>{rpFiles.splice(i,1);renderFiles()};d.append(s,b);root.append(d);});}
+window.addEventListener("bedrock-studio-pixel-export",e=>{const file=e.detail?.file;if(!(file instanceof File))return;rpFiles.push(file);renderFiles();toast("Texture added to your resource pack: "+file.name);showPage("resource");});
 $("rp-icon").addEventListener("change",e=>{iconFile=e.target.files[0]||null;const p=$("rp-icon-preview");if(iconFile){const u=URL.createObjectURL(iconFile);p.innerHTML="";const img=document.createElement("img");img.src=u;p.append(img)}else p.textContent="🟩"});
 function rpManifest(){return{format_version:2,header:{name:$("rp-name").value||"My Resource Pack",description:$("rp-desc").value||"Created with Bedrock Studio",uuid:uuid(),version:version($("rp-version").value),min_engine_version:version($("rp-min").value)},modules:[{type:"resources",uuid:uuid(),version:version($("rp-version").value)}]};}
 let currentManifest=null;
