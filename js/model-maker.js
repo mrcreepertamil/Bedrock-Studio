@@ -1,7 +1,7 @@
 const MODEL_STORAGE_PREFIX="bedrock_studio_model_maker_v2:";
 const MODEL_LEGACY_KEY="bedrock_studio_model_maker_v2";
-const modelSlug=value=>String(value||"untitled").trim().toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,64)||"untitled";
-const parseModelRoute=()=>{const m=location.pathname.match(/^\\/modelmaker\\/([^/]+)\\/([^/]+)\\/?$/i);if(!m)return null;const decode=s=>{try{return decodeURIComponent(s).replace(/-/g," ")}catch(e){return s.replace(/-/g," ")}};return{project:decode(m[1]),model:decode(m[2])}};
+const modelSlug=value=>String(value||"untitled").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,64)||"untitled";
+const parseModelRoute=()=>{const m=location.pathname.match(/^\/modelmaker\/([^/]+)\/([^/]+)\/?$/i);if(!m)return null;const decode=s=>{try{return decodeURIComponent(s).replace(/-/g," ")}catch(e){return s.replace(/-/g," ")}};return{project:decode(m[1]),model:decode(m[2])}};
 const initialModelRoute=parseModelRoute();
 const modelRouteKey=(project,model)=>MODEL_STORAGE_PREFIX+modelSlug(project)+":"+modelSlug(model);
 let MODEL_STORAGE_KEY=initialModelRoute?modelRouteKey(initialModelRoute.project,initialModelRoute.model):MODEL_LEGACY_KEY;
@@ -59,18 +59,18 @@ function updateModelRoute(push){
   if(localStorage.getItem(nextKey)){restore();renderOutliner();syncSelection();drawScene();renderTimeline()}
   else persist();
  }
- const method=push?"pushState":"replaceState";history[method]({bedrockModel:true},"",path);
+ const method=push?"pushState":"replaceState";history[method]({bedrockModel:true},"",path);$("mm-route-label").textContent=location.origin+path;
 }
 function loadModelRoute(){
  const route=parseModelRoute();
- if(!route){const nextKey=MODEL_LEGACY_KEY;if(MODEL_STORAGE_KEY!==nextKey){persist();MODEL_STORAGE_KEY=nextKey;resetNamedWorkspace("My Project","my_model");restore();renderOutliner();syncSelection();drawScene();renderTimeline()}return}
+ if(!route){const nextKey=MODEL_LEGACY_KEY;if(MODEL_STORAGE_KEY!==nextKey){persist();MODEL_STORAGE_KEY=nextKey;restore();renderOutliner();syncSelection();drawScene();renderTimeline()}$("mm-route-label").textContent=location.origin+"/";return}
  const nextKey=modelRouteKey(route.project,route.model);
  if(nextKey===MODEL_STORAGE_KEY)return;
  persist();MODEL_STORAGE_KEY=nextKey;
  if(localStorage.getItem(nextKey)){restore();if(!$("mm-project-name").value)$("mm-project-name").value=route.project;if(!$("mm-name").value)$("mm-name").value=route.model;renderOutliner();syncSelection();drawScene();renderTimeline()}
  else resetNamedWorkspace(route.project,route.model);
 }
-if(initialModelRoute){$("mm-project-name").value=initialModelRoute.project;$("mm-name").value=initialModelRoute.model}
+if(initialModelRoute){$("mm-project-name").value=initialModelRoute.project;$("mm-name").value=initialModelRoute.model;$("mm-route-label").textContent=location.origin+location.pathname}
 else $("mm-project-name").value="My Project";
 restore();bind();renderOutliner();syncSelection();if(!paintCtx)initPaint(null,false);renderTimeline();
 window.addEventListener("bedrock-page-model",()=>{if(!parseModelRoute())updateModelRoute(false);init3D()});
