@@ -118,12 +118,20 @@ function updateModelRoute(push){
 }
 function loadModelRoute(){
  const route=parseModelRoute();
- if(!route){const nextKey=MODEL_LEGACY_KEY;if(MODEL_STORAGE_KEY!==nextKey){persist();MODEL_STORAGE_KEY=nextKey;if(localStorage.getItem(nextKey)||localStorage.getItem("bedrock_studio_model_maker_v1")){restore();renderOutliner();syncSelection();drawScene();renderTimeline()}else resetNamedWorkspace("My Project","my_model")}$("mm-route-label").textContent=location.origin+"/";return}
+ if(!route){
+  const nextKey=MODEL_LEGACY_KEY;
+  if(MODEL_STORAGE_KEY!==nextKey){persist();MODEL_STORAGE_KEY=nextKey;if(localStorage.getItem(nextKey)||localStorage.getItem("bedrock_studio_model_maker_v1")){restore();renderOutliner();syncSelection();drawScene();renderTimeline()}else resetNamedWorkspace("My Project","my_model")}
+  $("mm-route-label").textContent=location.origin+"/";
+  if(modelTabsReady){if(!modelTabs.some(t=>t.key===MODEL_LEGACY_KEY))modelTabs.push({key:MODEL_LEGACY_KEY,project:"My Project",model:"my_model"});activeModelTabKey=MODEL_LEGACY_KEY;saveModelTabs();renderModelTabs();}
+  return;
+ }
  const nextKey=modelRouteKey(route.project,route.model);
- if(nextKey===MODEL_STORAGE_KEY)return;
- persist();MODEL_STORAGE_KEY=nextKey;
- if(localStorage.getItem(nextKey)){restore();if(!$("mm-project-name").value)$("mm-project-name").value=route.project;if(!$("mm-name").value)$("mm-name").value=route.model;renderOutliner();syncSelection();drawScene();renderTimeline()}
- else resetNamedWorkspace(route.project,route.model);
+ if(nextKey!==MODEL_STORAGE_KEY){
+  persist();MODEL_STORAGE_KEY=nextKey;
+  if(localStorage.getItem(nextKey)){restore();if(!$("mm-project-name").value)$("mm-project-name").value=route.project;if(!$("mm-name").value)$("mm-name").value=route.model;renderOutliner();syncSelection();drawScene();renderTimeline()}
+  else resetNamedWorkspace(route.project,route.model);
+ }
+ if(modelTabsReady){if(!modelTabs.some(t=>t.key===nextKey))modelTabs.push({key:nextKey,project:route.project,model:route.model});activeModelTabKey=nextKey;saveModelTabs();renderModelTabs();}
 }
 if(initialModelRoute){$("mm-project-name").value=initialModelRoute.project;$("mm-name").value=initialModelRoute.model;$("mm-route-label").textContent=location.origin+location.pathname}
 else $("mm-project-name").value="My Project";
